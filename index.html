@@ -241,7 +241,9 @@ window.LNAT_SYNC = {
   key: 'sb_publishable_vv-VrxjbvLcYKEUkf8kKVQ_3ukc9Hht'
 };
 </script>
-<script>window.LNAT={};window.lnatAdd=function(id,meta,part){var t=window.LNAT[id]||(window.LNAT[id]={id:id,passages:[],essays:[]});Object.assign(t,meta);t.passages=t.passages.concat(part.passages||[]);t.essays=t.essays.concat(part.essays||[]);};</script>
+<script>window.LNAT={};window.lnatAdd=function(id,meta,part){var t=window.LNAT[id]||(window.LNAT[id]={id:id,passages:[],essays:[]});Object.assign(t,meta);t.passages=t.passages.concat(part.passages||[]);t.essays=t.essays.concat(part.essays||[]);};
+/* harder answer options: replace a passage's options, answers and explanations in place (passage text and questions stay) */
+window.lnatRevise=function(id,pi,items){var p=window.LNAT[id]&&window.LNAT[id].passages[pi];if(!p||p.qs.length!==items.length){console.error('lnatRevise mismatch',id,pi);return;}items.forEach(function(r,k){var q=p.qs[k];q.o=r.o;q.a=r.a;q.why=r.why;if(r.q)q.q=r.q;});};</script>
 <script>
 lnatAdd("A", {title: "Mock paper A"}, {passages: [
 {
@@ -1079,7 +1081,7 @@ essays: [
 ]});
 </script>
 <script>
-lnatAdd("C", {title: "Mock paper C", level: "Hard"}, {passages: [
+lnatAdd("C", {title: "Mock paper C"}, {passages: [
 {
 title: "The choice architects",
 text: [
@@ -1496,7 +1498,7 @@ essays: [
 ]});
 </script>
 <script>
-lnatAdd("D", {title: "Mock paper D", level: "Hard"}, {passages: [
+lnatAdd("D", {title: "Mock paper D"}, {passages: [
 {
 title: "The verdict of the crowd",
 text: [
@@ -1912,6 +1914,1134 @@ essays: [
 ]});
 </script>
 <script>
+// Paper A, passages 1–6: harder options. Wrong answers differ from the right one in one subtle respect.
+lnatRevise("A", 0, [
+{o: [
+"Zoos that spend little on protecting habitat should be closed, since their conservation claims are true of only a small part of what they do.",
+"A zoo’s claim to be a conservation institution should be judged by what it actually does for species in the wild, not by the account it gives of itself.",
+"Zoos should abandon the language of conservation, since their claims are true of only a small part of the institution.",
+"The public should be told whether zoos’ conservation claims are true, since it is asked to accept the confinement of animals for their kind’s sake."
+], a: 1, why: "B restates the conclusion in the final paragraph: a zoo ‘should be judged by what it does for species in the wild rather than by what it says about itself’. A goes one step too far: the author says such a zoo should not present itself as a conservation charity, not that it should close (‘None of this means that zoos should close’). C treats a premise from the first paragraph as though it led to a conclusion the author never draws. D is the passage’s closing reason for the conclusion, not the conclusion itself."},
+{o: [
+"It recommends that zoos redirect their largest budgets towards the amphibians whose populations are declining fastest.",
+"It supports the earlier claim that the species zoos favour are those least suited to life in captivity.",
+"It illustrates how zoo spending would change if visitors valued amphibians as highly as large mammals.",
+"It uses a hypothetical to bring out how far zoos’ priorities diverge from those that conservation alone would dictate."
+], a: 3, why: "The sentence imagines zoos ‘designed from first principles as conservation institutions’ to show the gap between where money goes and where need is greatest. A turns an illustration into a recommendation; the author’s actual proposal is about how zoos are judged. B attaches the sentence to the wrong claim: unsuitability for captivity was made earlier and is not what the frogs point shows. C misplaces the cause in visitors’ preferences; the hypothetical is about conservation priorities, not popularity."},
+{o: [
+"A long-term study found that adults who had often visited zoos as children were more likely to support conservation than adults from comparable families who had not.",
+"A long-term study found that adults who had visited zoos as children were more likely to support conservation, though most of them came from families already active in it.",
+"A survey found that visitors leaving zoos could name far more endangered species than people who had not visited one.",
+"A long-term study found that adults who had visited zoos as children still remembered many of the animals they had seen there."
+], a: 0, why: "The author complains that studies test recall on leaving, not whether behaviour changes years later. A supplies long-term evidence of changed attitudes and rules out family background as the explanation. B looks similar but leaves the obvious alternative explanation standing, so it barely weakens the argument. C is exactly the exit-recall evidence the author dismisses. D is long-term but measures memory, not behaviour or attitudes."},
+{o: [
+"is kept safe until its habitat becomes hospitable again, as the animals in an ark would be, and is then returned to the wild.",
+"has value for study and display, which is the value zoos claim for keeping it.",
+"is kept with little prospect of release, so it serves a purpose other than the one zoos claim.",
+"has no real value, since it is unlikely ever to be returned to the wild."
+], a: 2, why: "The ‘museum’ is contrasted with the ‘ark’: specimens kept indefinitely to be looked at rather than carried to safety for release. C captures this and the following point that this ‘is not the value claimed’. A describes the ark, the very thing the author says the population is not. B reverses the last sentence: display may have value, but it is not the value claimed. D overstates ‘That may have some value’."}
+]);
+lnatRevise("A", 1, [
+{o: [
+"Juries should not be removed from complex fraud trials unless measures to make those trials manageable have first been tried and have failed.",
+"Juries should be kept in complex fraud trials, since there is no evidence that jurors fail to understand the financial evidence put before them.",
+"Complex fraud trials should be shortened, since their length rather than the jury is the cause of their difficulties.",
+"Juries should never be removed from fraud trials, since whether a defendant acted dishonestly is a question ordinary people are well qualified to judge."
+], a: 0, why: "The final paragraph puts reform first: only ‘if those measures were tried and juries still failed’ would the case for removal be stronger. B overstates the evidence, which the author calls ‘thin’, not absent, and leaves out the conditional. C is close, but the author does not claim to know that length is the cause; the point is that the measures have not been tried. D turns one supporting principle into an absolute (‘never’) that the conditional final sentence rules out."},
+{o: [
+"Judges who try fraud cases would tend, consciously or not, to favour defendants who come from their own professional class.",
+"Defendants in fraud trials tend to be wealthier and more professional than defendants in other trials, and better able to afford a defence.",
+"Public confidence is lower in fraud trials than in trials for offences such as shoplifting.",
+"Public confidence in the law depends partly on whether different kinds of defendant are seen to be tried in the same way."
+], a: 3, why: "The paragraph moves from an unequal arrangement to damaged ‘confidence in the equal application of the law’; that step needs D. A is tempting, but the argument concerns how the arrangement would look, not actual bias, so it does not depend on A. B is stated in the passage (‘most likely to be wealthy and professional’), so it is a premise, not a hidden assumption. C compares present levels of confidence, which the argument never needs."},
+{o: [
+"An acquittal that surprises the prosecution shows that it failed to prove its case, not that the jury misunderstood it.",
+"An acquittal that surprises the prosecution is not, on its own, evidence that the jury misunderstood the case.",
+"Jurors in long fraud trials struggle more with the factual evidence than with the judge’s legal directions.",
+"Research with mock juries shows that jurors understand complex evidence as well as lawyers do."
+], a: 1, why: "The author says a surprising acquittal ‘is not proof of incomprehension’ and ‘may simply mean’ the prosecution failed. B matches that. A changes ‘may’ into ‘shows’, which the author would not accept. C reverses the passage: jurors’ difficulty is ‘often with the judge’s legal directions rather than with the facts’. D overstates the research, which ‘suggests’ jurors understand more than lawyers assume, not as much as lawyers do."}
+]);
+lnatRevise("A", 2, [
+{o: [
+"Schools should stop marking down legible handwriting that does not conform, since the evidence that joined writing is faster is weak.",
+"Schools should teach handwriting until children are old enough to learn to type, since adult writing is now mostly done on screens.",
+"Schools should keep teaching handwriting for the sake of learning, but should drop their insistence on a prescribed style.",
+"Schools should keep teaching handwriting for the sake of learning, and should teach joined script because fluent writers need it."
+], a: 2, why: "The final paragraph: keep handwriting ‘for the purposes it serves and drop the rituals that serve nobody’. A is a sub-conclusion about one ritual, supported by one reason; it is part of the case, not the whole. B uses the screens point, which the author rejects as confusing adult practice with how children learn. D begins correctly but then contradicts the passage, where fluent adults ‘mix joined and unjoined letters without any loss of speed’."},
+{o: [
+"show that whether adults use a skill has no bearing at all on whether schools should teach it to children.",
+"concede that handwriting, like mental arithmetic, is now seldom used by adults.",
+"support the claim that schools should teach handwriting before they teach typing, since it is the more basic of the two skills.",
+"illustrate that a skill may be worth teaching because learning depends on it, even if adults seldom use it."
+], a: 3, why: "We teach mental arithmetic ‘because understanding number depends on it’, not because adults calculate in their heads. D captures that parallel. A overstates: the author says adult use is not the only consideration, not that it is irrelevant. B mistakes the function: the analogy answers the objection rather than conceding to it. C draws on a later sentence about sequencing, which the analogy is not used to support."},
+{o: [
+"Because the pen is slow, note-takers have to condense what they hear rather than record it word for word.",
+"Because the pen is slow, note-takers record less, and so have less material to review when they come to revise.",
+"Forming letters by hand helps students to recognise and remember the words they write.",
+"Students taking notes by hand are less likely to be distracted by the other uses of a laptop."
+], a: 0, why: "The passage says ‘the slowness of the pen forces the writer to summarise rather than transcribe’. B starts from the same cause but supplies a different mechanism (less to review), which the passage does not mention. C borrows a finding about young children recognising letters, which is a different study and a different benefit. D is a familiar explanation, but it is not in the passage."},
+{o: [
+"sceptical, but open to persuasion.",
+"confident, despite some reservations.",
+"noncommittal.",
+"cautiously receptive."
+], a: 3, why: "The author relies on the evidence to argue that the pen is ‘a tool for thinking’, but hedges it (‘more contested’, ‘apparently’, ‘If these findings hold’). That is cautious acceptance. A gets the direction wrong: the author leans towards the evidence, not against it. B overstates the confidence; the conclusion is explicitly conditional. C ignores that the author goes on to build an argument on the findings."}
+]);
+lnatRevise("A", 3, [
+{o: [
+"Since a painting’s original appearance cannot be recovered, restorers should confine themselves to stabilising works and avoid aesthetic choices.",
+"Since restoration cannot avoid aesthetic choices, there is no principled way to judge one restoration better than another.",
+"Since the public disagrees about restored paintings, galleries should explain the choices their restorers have made.",
+"Since restoration cannot simply return a painting to its original state, galleries should be open about the judgements involved."
+], a: 3, why: "D links the author’s premise (no recoverable ‘original’) to the conclusion (galleries should explain their choices). C reaches the right conclusion for the wrong reason: public disagreement is the opening scene, not the ground of the argument. A contradicts the claim that choices are unavoidably ‘partly aesthetic’. B is the ‘anything goes’ view the author explicitly rejects."},
+{o: [
+"cleaning shows the painting as the artist first made it, which seems strange to viewers used to the varnish.",
+"cleaning reveals neither the painting as first made nor as previously seen, but paint that time has altered unevenly.",
+"cleaning damages the paint beneath the varnish, producing an object that the artist would not recognise.",
+"the cleaned painting differs from the familiar one because restorers have filled in passages where the original paint was lost."
+], a: 1, why: "The restorer reveals ‘the painting as it is now, beneath the varnish’, its colours ‘altered unevenly by time’. A is the assumption the passage attacks: the original ‘cannot now be recovered’. C blames the restorer for changes the author attributes to ageing. D confuses cleaning with infilling, which the passage treats as a separate decision."},
+{o: [
+"A gallery label explaining how much old varnish was kept on a painting, and why, would be good practice.",
+"A gallery should always make infills visible on close inspection, so that viewers are never misled.",
+"A gallery should leave old varnish in place, since removing it cannot reveal the original painting.",
+"A gallery label stating that a cleaned painting now shows the colours the artist intended would be good practice."
+], a: 0, why: "The author wants galleries to ‘explain the choices they have made and why’; A is exactly such an explanation. B sounds like honesty, but it settles a question the author leaves open (‘should the infill be invisible or detectable’). C also settles an open question, about how much varnish to keep. D is the kind of claim the author says galleries should stop making."}
+]);
+lnatRevise("A", 4, [
+{o: [
+"Rent control is justified wherever planning restrictions prevent the supply of housing from responding to high rents, as they do in most large cities.",
+"Limits on rent rises within a tenancy should replace indefinite freezes, since they do less to discourage building.",
+"Opposition to rent control is reasonable, but not when it ignores differences between policies and the failure to build that drives high rents.",
+"Economists who oppose rent control are mistaken, since high rents are really caused by the failure to build enough homes where people want to live."
+], a: 2, why: "The author accepts the evidence and calls opposition ‘respectable’, but criticises opposition that lumps policies together and ignores supply. C states this. A goes beyond the passage, which says ‘None of this makes the strongest forms of rent control a good idea’ and never endorses control. B is a sub-point from the third paragraph, presented as a recommendation the author does not make. D contradicts ‘Opposition to rent control is respectable’."},
+{o: [
+"suggest that some forms of rent control, like some drugs, are harmful and should be avoided.",
+"argue that, as with medicine, the benefits of rent control outweigh its harmful side effects.",
+"show that critics of rent control are as mistaken as anyone who condemned medicine would be.",
+"criticise judging a range of different policies by the effects of only some of them."
+], a: 3, why: "The comparison follows ‘Treating the two as a single policy, as many critics do’: condemning all medicine because some drugs are poisonous is the error of lumping different things together. A reads the analogy literally and makes it a warning about policies; that is not its point. C is too broad, since the author calls opposition to rent control ‘respectable’; only the lumping is criticised. B weighs benefits against harms, which the analogy does not do."},
+{o: [
+"unlikely to discourage new building at all.",
+"less open to the usual objections than an indefinite freeze on all rents.",
+"the form of rent control that the author recommends cities adopt.",
+"less harmful to supply than a freeze, though no more protective of tenants."
+], a: 1, why: "The author says the tenancy limit ‘does much less to discourage building’ while protecting tenants, and that only the ‘strongest forms’ are clearly bad. B follows. A overstates ‘much less’ as ‘not at all’. C goes beyond the passage; the author distinguishes the policies but recommends planning reform, not rent limits. D’s second half contradicts the passage, which says this limit protects tenants against sudden large rises."},
+{o: [
+"In the cities concerned, rents have risen much faster than in cities without planning restrictions.",
+"In cities without planning restrictions, new homes have been built quickly whenever rents have risen.",
+"In the cities concerned, high rents have mainly increased the incomes of people who already own property.",
+"In the cities concerned, high rents have prompted rapid building, which has brought rents down."
+], a: 3, why: "The paragraph claims that in these cities supply cannot respond to high rents. D shows supply responding in exactly those cities. B is close, but it is about other cities, which the author never denies; the claim is about cities with planning limits. A and C support the author: they fit a market where supply is stuck and high rents transfer income."}
+]);
+lnatRevise("A", 5, [
+{o: [
+"Since the ‘useful habit’ explanation proves too much, our sense of obligation to the dead cannot be explained away.",
+"We are bound to keep promises to the dead, because breaking them is liable to distress the living and to weaken trust in promises generally.",
+"The dead can be wronged, since some of their interests concern the world rather than their experiences, and these can still be frustrated.",
+"Our obligations to the dead last only as long as the interests they had in the world remain unfulfilled, and lapse once those interests are met."
+], a: 2, why: "The author rejects the habit explanation, adopts the interests view as ‘more promising’, and concludes ‘On this account the dead can be wronged’. C states this with its reason. A overstates: refuting one explanation does not show that no explanation could succeed, and it leaves out the positive view. B is the reason the author sets aside (‘not merely because the living may be upset’). D offers an answer to the time-limit question, which the author leaves open."},
+{o: [
+"if the dead have interests at all, those interests must last forever.",
+"since no clear point can be fixed at which the dead stop having claims on us, they cannot have had any claims.",
+"we cannot know what the dead would want in circumstances they did not foresee, so we cannot know what their claims require.",
+"the claims of the dead must always give way to the claims of the living whenever the two come into conflict."
+], a: 1, why: "The last sentence says our inability to ‘say exactly when the dead stop having claims’ does not show ‘they never had any’, answering B. A is the difficulty the view must explain, not the objection this sentence answers; the author does not suggest that anyone claims the interests last forever. C and D are not raised in the passage."},
+{o: [
+"it would also deny that several things widely regarded as wrongs to the dead are wrongs at all.",
+"it would imply that lying about the dead wrongs only the living, rather than the dead themselves.",
+"it explains our attitude to promises to the dead but not our attitude to promises to the living.",
+"it treats a mere feeling as if it were a reliable guide to what we owe the dead."
+], a: 0, why: "The explanation ‘would equally imply that we cannot wrong the dead by lying about them, desecrating their graves’ and so on, conclusions most people reject. That is A. B is subtly off: the author’s point is that, on that view, these would not be wrongs to the dead, while most people think they are, ‘and not merely because the living may be upset’. C reverses the theory, which is built on the ordinary case. D is closer to the habit theory’s own claim than to the author’s objection."}
+]);
+</script>
+<script>
+// Paper A, passages 7–12: harder options.
+lnatRevise("A", 6, [
+{o: [
+"Video review should be withdrawn from offside decisions, since frozen frames cannot show the moment the ball was played.",
+"Technology should be used in football only where it can make decisions more accurate than a human referee can.",
+"Technology should be used in football only for decisions it can settle with certainty and without delay.",
+"Video review has failed because fairness in football depends on decisions being made quickly and by a human being."
+], a: 2, why: "The ‘lesson’ is that technology should be used ‘where it can deliver certainty without delay’. C states it. A narrows the conclusion to offside and rests it on the technical point, which the author calls only ‘part of the problem’. B swaps the author’s test (certainty and speed) for accuracy, which the third paragraph says is not all that fairness rests on. D turns ‘rests also on’ into ‘depends on’, and mistakes a supporting point for the conclusion."},
+{o: [
+"The frames are taken at intervals, so the moment the ball was played may not be shown in any of them.",
+"The distances involved are only a few centimetres, which is less than the cameras can reliably record.",
+"Officials choose which frame to use, so the decision rests on their judgement rather than on the evidence.",
+"The lines are drawn across images in which the players’ bodies cannot be seen clearly."
+], a: 0, why: "The paragraph says the frames are ‘taken at intervals’ and ‘the moment the ball was played may fall between two of them’. C uses the passage’s word ‘chosen’ but invents a problem of official discretion. B relocates the problem to camera resolution, whereas the passage’s problem is timing. D is not mentioned."},
+{o: [
+"Before video review, refereeing errors were far more frequent than most supporters realised.",
+"Before video review, some clubs suffered more refereeing errors over a season than others did.",
+"Before video review, refereeing errors consistently favoured the same clubs, season after season.",
+"Video review is used more often in matches involving the largest clubs than in other matches."
+], a: 2, why: "The paragraph depends on errors being spread ‘more or less at random’. If errors consistently favoured the same clubs, removing them would make the table fairer. B looks similar, but some clubs suffering more errors in a season is exactly what random distribution produces, so it leaves the premise intact. A concerns how many errors there were, not how they were distributed. D, if anything, supports the claim that the new system brings inconsistencies of its own."},
+{o: [
+"show that supporters will accept technology provided that it does not hold up the game.",
+"show that the author objects not to technology as such but to its use for decisions it cannot settle quickly and conclusively.",
+"show that video review would be accepted by players and supporters if its decisions could be made as quickly as goal-line technology’s.",
+"concede that technology can make football fairer wherever it makes decisions more accurate than a human referee could."
+], a: 1, why: "Goal-line technology follows ‘The lesson is not that technology has no place in sport’: it works because it settles ‘a purely factual question instantly’. B captures both conditions. A and C each keep only speed and drop certainty, which the author treats as equally necessary. D reintroduces accuracy as the test, which the author rejects."}
+]);
+lnatRevise("A", 7, [
+{o: [
+"Science reporting should convey how strong the evidence for a finding is, and should treat failures to replicate as news.",
+"Newspapers should report single studies only once they have been repeated, and should also report failures to replicate.",
+"Journalists should report how strong the evidence for a finding is, since the press rather than science is chiefly to blame for unreliable findings.",
+"Readers should be most suspicious of surprising findings, since these are the ones most likely to fail to replicate."
+], a: 0, why: "The recommendations in the last two paragraphs are to report size, design and replication, and to report failures. A states both. B adds a condition the author calls ‘an overreaction’. C gives the right recommendation for a reason the passage denies (‘Journalists did not create this problem’). D is a supporting point from the second paragraph, addressed to readers rather than to the press."},
+{o: [
+"Findings that flatter the reader are more likely to be believed without being checked.",
+"Novel findings have not yet been checked by other scientists, so they cannot be trusted at all until they have been repeated.",
+"Other things being equal, a result that clashes with what is already known is more likely to be mistaken than one that fits it.",
+"Findings that are easy to explain are more likely to have been simplified, and so distorted, by the journalists who report them."
+], a: 2, why: "Novelty, surprise and a large effect from a small cause all mark a finding as at odds with existing knowledge, which is a reason to suspect it. C captures this. A shifts from the finding’s likelihood of being true to the reader’s credulity. B overstates (‘cannot… at all’), and the passage says some single studies are important. D blames journalistic simplification, which the passage does not mention."},
+{o: [
+"resigned but disapproving.",
+"wryly critical.",
+"detached and neutral.",
+"sharply indignant."
+], a: 1, why: "The closing sentence criticises the press through understatement: rarity says less about the stories’ interest ‘than about the habits of a trade that prefers beginnings to endings’. That is wry criticism. A is tempting, but the author argues that such failures should be reported, which is not resignation. C ignores the clear criticism. D overstates the restrained irony."}
+]);
+lnatRevise("A", 8, [
+{o: [
+"Understanding the past should come first, but it does not require historians to give up moral judgement of past figures altogether.",
+"Historians should understand past figures before judging them, since condemnation is a substitute for understanding.",
+"Historians should judge past figures only by the standards that their own contemporaries accepted, never by the standards of the present.",
+"The rule against presentism should be abandoned, since the moral standards of past ages were never single or settled."
+], a: 0, why: "The author accepts the ‘important truth’ that understanding comes first, rejects the rule ‘taken as an absolute’, and concludes that ‘judgement and understanding are not opposites’. A captures this. C is the position the author criticises: ‘the standards of the time’ may simply be those of the powerful. B changes ‘can be a substitute’ into ‘is’ and states only the first half. D overstates twice: ‘abandoned’ where the author rejects only the absolute version, and ‘never’ where the passage says ‘rarely’."},
+{o: [
+"show that most people at the time regarded the slave trade as wrong.",
+"show that the slave trader must have known that his trade was wrong.",
+"show that a past age’s morality is best judged by the views of those it oppressed rather than by those of the powerful.",
+"challenge the idea that there was a single moral standard of the time by which the trader could be excused."
+], a: 3, why: "The paragraph argues that ‘the standards of the time’ were not ‘single and settled’. Opponents and the enslaved show this. A overstates: the existence of opponents does not make them a majority. B anticipates the next paragraph and overstates it: the arguments were available, not necessarily known to every trader. C goes beyond the passage; the author objects to counting only the powerful, not to counting anyone in particular."},
+{o: [
+"the generals could not be blamed for lacking radio, whereas the trader was free to choose not to engage in the trade.",
+"the trader had access to the arguments against slavery, whereas radio did not exist for the generals to use.",
+"moral knowledge, unlike technology, has always been the same in every age.",
+"Roman generals were judged by different standards from eighteenth-century merchants."
+], a: 1, why: "The generals ‘could not have used a technology that did not exist’, but a merchant who heard the arguments ‘was not in that position’. The difference is access to knowledge. A is close, but it locates the difference in freedom of action rather than in what the trader could know. C overstates ‘available, in varying degrees’. D is not the author’s point."},
+{o: [
+"Moral knowledge was as fully available to people in the past as it is to people today.",
+"A historian who declines to judge a past figure has failed to understand that figure.",
+"In reconstructing the standards of a past age, historians should disregard the views of its most powerful members and attend to everyone else’s.",
+"Calling a past figure a follower of the standards of their time can involve a hidden choice about whose views count as those standards."
+], a: 3, why: "D restates the end of the third paragraph: apparent neutrality is ‘a choice about whose voices count’. A overstates ‘available, in varying degrees’. B reverses the relationship the author draws: judgement and understanding are compatible, but declining to judge is not called a failure of understanding. C swings too far; the author objects to counting only the powerful, not to counting them at all."}
+]);
+lnatRevise("A", 9, [
+{o: [
+"Usage advice is justified because some traditional rules, such as the distinction between ‘imply’ and ‘infer’, are genuinely correct.",
+"Linguists are right not to prescribe, but advice on usage is still justified where it helps writers to be understood.",
+"Traditional rules of usage should be judged by whether they serve a writer’s purpose, and most of them fail that test.",
+"Writers should disregard linguists, since a description of how people speak offers no guidance on how to write."
+], a: 1, why: "The author agrees with the linguists about their discipline but makes a ‘modest’ case for usage advice based on helping writers be understood. B states it. A defends the rules as ‘correct’, the timeless sense the author sets aside in favour of usefulness. C overstates: the author says ‘Some’ rules fail and others ‘survive the test’. D contradicts ‘right about the history and right about their own discipline’."},
+{o: [
+"show that writers, like gardeners, should remove the usages that spoil the language.",
+"suggest that writers’ choices about usage are, in the end, a matter of personal taste rather than of any standard that can be argued for.",
+"show that describing a language and deciding how to use it are different tasks, so the legitimacy of one does not exclude the other.",
+"argue that linguists, like gardeners, ought to take responsibility for how the language develops instead of merely describing it."
+], a: 2, why: "The botanist describes without condemning; the gardener’s job is to choose. C states that contrast. A takes ‘weed’ literally, the kind of condemnation the author distances from. B contradicts the purpose test in the next paragraph: choices are judged by whether they serve the writer. D gives the gardener’s role to the linguists, whereas the author keeps them as botanists."},
+{o: [
+"It is worth preserving because it lets a writer convey a meaning precisely and in few words.",
+"It is worth preserving because it is one of the long-established traditional rules of English usage.",
+"It is worth preserving only for readers who already know the distinction.",
+"It should be taught even in cases where blurring it would make no difference to a reader’s understanding."
+], a: 0, why: "Such distinctions ‘survive the test’ because they let a writer ‘say in one word something that would otherwise take several’. A gives that reason. B offers tradition as the reason, which the author rejects as a test. C twists the remark about readers who know the distinction into a limitation the author does not state. D contradicts the purpose test."}
+]);
+lnatRevise("A", 10, [
+{o: [
+"City centres should be closed to private cars, since doing so has increased trade wherever it has been tried.",
+"Councils should disregard traders’ views about pedestrianisation, since traders misjudge how their customers travel.",
+"Fears that excluding cars will ruin city-centre trade are mostly mistaken, and should not block well-designed schemes.",
+"Pedestrianisation schemes must be carefully designed, since they can lose trade where streets are hard to reach."
+], a: 2, why: "The prediction is wrong ‘in most of the places where it has been tested’, and the problems are ‘reasons to design schemes well, not to refuse them’. C states this. A overstates ‘frequently’ and ‘most’ as ‘wherever’. B goes further than the author, who criticises deferring to traders’ fears, not disregarding them altogether. D turns the concession in the final paragraph into the conclusion."},
+{o: [
+"Customers who drive spend more on each visit, so shopkeepers are more likely to notice and remember them than other customers.",
+"Shopkeepers base their estimates on the customers who complain to them about parking.",
+"Customers who walk or cycle visit more often, so shopkeepers mistake them for the same few people and underestimate their number.",
+"A customer who parks outside is seen arriving, whereas people who walk in or come by bus are hardly thought of as arriving."
+], a: 3, why: "D is the explanation in the second paragraph. A mixes a fact the passage gives (drivers spend more per visit) with a mechanism it does not. C invents an explanation from the point about frequent visits. B is not in the passage."},
+{o: [
+"In the streets studied, visitors stayed longer after pedestrianisation but spent no more in total than before.",
+"Many of the additional visitors to pedestrianised streets came from other parts of the same town rather than from further afield.",
+"Some businesses in pedestrianised streets closed after the change, as businesses regularly do in other streets.",
+"Shops in nearby streets that remained open to cars lost some of their trade."
+], a: 0, why: "The paragraph argues that people who stay longer ‘buy coffee, browse and come back’, so more time spent means more trade. A breaks that link. B does not matter to the businesses in the street, whose trade still rises. C is ordinary turnover. D concerns other streets, whereas the claim is about the trade of businesses in the closed street."},
+{o: [
+"concede that the author’s case does not hold for most city centres.",
+"acknowledge limits to the author’s case while maintaining that they are not reasons to reject car-free schemes.",
+"argue that schemes should go ahead only where the needs of disabled drivers can be fully met.",
+"qualify the earlier claims and suggest that councils should defer to traders’ judgement wherever the evidence about trade is mixed."
+], a: 1, why: "The paragraph concedes that ‘The result is not universal’, then insists these are ‘reasons to design schemes well, not to refuse them’. A overstates the concession: the exceptions are particular kinds of street. C makes accommodating disabled drivers a precondition, which goes beyond ‘must be accommodated’. D reverses the final sentences, which criticise deferring to traders."}
+]);
+lnatRevise("A", 11, [
+{o: [
+"Literary prizes are valuable because they bring neglected books to the attention of thousands of readers who would not otherwise find them.",
+"Literary prizes are worthwhile despite being unable to rank books, but their commercial power means they should be judged by ordinary readers.",
+"Prizes are valuable as occasions for public argument about books, and the danger of their commercial power is best met by more prizes.",
+"Literary prizes cannot identify the best book, so their verdicts should be given less commercial weight by publishers and booksellers."
+], a: 2, why: "The author recasts prizes as ‘a public argument’ and concludes ‘not to abolish prizes but to have more of them’. C combines the two. A is a supporting benefit, and the author goes on to say this commercial power is ‘where the real problems lie’. B gets the remedy wrong: the author wants more prizes judged by ‘different kinds of reader’, not ordinary readers. D draws a conclusion from the ranking point that the author does not draw."},
+{o: [
+"concede that literary prizes cannot be justified in the way that sporting prizes, decided by measurement, can.",
+"show that, unlike sport, literature has no standards of quality at all.",
+"argue that literary prizes should be awarded on criteria as clear and as measurable as those used in sport.",
+"state an objection to prizes, accept its premise, and argue that it mistakes what a prize is for."
+], a: 3, why: "The author states the objection, grants it (‘This is true’), then says it ‘misunderstands what a prize does’. D traces those steps. A stops at the concession and draws the wrong conclusion from it. B overstates: there is no stopwatch-like measure, which is not the same as having no standards. C reverses the point."},
+{o: [
+"a sign that the judges have chosen well.",
+"a sign of a healthy literary culture.",
+"a reason for prizes to be judged by more varied kinds of reader.",
+"an unavoidable flaw that having more prizes would reduce."
+], a: 1, why: "Disputes are ‘a sign that they work’, and a culture without them ‘would be a dead one’. A overstates: disputes show that prizes work as public argument, not that a particular choice was right. C and D misread the final paragraph, where more prizes are proposed to stop any single verdict carrying too much commercial weight, not to deal with disagreement."}
+]);
+</script>
+<script>
+// Paper B, passages 1–6: harder options.
+lnatRevise("B", 0, [
+{o: [
+"honours for deserving people lend the system a respectability that helps to cover awards that are less deserved.",
+"honours for deserving people are used to distract public attention from other awards on the list that are openly corrupt.",
+"the nurse’s honour is used to justify the existence of a system that ought not to exist at all.",
+"the nurse is honoured chiefly to make the list look more representative of the public than it really is."
+], a: 0, why: "An alibi covers for others: the nurse’s medal ‘is used to lend dignity to these’. A says exactly that. B overstates ‘less deserving’ as ‘openly corrupt’. C goes beyond the author, who wants the system reformed, not ended (‘Nothing here requires that the nation stop thanking its citizens’). D attributes a motive to whoever awards the honour; the author describes an effect of the list, not why the nurse was chosen."},
+{o: [
+"Honours should still be awarded, but only for service in the community rather than for doing a job that is already paid.",
+"The honours system should be renamed, since the language of empire alienates some of those it is meant to honour.",
+"The present system should be replaced by a single award, without titles, open equally to all who give exceptional service.",
+"The higher awards should be abolished, since they still go overwhelmingly to people who were already prominent in public life."
+], a: 2, why: "The final paragraph proposes ‘A single award, without titles, given for exceptional service and open equally to the volunteer and the civil servant’. C states it. A wrongly excludes civil servants, whom the proposed award includes. B is a sub-point from the fourth paragraph. D removes the top tier but keeps a ranked system, whereas the author wants thanks ‘detached from rank’ altogether."},
+{o: [
+"The independent committees tend to favour candidates who are already prominent over those nominated by the public.",
+"The contributions of volunteers to the community are at least as valuable as those of senior civil servants to the state.",
+"The public regards titles as more prestigious than medals.",
+"The difference in rank between the awards is not justified by a matching difference in what the recipients contributed."
+], a: 3, why: "The claim that the system is ‘not merely recognising different contributions’ needs D. If the difference in rank did match a difference in contribution, the charge of a mere ‘hierarchy of esteem’ would fail. B is stronger than the argument needs: the contributions do not have to be equal, only not as unequal as the ranks. A is never claimed. C is effectively stated in the passage (‘the second is worth more than the first’), not assumed."},
+{o: [
+"It honours some people for doing the jobs they were already paid to do.",
+"Its recent reforms have failed to widen the range of people it honours.",
+"Its name is unwelcome to some of the people it is meant to honour.",
+"Its higher awards still go mainly to people who were already prominent."
+], a: 1, why: "The author concedes that the reforms ‘have increased the share of honours going to people outside the professional and political classes’, so B is not a criticism the author makes. The objection is that the higher awards remain unchanged (D). A is made in the second paragraph and C in the fourth."}
+]);
+lnatRevise("B", 1, [
+{o: [
+"Public money should not be spent on cultivated meat until its costs and environmental benefits have been shown.",
+"Cultivated meat is unlikely to become cheaper or cleaner than farmed meat, so governments should rely on other measures.",
+"The environmental case for cultivated meat depends on how the factories that produce it are powered.",
+"Governments should not neglect proven ways of reducing the harm done by livestock in favour of cultivated meat."
+], a: 3, why: "The conclusion is that neglecting known options ‘in favour of a technology that may arrive in twenty years’ would let ‘the perfect become the enemy of the good’. D states it. A turns the opening remark that the obstacles ‘deserve attention before public money is spent’ into a ban the author does not propose. B contradicts ‘None of this shows that cultivated meat will fail’. C is a sub-conclusion from the third paragraph."},
+{o: [
+"Its production could rely on fossil fuels, producing carbon dioxide that lasts far longer in the atmosphere than cattle’s methane.",
+"Its production releases methane, which stays in the atmosphere for far longer than the carbon dioxide that cattle produce.",
+"Its production uses so much energy, for weeks at a time, that it would cause more warming whatever the source of that energy.",
+"Its nutrient medium is made in quantities suited to medicine, a process that itself requires large amounts of fossil-fuel energy."
+], a: 0, why: "A gives the passage’s reason. B swaps the gases: the methane comes from cattle, and it is the carbon dioxide that persists longer. C removes the condition (‘If that energy comes from fossil fuels’) on which the claim depends. D borrows a detail from the cost paragraph and links it to energy, which the passage does not do."},
+{o: [
+"the claim is probably false, since energy is still largely generated from fossil fuels.",
+"the claim predicts that producing cultivated meat will itself make energy generation cleaner.",
+"whether the claim is true depends on how the energy used in production comes to be generated.",
+"the claim is true at present, but may stop being true as the energy system changes."
+], a: 2, why: "Cleanliness is not a property of the product but depends on whether the energy comes from clean or fossil sources. C says this. A turns a conditional into a verdict and relies on a fact the passage does not state. B reverses the direction: the energy system determines the meat’s cleanliness, not the other way round. D gets the direction of the forecast wrong: the claim depends on future generation, not on present truth that may lapse."}
+]);
+lnatRevise("B", 2, [
+{o: [
+"Disputed objects should be returned to their countries of origin unless those countries agree instead to shared ownership or long loans.",
+"Because the universal museum argument concerns display rather than title, museums must justify keeping disputed objects, not assume a right to them.",
+"The universal museum argument is insincere, since museums apply it only to objects taken from countries that were once their colonies.",
+"Where disputed objects are best displayed should be decided by their countries of origin rather than by the museums that now hold them."
+], a: 1, why: "The author shows that the argument concerns display, not title, and concludes that location is ‘a fact to be justified, not a right to be defended’. B states this. A sets a default the author does not; the final paragraph leaves outcomes open. C overstates the motive point (‘cast doubt’ is not ‘insincere’) and treats it as the conclusion. D shifts the question of title onto the question of display."},
+{o: [
+"show that the argument is unsound, since it is made only by those who benefit from it.",
+"show that museums in former colonies have no interest in the cosmopolitan ideal.",
+"suggest that the argument must be applied in both directions, by lending national treasures, before it can be accepted.",
+"cast doubt on whether the cosmopolitan ideal is really what motivates those who make the argument."
+], a: 3, why: "The author goes on: ‘If the cosmopolitan ideal were the real motive, one would expect to see it applied in both directions’. The point concerns motive, so D. A confuses motive with soundness; the author still says the argument ‘has real force’. C is close, but the author uses the one-sidedness as evidence about motive, not as a condition for accepting the argument. B is unsupported."},
+{o: [
+"a larger audience for an object does not give whoever holds it a right to keep it.",
+"museums that hold disputed objects acquired them by theft.",
+"objects are best displayed wherever they will be seen by the greatest number of visitors.",
+"the question of display should be settled before the question of title can be raised."
+], a: 0, why: "The analogy isolates one point: more visitors does not create entitlement. A states that. B over-reads the analogy as an accusation. C is the premise the analogy grants for argument’s sake, not its point. D reverses the order: ‘title must be settled before the question of display can be raised’."},
+{o: [
+"A long-term loan of a disputed object is preferable to its return, since more people would see it where it is now displayed.",
+"Every disputed object should be returned at once, before any loan or shared ownership is discussed with its owners.",
+"A long-term loan of a disputed object could be acceptable, if the museum does not begin by assuming a right to keep it.",
+"Shared ownership is acceptable only where the country of origin does not want the object back."
+], a: 2, why: "Long loans are listed as possible arrangements, legitimate if the museum treats location as ‘a fact to be justified’. C says this. A brings back the audience argument the author rejects as a ground of entitlement. B contradicts ‘None of this means that every disputed object must be returned at once’. D invents a condition that the passage does not set."}
+]);
+lnatRevise("B", 3, [
+{o: [
+"Internships that involve real work should be paid, since unpaid placements restrict opportunity to those who can afford them.",
+"Unpaid internships should be banned outright, since they filter entrants to careers such as journalism and politics by family wealth.",
+"The law on paying interns should be enforced, since employers would otherwise create ever more unpaid places.",
+"Internships should be paid only where the intern’s work is worth at least the minimum wage to the employer."
+], a: 0, why: "A combines the argument from access with the final paragraph’s point that work must be paid. B overreaches: genuinely educational, supervised placements are a case where ‘the case for treating it as training rather than work is strong’. C gives the right remedy for a reason the passage never gives. D misuses the third paragraph, where the value-to-employer point explains which places would disappear; it is not offered as a test for pay."},
+{o: [
+"denying that requiring pay would reduce the number of internships on offer.",
+"arguing that the internships which would disappear are of little value to the interns.",
+"accepting the claim and concluding that only genuinely educational placements should stay unpaid.",
+"accepting that it might happen, but arguing that fairer access would outweigh the loss."
+], a: 3, why: "‘This may be true’, then a smaller number of paid places ‘would distribute opportunity more fairly’. D captures both steps. B is subtly wrong: the places that would vanish are those worth less than the minimum wage to the employer, not those of little value to interns. C imports the final paragraph’s distinction into this response. A contradicts the concession."},
+{o: [
+"New rules are needed to separate genuine training from work, since the present law does not draw that line.",
+"The author believes that existing law, properly enforced, would require many interns to be paid.",
+"Placements that are educational and closely supervised should nonetheless be paid at the minimum wage.",
+"Most interns do work that is published under other people’s names."
+], a: 1, why: "The law ‘already says that work must be paid’, many interns are doing work, and ‘the problem is less the absence of rules than the reluctance to enforce them’. B follows. A contradicts ‘less the absence of rules’. C conflicts with ‘the case for treating it as training rather than work is strong’. D overstates ‘many’ as ‘most’."}
+]);
+lnatRevise("B", 4, [
+{o: [
+"The four-day week should not be encouraged by law, since only firms that chose to take part, and expected to succeed, were included in the trials.",
+"A four-day week suits firms whose output can be kept up in fewer hours, but should not be adopted by hospitals, schools or other public services.",
+"The trials do not show that a four-day week would work across the economy, and where it has costs these should be weighed openly.",
+"The trials show that a four-day week can work only in organisations that want it."
+], a: 2, why: "C states the conclusion: a voluntary trial is not ‘a general proof’, and trade-offs ‘should be made openly rather than wished away’. A narrows it to a view on legislation that the author never states, supported by a single point. B turns ‘should be made openly’ into a rejection. D changes what the trials show (‘can succeed in organisations that want it’) into ‘only’, a claim they cannot support either."},
+{o: [
+"the trials measured output through managers’ own reports rather than through any independent assessment of what was produced.",
+"results from firms that chose to take part, and were suited to it, have been treated as though they applied to all firms.",
+"the trials left out firms whose output depends on hours worked, so their results are false even for the firms that took part.",
+"the organisers ignored evidence that staff worked longer hours on their four remaining days."
+], a: 1, why: "The firms ‘chose to do so’ and were suited to it, so the results show success ‘in organisations that want it’, not in general. B is that criticism. C starts from a real point but concludes that the results are ‘false’, whereas the author accepts them as ‘encouraging’ for the firms concerned. A and D are not raised."},
+{o: [
+"argue that workers in public services such as hospitals should not be offered a four-day week.",
+"show that a four-day week would cost far more in the public sector than it has in the private firms studied.",
+"show that the trial results were mistaken even for the firms that took part.",
+"show that where output consists of hours worked, a shorter week needs more staff at greater cost."
+], a: 3, why: "In these services ‘the output is the hours’, so a four-day week ‘means hiring more workers, at greater cost’. D says this. B is close, but the author’s line runs between kinds of work, not between public and private sectors. A turns a cost to be weighed into a refusal. C contradicts the author’s acceptance of the results for the firms involved."},
+{o: [
+"Firms that can move to a four-day week without loss should be free to do so.",
+"Firms that cannot move to a four-day week without loss should not be allowed to adopt it.",
+"Governments should encourage the four-day week wherever trials have shown that it succeeds.",
+"The fall in working hours over the past century went further than was wise."
+], a: 0, why: "A repeats the final paragraph. B goes beyond it: where there is loss, the author wants the trade-off ‘made openly’, not forbidden. C adds active government encouragement, which the author does not propose. D contradicts the author’s welcome of shorter hours (‘few would wish to return to the six-day week’)."}
+]);
+lnatRevise("B", 5, [
+{o: [
+"Punishment is justified because offenders deserve it, although its form may be chosen for its consequences.",
+"Forward-looking theories of punishment should be abandoned, since they could in principle justify punishing the innocent.",
+"Desert tells us whom we must punish and how much, while consequences decide the form that punishment takes.",
+"Desert limits whom we may punish and how much, and within those limits forward-looking reasons decide its form."
+], a: 3, why: "Desert is ‘not a reason to punish but a limit on punishment’, telling us ‘whom we may punish and how much, without telling us that we must punish in every case’. D captures this. A makes desert the justification, which the author denies. C changes ‘may’ into ‘must’, the very move the author rejects. B overreaches: forward-looking reasons keep a role within the limits."},
+{o: [
+"show that a theory based purely on consequences could permit unjust punishments.",
+"show that deterrence could be achieved more cheaply by punishing fewer offenders more severely.",
+"show that forward-looking theories are used in practice to justify punishing the innocent.",
+"show that desert alone can determine how severely each offender should be punished."
+], a: 0, why: "The examples are hypothetical (‘Suppose it could be shown’) and show that a purely consequence-based theory ‘would have no principled objection’ to monstrous measures. A states this. B and C read the hypotheticals as factual claims. D overreaches: desert limits severity but does not, on the author’s view, settle everything."},
+{o: [
+"punishment is a burden to offenders, but respect for their rights limits how harsh it can be.",
+"treating offenders as responsible burdens the justice system, which must respect each offender’s choices.",
+"holding offenders accountable is hard on them, but it also recognises them as agents whose choices matter.",
+"offenders should accept their punishment with respect, since they are responsible for it."
+], a: 2, why: "The burden is being held to account; the respect is in being treated as a responsible agent rather than something to be managed. C states this. A turns the respect into a separate limit based on rights, which the sentence does not mention. B shifts the burden onto the justice system. D reverses who shows respect."}
+]);
+</script>
+<script>
+// Paper B, passages 7–12: harder options.
+lnatRevise("B", 6, [
+{o: [
+"Smartphones should be banned in schools, since the evidence on exam results, though mixed, on balance favours a ban.",
+"The strongest case for banning smartphones in schools rests on school life and on families’ shared position, not on exam results.",
+"Bans on smartphones should be made by schools rather than families, since a school can achieve for all families what none can achieve alone.",
+"Schools should ban smartphones, since pupils can learn to manage technology outside the school day."
+], a: 1, why: "The author sets results aside as ‘not the strongest case’ and argues from the social life of the school and the families’ predicament. B states this. A rests the case on the evidence the author declines to rely on. C is the third paragraph’s sub-conclusion, which is one part of the case. D is the reply to an objection in the final paragraph."},
+{o: [
+"Parents in a village each want their children to walk to school, and all of them happily do so once the council builds a safe new footpath.",
+"Families on a street each want quieter traffic, so together they ask the council for a speed limit, which some of them then ignore when driving.",
+"One parent forbids a child to use a phone, and the parents of the child’s friends, seeing this example, decide one by one to do the same for their own children.",
+"Parents each want their children to wear plain clothes to parties, but none will act alone in case their child stands out, so all welcome a rule set by the hosts."
+], a: 3, why: "The problem: each family would prefer a change, will not act alone because of the cost to its own child, and is freed by a rule binding everyone. D has all three features. C is the opposite pattern: one family acts alone and others follow, which is what the passage says does not happen. B is collective action without the cost of acting alone. A involves no dilemma at all."},
+{o: [
+"aware they are anecdotal, but treating them as evidence of something exam statistics miss.",
+"treating them as strong evidence that bans on phones improve pupils’ social lives at school.",
+"treating them as anecdotal, and so of little weight in the argument.",
+"treating them as relevant only because the evidence about bans and exam results is mixed."
+], a: 0, why: "‘Such reports are anecdotal, but they concern something that exam statistics were never designed to measure.’ A captures the balance. B drops the acknowledged limitation. C keeps the limitation but drops the relevance. D invents a dependence: the author values the reports because they concern a different good, not because the results evidence is weak."},
+{o: [
+"children should not be allowed to use technology until they can manage it safely.",
+"school is not the right place to teach pupils how to manage their use of technology.",
+"learning to manage a danger does not require practising where it does most harm.",
+"technology is as dangerous to children as heavy traffic is."
+], a: 2, why: "The author accepts that pupils must learn to manage technology, but asks why the lesson should happen during ‘the one part of the day organised around concentration’. C states the principle the analogy illustrates. B is close but too broad: the objection is to practising it during the school day, not to teaching it in school. A overreaches. D takes the analogy literally."}
+]);
+lnatRevise("B", 7, [
+{o: [
+"Space exploration should be funded even while poverty remains, since its budget is a tiny share of public spending.",
+"Since urgent needs will always remain unmet, no project can fairly be judged by whether more urgent needs exist.",
+"The usual objection to space spending proves too much, though each mission must still be justified on its merits.",
+"Those who object to space spending are inconsistent, since they do not apply their principle to their own spending."
+], a: 2, why: "The objection ‘proves too much’, but ‘that must be argued case by case’. C has both halves. A rests the conclusion on the third paragraph’s supporting point and drops the case-by-case qualification. B overreaches: the author still thinks poverty relief ‘should have a strong claim’, so urgency remains relevant. D reduces the argument to a charge of hypocrisy, which is only an illustration."},
+{o: [
+"it relies on a principle which, applied consistently, would rule out spending its proponents accept.",
+"it overlooks the fact that space programmes take only a small share of public spending as a whole.",
+"its proponents are hypocritical, since they continue to spend money on their own holidays.",
+"it wrongly assumes that any money not spent on space would be spent on relieving poverty instead."
+], a: 0, why: "The main criticism is that the objection ‘proves too much’. A says so. B is a secondary point answering a later reply. C misreads the holidays remark: it shows how far the principle would reach, not that the objectors are personally at fault. D is a fair criticism in general, but the author does not make it."},
+{o: [
+"the sums seem large only because space missions attract so much publicity in the press.",
+"the sums are large in absolute terms, so they are rightly scrutinised more closely than others.",
+"the sums are so small that the public is wrong to notice them at all.",
+"the sums draw notice because they are large in absolute terms, though small as a share of spending."
+], a: 3, why: "The paragraph contrasts absolute size (billions) with relative size (‘a fraction of one per cent’). D captures both. A reverses the cause: the sums are conspicuous because of their absolute size, not because of publicity. B approves the scrutiny, which is not the point. C overstates: noticing is not the error; mistaking conspicuousness for size is."}
+]);
+lnatRevise("B", 8, [
+{o: [
+"Translation inevitably loses a poem’s music, so readers should read several translations of it to make up for the loss.",
+"Since every translation of a poem involves sacrifices, no translation can be faithful to the poem it translates.",
+"Readers moved by translated poetry have been moved by a poem’s meaning rather than by its poetry.",
+"Translation loses some features of a poem, but enough of its poetry survives that translated poetry is not a fraud."
+], a: 3, why: "The author grants ‘a real truth’ but rejects the strong form because images, arguments and tones survive. D states this. A misreads the final recommendation: several translations reveal different readings, not compensation for lost music. B pushes the concession into a verdict the author rejects. C is close to the strong claim the author calls ‘condescending’."},
+{o: [
+"a poem’s sound and rhythm matter more than its images, arguments and tone of voice.",
+"a poem consists only of the features that cannot be carried into another language.",
+"no translator can preserve both a poem’s literal meaning and its music.",
+"readers of translations cannot tell how much has been lost from the original poem."
+], a: 1, why: "‘The strong claim assumes that a poem is simply the sum of these untranslatable features’: B. A is weaker: thinking sound matters more is not thinking it is everything, and the strong claim needs the second. C is not mistaken; the author accepts it in the second paragraph. D is not discussed."},
+{o: [
+"suggest that a translation can be a legitimate reading of a poem, though it is not the poem itself.",
+"show that a translation, like a performance of a sonata, can be as good as the original work.",
+"argue that translators, like performers, may depart from the original wherever they think it necessary.",
+"show that, like performances, all translations of a poem are equally valid."
+], a: 0, why: "Each performance ‘is different and none is the sonata itself’, yet no one calls the sonata lost; a translation is likewise ‘one reading’. A states this. B and D overstate: the point is legitimacy, not equality with the original or with other versions (each reveals ‘something the others miss’). C stretches the analogy into a licence the author does not give."},
+{o: [
+"Readers should choose the single translation of a poem that sacrifices least of the original.",
+"A translation that keeps a poem’s music is better than one that keeps its meaning.",
+"Reading several translations of a poem can give a fuller sense of it than reading only one.",
+"A poem’s images and arguments survive translation better than its tone of voice does."
+], a: 2, why: "This is the closing advice: each translation ‘reveals something the others miss’. A contradicts it. B settles a trade-off the author presents as unavoidable and does not rank. D contradicts the third paragraph, which lists ‘tones of voice’ among what survives."}
+]);
+lnatRevise("B", 9, [
+{o: [
+"GDP should be kept but published alongside other indicators, with public debate deciding how to weigh them.",
+"GDP should be replaced by a range of separate indicators, since it measures only market production and nothing else.",
+"GDP should be combined with measures of health and education in a single, more complete index.",
+"GDP is a sound measure of national success, since it measures one thing well."
+], a: 0, why: "A states the final paragraph. B is close but says ‘replaced’ where the author says ‘alongside’ and calls GDP’s narrowness ‘a virtue’. C is the proposal the author argues against. D contradicts ‘The mistake lies… in treating it as a summary of national success’."},
+{o: [
+"show that GDP measures market production less accurately than is usually supposed.",
+"show that GDP rewards harmful activity and should therefore be replaced.",
+"illustrate ways in which GDP can diverge from how well people’s lives are going.",
+"show that critics have overstated what GDP leaves out of its calculations."
+], a: 2, why: "The examples follow ‘GDP was never designed to measure how well people’s lives are going’. C states their role. A contradicts the later claim that GDP measures market production ‘reasonably well’; the issue is what it measures, not how well. B draws the replacement conclusion that the author rejects. D reverses the examples’ purpose."},
+{o: [
+"it would combine components, such as life satisfaction, that cannot be measured reliably.",
+"it would hide disputed judgements about how to weigh its parts behind a look of objectivity.",
+"it would weight its components in ways that most people, if asked, would reject.",
+"it would be less objective than GDP because it includes reported life satisfaction."
+], a: 1, why: "A single index answers value questions ‘invisibly, burying contested judgements inside a number that looks objective’. B says this. A moves the problem from weighting to measurement. C says ‘reject’ where the author says ‘reasonable people disagree’. D is close, but the objection concerns hidden weighting, not including a subjective measure."}
+]);
+lnatRevise("B", 10, [
+{o: [
+"The best post-war concrete buildings should be protected, since future generations are likely to value them as we now value Victorian ones.",
+"Post-war concrete buildings should be judged one by one rather than condemned as a class, since general dislike is an unreliable guide.",
+"Post-war concrete buildings should be adapted rather than demolished, since demolishing and rebuilding releases a great deal of carbon.",
+"Dislike of post-war concrete buildings reflects their neglect rather than anything in their design."
+], a: 1, why: "‘The decision should rest on an assessment of the particular building, not on a general aversion.’ B states this. A rests the case on one of three arguments and presumes which buildings are ‘the best’, whereas the author calls for assessment. C turns ‘frequently the less damaging option’ into a general rule. D overstates ‘much of what people dislike’."},
+{o: [
+"give an example of buildings pulled down out of a passing dislike, whose loss later generations came to regret.",
+"show that the Victorians’ buildings were undervalued by later generations because they were thought too ornate.",
+"show that buildings despised by one generation will always be admired by the next.",
+"show that fine buildings are usually demolished because they have been neglected rather than because they are disliked."
+], a: 0, why: "The stations illustrate the pattern: a generation despised the buildings before it, demolished them, and the loss ‘is now bitterly regretted’. A states this. B adds a judgement the author does not make. C turns a tendency into ‘always’. D brings in neglect, which belongs to the third paragraph."},
+{o: [
+"the next generation will certainly come to admire post-war concrete buildings.",
+"earlier generations were mistaken in every case when they disliked the buildings of the one before.",
+"architectural taste changes more quickly now than it did in the past.",
+"the pattern by which each generation has disliked the buildings of the last is likely to continue."
+], a: 3, why: "The paragraph reasons from past shifts in taste to the risk that ‘we will repeat this pattern’. That needs D. A is stronger than needed: a real risk of regret is enough. B is also too strong: the argument needs only that some losses were regretted. C is irrelevant."},
+{o: [
+"Estates built in other styles during the same period also suffered from underfunding, poor management and concentrated poverty.",
+"Some concrete estates that failed were demolished and replaced by new estates in other styles that also failed.",
+"Estates in the concrete style had far more crime than similar estates in other styles, even with the same funding and management.",
+"Residents of failed concrete estates often blamed the buildings for their problems."
+], a: 2, why: "The third paragraph says the estates failed because of underfunding, management and poverty, ‘which the architecture did not cause’. C holds those factors constant and still finds the architecture linked to worse outcomes. A and B support the author. D reports opinions, which the author says mistake ‘the visible part of a problem’ for its cause."}
+]);
+lnatRevise("B", 11, [
+{o: [
+"Private letters should never be published against the writer’s wishes, since doing so breaks a confidence that the writer was owed.",
+"Private papers may be published once everyone concerned in them is long dead, since the harm of exposure has then faded.",
+"Instructions about unpublished novels may be disobeyed, but instructions about private letters must always be obeyed.",
+"Those who wish to publish a writer’s private letters must justify it, and the writer’s fame should not count in their favour."
+], a: 3, why: "‘The burden of proof should lie on those who wish to publish, and the writer’s fame should count for less, not more.’ D states this. A contradicts ‘This does not mean that no private papers should ever be published’. B is the concession, and it overstates ‘may come to outweigh’. C hardens a difference of degree into a rule the author does not state."},
+{o: [
+"concede that the literary case for disobedience applies to unpublished novels and private letters alike.",
+"argue that publishing a private letter is a different and more serious wrong than publishing an unpublished novel.",
+"argue that unpublished novels may always be published against their authors’ wishes, whatever the circumstances.",
+"show that letters reveal more about how a writer’s work was made than unpublished novels or drafts do."
+], a: 1, why: "Publishing the novel overrules ‘a judgement about quality’; publishing the letter breaks ‘a confidence’ that also involves third parties. B states the contrast. A says the opposite. C goes beyond the passage, which is more lenient about novels but does not say ‘always’. D is not argued."},
+{o: [
+"justified, since the harm of exposure would by then have disappeared.",
+"justified only if the letters were of greater historical value than the writer’s other papers.",
+"potentially justified, if their historical value had come to outweigh the faded harm of exposure.",
+"still wrong, unless the writer had given permission before dying."
+], a: 2, why: "When everyone concerned is long dead ‘the harm of exposure fades, and the historical value of a document may come to outweigh it’. C keeps the conditional. A overstates ‘fades’ as ‘disappeared’ and drops the ‘may’. B invents a comparison with other papers. D contradicts the concession that some papers may be published."}
+]);
+</script>
+<script>
+// Paper C, passages 1–6: harder options.
+lnatRevise("C", 0, [
+{o: [
+"It accepts that choice architecture cannot be avoided, denies that nudges respect liberty, and concludes that the design of defaults should be open to scrutiny.",
+"It accepts that choice architecture cannot be avoided, denies that nudges respect liberty, and concludes that governments should prefer open measures such as taxes and bans.",
+"It accepts that nudges respect liberty, denies that they reflect people’s considered preferences, and concludes that defaults should be disclosed.",
+"It accepts that choice architecture cannot be avoided, argues that nudges are justified only where preferences are uncontroversial, and concludes that they should be restricted to such cases."
+], a: 0, why: "The author grants ‘the first half’ (no neutral presentation), disputes ‘the second half’ (that nudges respect liberty) and concludes that architects should face scrutiny. A traces this. B gets the first two steps right but the wrong conclusion: the author contrasts nudges with taxes and bans without recommending them, and says the honest course is ‘not to abandon choice architecture’. C reverses the second step. D turns the fourth paragraph’s concession (the reply is ‘plausible’ where preferences are uncontroversial) into a restriction the author never proposes."},
+{o: [
+"people who simply follow defaults are not really exercising choice and should not be treated as having consented.",
+"nudges work in the same way as the commercial tactics that shops use to prompt purchases without any reflection.",
+"if a choice were free merely because an alternative was available, plainly manipulated choices would count as free too.",
+"freedom requires not only that alternatives be available but that people actually stop to consider them before choosing."
+], a: 2, why: "The shopper is a reductio: a conception of freedom ‘so thin’ would count even the till-side purchase as free. C states this. B is true of the example but misses its role, which concerns the definition of freedom. A draws a conclusion about consent that the author does not. D supplies a positive definition of freedom that the author never commits to; the passage says only that the thin conception is inadequate."},
+{o: [
+"Exercises of power that cannot be noticed by those affected are, for that reason alone, never justified.",
+"People who are told about a default will often choose to depart from it.",
+"Paternalism that can be openly debated is more likely to be justified than paternalism that works unnoticed.",
+"Power that can be noticed and challenged is, other things being equal, preferable to power that cannot."
+], a: 3, why: "The paragraph objects that ‘what is not noticed is not contested’ and prescribes disclosure. It needs D: visible, contestable power is better. A is too strong; the author allows that hidden paternalism ‘may sometimes be justified’. C concerns whether a policy is justified, whereas the argument needs only that contestability itself has value. B is not needed, since disclosure matters even if most people keep the default."},
+{o: [
+"may well be defensible, but not on the ground that employees were free to opt out.",
+"is defensible because saving for retirement is a preference that almost all employees share.",
+"respects employees’ liberty, since retirement saving is a preference they hold on reflection.",
+"is objectionable unless employees are told that the default exists and why it was chosen."
+], a: 0, why: "Pensions are the author’s example of an uncontroversial preference, so the scheme may be justified, but the ‘thin’ freedom to opt out is not its justification. A captures both points. B is close but states the defence too confidently and leaves out the author’s point about the reason. C revives the claim that nudges respect liberty, which the author rejects. D overstates: the author wants disclosure but does not call undisclosed defaults objectionable in every case."}
+]);
+lnatRevise("C", 1, [
+{o: [
+"Judges should openly accept that they make law, and should therefore leave large changes in the law to Parliament.",
+"Since the declaratory theory constrained judicial reasoning, its abandonment has left judges reasoning as legislators do.",
+"Judges should acknowledge that they make law while recognising limits on the kind of law they are fitted to make.",
+"Judges should continue to justify their decisions by existing principle, as though they were still declaring the law."
+], a: 2, why: "The final paragraph calls for an acknowledgement that judges make law ‘joined to’ an acknowledgement of its limits. C. A turns one example of caution from the fourth paragraph (‘more willing to leave large changes’) into the conclusion. B overstates a risk (‘may feel freer’) as a fact. D comes close to a return to the fiction, which the author says ‘can no longer be sincerely held’."},
+{o: [
+"concede that judges who openly admit to making law are at least being honest about their role in the system.",
+"resist the inference that, since judges now admit to making law, they may properly reason as legislators do.",
+"argue that judges who reason like legislators should be made accountable to the public in the way that legislators are.",
+"show that the abandonment of the declaratory theory has made judges less candid."
+], a: 1, why: "The sentence answers those who ‘welcome this as candour’: admitting a power does not license its wider use. B. A describes the premise the sentence accepts for argument’s sake, not what the sentence does. C proposes a remedy the author does not: the author objects to courts lacking accountability, not by suggesting they acquire it. D is unsupported."},
+{o: [
+"A belief that is not literally true may nonetheless improve the conduct of those who hold it.",
+"A belief that is not literally true should be kept if it improves the conduct of those who hold it.",
+"Legal fictions are usually adopted in order to disguise the exercise of power.",
+"Judges who believed the declaratory theory reasoned more carefully than judges do today."
+], a: 0, why: "The fiction ‘misdescribed the result’ yet ‘constrained the reasoning’. A follows. B adds a recommendation the author rejects for this very fiction (‘not a return to the fiction’). C overgeneralises from the one fiction, which the author says was not ‘merely a disguise’. D compares judges across periods, a claim the passage does not make; it says only that the constraint now survives ‘imperfectly’."}
+]);
+lnatRevise("C", 2, [
+{o: [
+"establish that paying with attention is not in itself exploitative, before showing what is distinctive about platforms.",
+"show that paying with attention was accepted as fair when the price could be seen, and so is fair now.",
+"establish that modern platforms are exploitative in a way that older media were not, because they collect data.",
+"suggest that the charge of exploitation rests on a misunderstanding of how advertising-funded media have always worked."
+], a: 0, why: "The paragraph argues that paying in attention is not exploitative ‘merely because’ it is not money, then says the comparison ‘becomes instructive’, setting up the contrast. A. B draws a conclusion the author goes on to reject. C belongs to the third paragraph and narrows the difference to data, leaving out the expandable attention price. D overstates: the author says the commonplace does not ‘by itself’ support the charge, and goes on to show where it does gain force."},
+{o: [
+"an exchange is unfair whenever one party can decide how much the other pays.",
+"customers who enter a shop willingly have thereby consented to whatever price they are eventually charged.",
+"users would object to the platforms’ terms if they read and understood what those terms allow.",
+"an exchange is unfair if one party can covertly and unilaterally decide how much the other pays."
+], a: 3, why: "The shopkeeper ‘silently’ adjusts the sum. The analogy needs D: covert and one-sided control makes the exchange unfair. A drops ‘covertly’; ordinary sellers set their own prices openly, and the passage does not object to that. B is the opposite of what the analogy implies (‘however willingly’). C goes further than the analogy needs: the unfairness lies in the hidden mechanism whether or not users would object."},
+{o: [
+"Attention-funded platforms exploit their users because the price they extract is hidden from them, so the model should be replaced.",
+"The objectionable feature of attention-funded platforms is a hidden and expandable price, which should be made visible to users.",
+"Users of free platforms are not exploited merely because they pay in attention, but the platforms should disclose what data they collect.",
+"Attention-funded platforms should be required to offer versions that take less of their users’ time and data."
+], a: 1, why: "The exploitation lies in a price that is invisible and ‘continually raised’, and ‘the remedy lies… in making the price visible’. B. A gets the diagnosis right but the remedy wrong: ‘less in abolishing the model’. C narrows the price to data and drops attention, the price the platform raises. D is one of the proposals that serves the conclusion, not the conclusion itself."},
+{o: [
+"Most users would rather pay with attention than with money for the services they use.",
+"Users who are shown how long they spend on a platform each day seldom change their behaviour as a result.",
+"Most users judge accurately how much time and data they give up on such platforms, and adjust their use.",
+"Platforms already disclose their data practices in terms of service that are freely available to every user."
+], a: 2, why: "The argument depends on the price being invisible and set ‘beneath the user’s awareness’. If users know the price and respond to it, the premise fails. C. A is compatible with the argument. B weakens the proposed remedy rather than the diagnosis, and arguably supports the claim that the techniques work below awareness. D is already acknowledged: such documents exist but ‘almost nobody reads’ them."}
+]);
+lnatRevise("C", 3, [
+{o: [
+"it generalises from trivial decisions made on instruction to the deliberate choices that concern the criminal law.",
+"it assumes that conscious awareness of a decision must come before the brain activity that produces it.",
+"it presupposes that a person is something distinct from the physical processes of their brain.",
+"it treats the fact that decisions have physical causes as showing that they are not free."
+], a: 2, why: "The objection introduced with ‘More fundamentally’ is that the inference assumes ‘a ghostly chooser’ separate from the brain. C. A is the first and less fundamental objection. B describes a consequence of the mistaken picture (the chooser ‘ought to act first’), not the presupposition the author singles out. D is close, but it is the author’s conclusion from the objection (‘is not a discovery that undermines agency’) rather than the objection itself."},
+{o: [
+"is too complacent, since the law could not ignore a genuine demonstration that no one could act otherwise.",
+"supports the right practical conclusion, but for an inadequate reason.",
+"is mistaken, since the law should take the experiments’ conclusions seriously.",
+"correctly explains the law’s indifference to experiments that show less than is claimed."
+], a: 1, why: "Lawyers are ‘right to be’ unmoved, ‘though not always for the right reasons’, and this reason is ‘too complacent’. B captures both halves. A is accurate about the criticism but leaves out the author’s agreement with the conclusion. C overstates: the author thinks the experiments show ‘much less than is claimed’. D ignores the criticism."},
+{o: [
+"the experiments’ subjects were not making the kind of deliberate choice with which the law is concerned.",
+"the experiments presuppose that their subjects possess the very capacities they claim to disprove.",
+"neuroscience can identify impaired capacities, but cannot show that capacities exist.",
+"the experiments show only that subjects lacked control when acting spontaneously."
+], a: 1, why: "Subjects ‘must understand, deliberate and control themselves in order to take part’, so the experiments cannot coherently show those capacities to be illusions. B. A is the earlier, separate objection. C reverses the claim: the sentence says neuroscience cannot show the capacities are illusory. D misreads the experiments, which concern timing, not a lack of control."}
+]);
+lnatRevise("C", 4, [
+{o: [
+"Whether a statue should remain depends less on its subject’s character than on whether it was put up through a fair process.",
+"Statues of controversial figures should be moved from places of honour to museums, where their history can be explained.",
+"Whether a statue stays turns on what a community now chooses to honour, a question to be settled openly and deliberately.",
+"Since a statue expresses its community’s view, it should remain unless the present community decides openly to remove it."
+], a: 2, why: "The question is ‘what a community now wishes to honour’, decided ‘deliberately and in the open’. C. A shifts attention to the original process, whereas the author cares about present endorsement. B generalises the museum example, which the author denies (‘It does not follow… that every statue… should go’). D adds a presumption in favour of keeping statues that the passage does not set."},
+{o: [
+"a statue in a museum honours its subject less but explains its subject more fully.",
+"the new setting changes what the statue does, from endorsing its subject to helping people understand it.",
+"a statue in a museum ceases to be part of the shared space in which the community expresses its values.",
+"a statue’s meaning depends entirely on the setting in which it is displayed, not on its subject."
+], a: 1, why: "In the square the statue honours; in the museum, with an account of its making, it explains. B names this change of function. A treats it as a difference of degree, whereas the author describes a move from one function to another. C is true but is not what the phrase implies. D overstates ‘entirely’."},
+{o: [
+"Statues displayed in museums are often seen by far fewer people than statues in public squares.",
+"Accounts displayed beside statues in museums often fail to explain who paid for them and why.",
+"Many statues are too large to be displayed in museums.",
+"Visitors to museums seldom read the explanatory material displayed beside exhibits."
+], a: 3, why: "The paragraph claims that a moved statue becomes a means of ‘explanation’ through the account placed beside it. If nobody reads the account, that fails. D. B is tempting, but it shows only that accounts could be better, not that the move fails to explain. A concerns audience size, not whether the statue explains. C is a practical obstacle rather than a flaw in the argument."},
+{o: [
+"A statue should remain wherever a community judges that its subject’s achievements outweigh their wrongs.",
+"Two communities could reasonably reach different decisions about statues of the same historical figure.",
+"A statue erected by a past community should be removed if the present community did not choose it.",
+"Removing a statue is justified only if it is then displayed with an account of its making."
+], a: 1, why: "‘Communities may reasonably differ’ about what to honour. B. A offers a single balancing test, whereas some communities may find that no honour ‘can be detached’ from the wrongs, whatever the balance. C overstates: the author asks whether to go on endorsing an earlier choice, not that every inherited statue should go. D makes the museum illustration a condition."}
+]);
+lnatRevise("C", 5, [
+{o: [
+"The moral hazard argument does not justify refusing to research reflecting sunlight, though deploying it faces serious objections.",
+"Reflecting sunlight should be researched and, if it proves safe enough, deployed alongside continuing cuts in emissions.",
+"The moral hazard argument fails because there is little evidence that a partial remedy would weaken the will to cut emissions.",
+"The serious objections to reflecting sunlight concern its deployment rather than its study, so research into it should continue."
+], a: 0, why: "The author rejects the moral hazard objection to research, concedes ‘serious objections’ to deployment, and concludes that studying it in advance is better. A. B goes further by endorsing deployment, which the author leaves open. C gives one of several reasons as if it were the whole argument. D gets the order backwards: the deployment objections are conceded, not the reason for research; the reason is the failure of the moral hazard argument."},
+{o: [
+"the chance that a safeguard will encourage riskier behaviour is not in itself enough reason to withhold it.",
+"safeguards encourage riskier behaviour only to a modest degree, too small to matter in practice.",
+"fears about moral hazard have always proved unfounded once a safeguard was actually introduced and its effects observed.",
+"a safeguard should be introduced whenever the harm it prevents exceeds the harm caused by the behaviour it encourages."
+], a: 0, why: "In those cases ‘a modest effect… was observed’ but ‘in none did it justify withholding the protection’. A. B generalises from the cases mentioned to all safeguards. C contradicts the admission that some effect was seen. D turns the author’s framing of the question into a rule for introducing safeguards, which the passage does not state."},
+{o: [
+"Reflecting sunlight would worsen ocean acidification by allowing carbon emissions to continue.",
+"Ocean acidification is a more serious harm than the warming that reflecting sunlight would reduce.",
+"Reflecting sunlight could not on its own deal with all the harms caused by carbon emissions.",
+"Reflecting sunlight would do nothing to reduce warming caused by carbon dioxide in the oceans."
+], a: 2, why: "Acidification is caused ‘by carbon dioxide itself rather than by warming’, so cooling ‘would do nothing about’ it. C follows. A turns ‘do nothing about’ into ‘worsen’ by way of an inference the passage does not make. B is not suggested. D confuses acidification with warming."}
+]);
+</script>
+<script>
+// Paper C, passages 7–12: harder options.
+lnatRevise("C", 6, [
+{o: [
+"show that the comparison with chess, properly understood, supports the view that mathematics is invented rather than discovered.",
+"show that the view that mathematics is invented cannot explain why its consequences are fixed once its rules are chosen.",
+"show that mathematics, unlike chess, has consequences that are discovered by its practitioners rather than chosen by them.",
+"show that even the view that mathematics is invented must allow that its consequences are discovered, then raise a problem for it."
+], a: 3, why: "The analogy ‘cuts both ways’: the constructivist must admit ‘an element of discovery’, and the contrast with chess then raises the question of usefulness that the constructivist cannot answer. D. A is the constructivist’s use of the analogy, which the author turns against them. C reverses the point: chess too has discovered consequences (‘No player decides by fiat’). B misplaces the difficulty: fixed consequences are something the constructivist can accept; the problem is usefulness."},
+{o: [
+"Mathematicians working independently arrive at the same results.",
+"Mathematical results can be confirmed by observing the world.",
+"Theorems seem to have been true before anyone proved them.",
+"Mathematical truths would hold even if no one ever proved them."
+], a: 1, why: "The other three options are the marks of discovery listed in the first paragraph. B is not; the second paragraph says numbers ‘cannot be observed’. Do not confuse this with the third paragraph’s point that mathematics is useful in describing the world, which is a separate claim and not made in the first paragraph."},
+{o: [
+"a significant point in favour of the view that mathematics describes something real.",
+"a decisive objection to the view that mathematics is a human construction like chess.",
+"evidence that mathematical objects can, after all, be observed indirectly through physics.",
+"a fact that both sides of the dispute can explain equally well."
+], a: 0, why: "It is ‘the strongest card in the hand of those who think mathematics describes something real’. A. B overstates: a strong card is not a decisive objection, and the constructivist merely has ‘no obvious answer’. C contradicts ‘cannot be observed’ and goes beyond the passage. D contradicts the claim that the constructivist has no obvious answer."},
+{o: [
+"Mathematicians invent their concepts but discover what follows from them, which settles the long dispute between the two views.",
+"The dispute cannot be settled until it is explained why mathematics describes the physical world as well as it does.",
+"Mathematics is partly invented and partly discovered, but its usefulness shows that the discovered part is more important.",
+"The choice between ‘discovered’ and ‘invented’ may be false, and the more important question is why mathematics fits nature so well."
+], a: 3, why: "The final paragraph suggests the dispute is ‘less sharp than it appears’ and redirects attention to why mathematics describes nature. D. A overstates the tentative ‘Perhaps’ into ‘settles’. C ranks the two parts, which the author does not do. B makes the dispute depend on the usefulness question, whereas the author suggests that question is more interesting than the dispute."}
+]);
+lnatRevise("C", 7, [
+{o: [
+"Intention cannot be excluded from interpretation, since the words of a work, taken in their public sense, do not settle its meaning by themselves.",
+"Interpretation should rely on the purpose evident from a work in its setting rather than on the evidence of letters, drafts and biography.",
+"The critics were wrong to reject intention, since a work’s meaning depends in the end on what its author was trying to do.",
+"Whether intention governs meaning depends on what it is: a private mental state does not, but the purpose evident from a work in its setting does."
+], a: 3, why: "The final paragraph separates two senses of intention, rejecting one and accepting the other. D. A is the second paragraph’s sub-conclusion and leaves out the distinction. C overstates: the critics were ‘right’ about several things, and they were wrong only about intention in the public sense. B draws a practical rule the author does not state: biography is ‘often a poor substitute’, not excluded."},
+{o: [
+"show that the words of a work cannot be understood without knowing its author’s private state of mind.",
+"show that the public sense of the words cannot by itself settle what a work means.",
+"show that critics have often mistaken irony for sincerity.",
+"argue that a work can never be fully understood by its readers."
+], a: 1, why: "‘Nothing in the words alone settles which’, so the critics’ appeal to the public sense of words is not enough. B. A goes too far: the author resolves the problem with public purpose, not private mental states. C and D are not suggested; the author explains how we do decide."},
+{o: [
+"relied, in practice, on a form of intention while claiming to have done without it.",
+"in practice made use of authors’ private intentions while claiming to rely only on the text.",
+"were right to exclude intention but wrong to exclude the work’s setting.",
+"failed to exclude intention because they did not define it clearly."
+], a: 0, why: "Intention came back ‘in this second form’, as public purpose. A. B gets the form wrong: what returned was the public sense, not private intentions. C misdescribes what came back in. D offers a cause the passage does not give."}
+]);
+lnatRevise("C", 8, [
+{o: [
+"Selecting by ability is justified because tasks must be done well, but the belief that it shows who deserves their rewards should be rejected.",
+"A perfect meritocracy would be no fairer than the present one, since ability itself is largely the product of genes and upbringing.",
+"Meritocracy should be resisted because, as its originator warned, it produces a new aristocracy that is harder to dislodge than the old.",
+"Selection by ability should be confined to tasks such as surgery and flying, where competent performance is essential to safety."
+], a: 0, why: "The final paragraph separates the case from competence, which it accepts, from the claim of desert, which ‘should be resisted’. A. B overstates the third paragraph’s point that the earned/unearned distinction is ‘less clear’. C relies on the originator’s warning, which the author takes seriously but does not adopt as the conclusion. D treats the surgeons and pilots as a limit rather than as illustrations."},
+{o: [
+"suggest that meritocracy has failed to achieve what its originator intended.",
+"show that the society it describes has now come into being.",
+"point out that the idea was first presented as a danger rather than as an ideal.",
+"argue that the term should no longer be used in its present sense."
+], a: 2, why: "The contrast is between an ideal ‘almost everyone professes’ and a word ‘coined… as a warning’. C. A reverses the originator’s position: it was a warning, not a goal. B treats an imagined society as actual. D is not proposed."},
+{o: [
+"exaggerates how far wealth can buy tutoring, connections and the appearance of merit.",
+"proposes a remedy that would make inequality worse.",
+"overlooks the role that genes and upbringing play in producing the abilities it rewards.",
+"objects only to meritocracy’s imperfect realisation, not to the ideal itself."
+], a: 3, why: "The usual criticism ‘is true’ but ‘implies that the remedy is to realise it more fully’. D. A contradicts ‘This is true’. B goes further than the author, who says only that a perfect meritocracy would have ‘problems of its own’. C is the author’s own later point, not the stated difference between the two criticisms."},
+{o: [
+"capacities produced by genes and upbringing are entirely beyond a person’s control, however hard they work.",
+"a person cannot fully deserve an advantage that comes from factors they are not responsible for.",
+"advantages that result from a person’s effort are deserved, while those that result from natural ability are not.",
+"most people who succeed owe their success to their upbringing rather than their effort."
+], a: 1, why: "The step from ‘no one can claim credit’ for one’s capacities to doubt about desert needs B. A is stronger than needed (‘largely’, not ‘entirely’). C contradicts the passage, which includes ‘the disposition to work hard’ among the unearned capacities. D is an empirical claim the argument does not need."}
+]);
+lnatRevise("C", 9, [
+{o: [
+"Donors should give where evidence shows their money does most good, since sentimental giving amounts to negligence.",
+"The effectiveness movement is mistaken, since the most valuable work done by charities is the work that cannot be measured.",
+"Efforts whose effects cannot be measured, such as campaigns for legal reform, deserve as much support as those whose effects can be.",
+"Giving by evidence is sound in principle, but giving only where effects can be measured would neglect valuable work that cannot be."
+], a: 3, why: "The author accepts the movement’s argument as ‘powerful’ but identifies what the method cannot see. D. A is the movement’s case without the author’s qualification. C asserts equal value, whereas the author says only that their value ‘cannot be shown’, not that it equals anything. B overstates both the rejection and the ‘may’ in ‘may, over decades, do more good’."},
+{o: [
+"set out the strongest objections to the evidence-based approach before answering them.",
+"show that the evidence-based approach is correct in every respect but one.",
+"dismiss some common objections to the approach before the author raises one they think more serious.",
+"concede that donors are entitled to give as they wish, while denying that measurement is difficult."
+], a: 2, why: "‘Much of the criticism… is weak’; two objections are rebutted; then comes ‘A more serious difficulty’. C. A calls them the strongest, whereas the author calls them weak. B overstates what the paragraph does. D gets the second half wrong: the author concedes the difficulty (‘difficulty is a reason to measure carefully’)."},
+{o: [
+"because a programme’s effects can be measured, the programme must be more valuable than those whose effects cannot.",
+"because an effort’s benefits cannot be quantified, they may safely be treated as non-existent.",
+"because the benefits of some efforts are delayed, they should be valued less than immediate benefits.",
+"because sentiment is unreliable, it should play no part in decisions about giving."
+], a: 1, why: "The target is the move from ‘cannot be measured’ to ‘has no value’. B. A is a related comparison, but the sentence concerns the inference from the absence of numbers, not a ranking between programmes. C concerns timing, not measurement. D is closer to a view the author partly shares."}
+]);
+lnatRevise("C", 10, [
+{o: [
+"show that language loss, unlike extinction, is not a real loss.",
+"show that minority languages are mostly lost through prohibition rather than choice.",
+"argue that campaigns to save languages, unlike those to save species, should not be pursued.",
+"identify a respect in which comparing endangered languages with endangered species is misleading."
+], a: 3, why: "The comparison ‘obscures a difference’: languages are often abandoned by choice. D. A goes further than the author, who still sees a case for intervention. C draws a conclusion contrary to the final paragraph. B reverses the passage: prohibition ‘has happened’ but is not the main cause."},
+{o: [
+"parents choose the dominant language without thinking about what is lost.",
+"the choice is shaped by others, such as the children themselves, as much as by parents.",
+"the choice is made under conditions that make keeping the minority language costly.",
+"parents would keep the minority language if they were given a free choice."
+], a: 2, why: "The circumstances described (services, jobs and education only in the dominant language, and a stigma attached to the old one) make the alternative costly. C. D overstates: the author says the choice ‘does not tell us what they would do if the costs were removed’, which is not a claim about what they would do. A contradicts ‘for understandable reasons’. B is not claimed."},
+{o: [
+"Bilingual schooling turned out to cost governments less than had been expected when it was introduced.",
+"Many families who took up bilingual schooling later abandoned the minority language at home all the same.",
+"Almost all the families who took up bilingual schooling had already kept the minority language at home.",
+"Many families in the same areas did not take up the offer of bilingual schooling for their children."
+], a: 2, why: "The inference is that removing the penalty makes families keep the language. If take-up came only from families who never gave it up, the evidence says nothing about those who did. C. B is tempting, but it concerns what happened later, not whether take-up showed a response to exclusion. D is consistent with the claim that ‘many’ families took up the offer. A is irrelevant."},
+{o: [
+"Offering schooling in the minority language in place of the dominant one, to protect the language.",
+"Funding efforts to record minority languages before their last speakers die.",
+"Leaving language choices to families, since their decisions reflect their own priorities.",
+"Offering schooling in both the minority and the dominant language to families who want it."
+], a: 3, why: "The author favours removing penalties through bilingual education. D. A would sacrifice prospects in the dominant language and edges towards ‘preservation for its own sake’. C is the ‘indifference’ the author rejects, because present choices are made under costly conditions. B does nothing about those conditions."}
+]);
+lnatRevise("C", 11, [
+{o: [
+"The placebo effect depends on the ritual of treatment, such as the consultation, rather than on deceiving the patient.",
+"Limited evidence that placebos may work without deception challenges the assumption that using them requires dishonesty.",
+"Doctors may now ethically prescribe placebos, since they work even when patients know what they are taking.",
+"The open-label placebo studies are too small and too limited to support any conclusion about honesty in medicine."
+], a: 1, why: "The author reports the findings, qualifies them, and concludes that ‘even on a cautious reading’ they ‘unsettle the assumption’. B. A states as settled what the author presents conditionally (‘If these results hold… may not depend’). C draws a practical recommendation the author does not make. D contradicts ‘even on a cautious reading’."},
+{o: [
+"Patients who knew they had been treated may have been more inclined to report improvement.",
+"The conditions studied were mostly those whose symptoms can be measured objectively.",
+"Patients may have guessed, despite what they were told, that the pills they received were active.",
+"The trials did not compare patients given open placebos with any group of patients given no treatment."
+], a: 0, why: "This is the third limitation listed. A. B reverses the second limitation (symptoms ‘reported by patients rather than measured’). C conflicts with the trial design, in which patients were told openly. D contradicts the passage, which describes exactly that comparison."},
+{o: [
+"the time and attention a doctor gives may itself help a patient improve.",
+"longer consultations would be more effective than many active treatments now prescribed.",
+"brief consultations have been shown to harm patients’ recovery from pain and fatigue.",
+"patients improve chiefly because of the manner in which care is given."
+], a: 0, why: "If part of the benefit comes from ‘the manner in which care is given’, hurried consultations may lose some of it. A. B is a comparison the passage does not make. C overstates ‘may be costing’ and contradicts ‘than anyone has measured’. D turns ‘a substantial part’ into ‘chiefly’."}
+]);
+</script>
+<script>
+// Paper D, passages 1–6: harder options.
+lnatRevise("D", 0, [
+{o: [
+"The jury should be kept for its legitimacy, but its deliberations should be opened to study so that its accuracy can be tested.",
+"The case for the jury rests more on its legitimacy than on its accuracy, which the evidence shows to be mixed.",
+"The jury’s legitimacy depends on a reputation for fairness that its secrecy prevents anyone from testing.",
+"The jury may well deserve to be kept, but the secrecy of its deliberations is harder to justify than the institution itself."
+], a: 3, why: "‘The case for keeping them closed is weaker than the case for keeping the jury.’ D states the comparison. A goes further: the author argues that the case for secrecy is ‘weaker’, not that the deliberations should be opened. C is the premise from which the conclusion is drawn. B restates the defenders’ position, which the author says is ‘less than its defenders suppose’."},
+{o: [
+"show that the available evidence suggests juries generally follow legal directions.",
+"illustrate the limits of the evidence that researchers are able to gather.",
+"show that the secrecy of jury deliberations has made research into juries impossible.",
+"explain why the findings about juries’ understanding of directions are mixed."
+], a: 1, why: "Each method has a stated limitation: mock jurors know nothing is at stake, and questionnaires cannot reveal ‘how they reasoned together’. B. A reports a finding that comes next rather than describing what the examples do. C overstates: research is possible, only limited. D links the methods’ limits to the mixed results, a causal claim the passage does not make."},
+{o: [
+"largely accepting, since the author regards it as stronger than the critics allow.",
+"sceptical, since the author thinks its defenders overstate it.",
+"qualified acceptance: the author grants its force but argues that it does not justify the jury’s secrecy.",
+"qualified acceptance: the author grants its force but argues that juries’ power to refuse to convict is rarely used."
+], a: 2, why: "‘Stronger than its critics allow, but… less than its defenders suppose’, and the limit concerns secrecy. C. A and B each capture only half of the sentence. D has the right attitude but the wrong limitation: the rare use of the power is part of the defenders’ case, not the author’s qualification."},
+{o: [
+"Studying jury deliberations, if the law allowed it, would reveal clearly whether they are generally sound.",
+"Jury deliberations are in fact less sound than the public currently believes them to be.",
+"The public would continue to accept jury verdicts even if it learned how juries actually reason in private.",
+"The public’s interest in knowing how juries reason outweighs whatever is gained by keeping their deliberations secret."
+], a: 3, why: "The author says the study is beneficial ‘either way’ and concludes the case for secrecy is weak. That needs D: the benefits are not outweighed by the reasons for secrecy. A is close, but the argument does not need research to be conclusive, only for there to be an interest in knowing. C is not needed: if deliberations are poor, the public ‘has an interest in knowing’ whatever it then thinks. B is explicitly left open."}
+]);
+lnatRevise("D", 1, [
+{o: [
+"Endless life would not become tedious, since many of life’s goods can be returned to without exhaustion.",
+"The argument that endless life would be undesirable because it would become tedious is not persuasive.",
+"Whether immortality is desirable depends on whether character can change gradually over a very long life.",
+"Immortality would be desirable for the person living it, though perhaps not for society."
+], a: 1, why: "The author answers both horns of the boredom argument and concludes that any objection ‘will have to be found elsewhere than in boredom’. B. A overstates the author’s reply into a positive claim and rests it on only one of the two answers. C makes the second answer the deciding question. D goes beyond ‘it may still be that immortality would be undesirable’."},
+{o: [
+"some valuable activities are never completed, and so do not run out however often they are pursued.",
+"an immortal life would be worth living as long as it included friendship and conversation.",
+"people who grow tired of the things that make life worth living are unusual.",
+"activities are more valuable than projects because they can be repeated without being used up."
+], a: 0, why: "Some goods are ‘activities that can be returned to without exhaustion’ rather than projects to be completed. A. B goes too far: friendship is one example, not a sufficient condition. C contradicts ‘Some people do, of course, grow tired’. D ranks activities above projects, which the author does not do."},
+{o: [
+"a person’s character changes at roughly the same rate throughout life, however long that life lasts.",
+"the person of sixty is in every important respect the same person as the child of six they once were.",
+"gradual, intelligible change that preserves continuity over a normal lifespan could do so over a far longer one.",
+"people do not regard their own childhood as the life of a stranger, however much they have changed since."
+], a: 2, why: "The paragraph extends what holds ‘over seventy years’ to ‘seven hundred’ without further argument. C. A is more specific than the argument needs: change may vary in speed as long as it stays intelligible. B contradicts ‘very different’. D is stated in the passage, so it is a premise, not an assumption."},
+{o: [
+"Most people who have lived to a great age report that they found their final decades tedious and repetitive.",
+"Some people grow tired of friendship and music within an ordinary lifetime.",
+"Even music and conversation are found to lose their appeal after very long periods of repetition.",
+"People’s characters change more in old age than at any other time of life."
+], a: 2, why: "The author’s main reply is that some activities can be returned to ‘without exhaustion’. If even those wear out over very long periods, the reply fails. C. A is weaker: tedium in old age may come from illness or loss rather than repetition, and it concerns ordinary lifespans. B is something the author already concedes. D does not bear on boredom."}
+]);
+lnatRevise("D", 2, [
+{o: [
+"Rankings should be replaced by separate figures, since combining them requires weightings that the compilers of tables choose arbitrarily.",
+"Rankings are not neutral, since each embodies a view of what a university is for.",
+"Rankings encourage universities to improve their scores rather than the quality that those scores were originally meant to measure.",
+"Separate measures may be informative, but a single ranking presents a value judgement as fact and distorts institutions’ priorities."
+], a: 3, why: "The final paragraph separates useful individual figures from the combined ranking and names both of its problems. D. A recommends replacement, which the passage does not do, and calls the weightings ‘arbitrary’ when the author says they embody a view. C is the third paragraph’s sub-conclusion. B is the second paragraph’s."},
+{o: [
+"may change because of the compilers’ decisions rather than anything the university has done.",
+"reflects the compilers’ views of what a university is for rather than its real quality.",
+"is more likely to be high if the university is large and strong in the sciences.",
+"does not depend on anything the university itself has done."
+], a: 0, why: "‘Small changes in weighting can move a university many places, though nothing about the university has changed.’ A. B overstates: the weighting embodies a view, but the ranking still draws on real measures. C is true only of tables that weight citations heavily. D drops the word ‘may’ and the cases where the university itself changes."},
+{o: [
+"how universities can improve their scores without being in any way dishonest.",
+"how a measure can be improved without improving what it indicates.",
+"why universities respond to the incentives that rankings create for them.",
+"how rankings come to favour some kinds of university over others."
+], a: 1, why: "Both are cases where ‘the cheapest way to improve a score’ is not to improve the thing measured. B. A is true but secondary: the absence of dishonesty is noted after the examples. C states the cause rather than what the examples show. D belongs to the second paragraph’s point about weighting."}
+]);
+lnatRevise("D", 3, [
+{o: [
+"it relies on a claim about the nature of genes that is not true.",
+"its proponents do not accept the conclusions about other patents to which it would lead.",
+"if applied consistently, it would condemn many patents that the law and its proponents accept.",
+"it disguises what is really an empirical concern as a more elevated claim of principle."
+], a: 2, why: "The argument ‘would condemn much else that the law has long accepted’, and its proponents ‘rarely followed their argument this far’. C. B is the second half alone; on its own it describes inconsistency, not why the argument is weak. D is the author’s diagnosis of what drove the objection, which comes after the criticism. A is not suggested."},
+{o: [
+"show that the effort involved in finding something does not make it an invention.",
+"show that genes, like diamonds, are valuable because they are rare.",
+"show that a gene found in the body belongs to no one.",
+"show that patent holders were claiming ownership of information rather than of objects."
+], a: 0, why: "Information found in nature ‘is not an invention, however much effort was required to find it’. A. D is a claim in the same paragraph, but the diamond, a physical object, does not illustrate it. C goes beyond invention to ownership in general. B is not suggested."},
+{o: [
+"Their objection was really driven by the patents’ practical effects, though presented as a matter of principle.",
+"They were unaware that their argument would also condemn patents on drugs derived from plants and on microorganisms.",
+"They would have opposed much of modern pharmacology too, if they had thought their position through to the end.",
+"Their argument was a cover for commercial interests opposed to the patent holders."
+], a: 0, why: "The author suggests what drove them was ‘the first, empirical concern, presented in more elevated terms’. A. B claims to know what they were aware of, which the passage does not. C is a conditional the author uses to reach the inference, not the inference itself. D invents a motive."},
+{o: [
+"the decision to stop granting gene patents was right, since genes are part of a common human heritage.",
+"patents on products derived from nature should be granted only where the product is useful.",
+"the evidence that gene patents impeded research is conclusive.",
+"the case against gene patents is better made on practical grounds than on grounds of principle."
+], a: 3, why: "The author welcomes the decision ‘on balance rightly’, gives the empirical claim ‘some support’, and finds the principled claim ‘less secure’. D. A gives the right verdict for the reason the author doubts. C overstates evidence that is ‘disputed’. B proposes a test the passage does not discuss."}
+]);
+lnatRevise("D", 4, [
+{o: [
+"Moderate increases in the minimum wage have had small effects on employment, if any, in the conditions studied.",
+"Minimum wages can be raised further than critics believed without large job losses, though at some uncertain level they must cost jobs.",
+"The elementary theory of the minimum wage is correct in principle, so there is a level above which increases cost jobs.",
+"Since the safe level is uncertain, each increase in the minimum wage should be small and carefully measured."
+], a: 1, why: "The objections become decisive at a point ‘higher than they assumed’, but ‘at some level the predicted effects must appear’. B. A is the second paragraph’s finding. C keeps only half the conclusion. D turns ‘an experiment whose results we can learn from’ into a rule about the size of increases, which the author does not set."},
+{o: [
+"show that the evidence from the studies on the minimum wage was misread.",
+"offer possible explanations of why moderate rises in the minimum wage may not cost jobs.",
+"show that employers hold down wages wherever their workers cannot easily move to other jobs.",
+"explain why the critics’ objections to the minimum wage are mistaken in principle."
+], a: 1, why: "‘Several explanations have been offered’ for the finding. B. C turns one tentative explanation (‘may be held below’) into a definite claim and the whole point. D contradicts the final paragraph: the critics were not ‘wrong in principle’. A is not suggested."},
+{o: [
+"Workers may not be able to move easily to another job, giving employers power to hold down wages.",
+"Higher pay may reduce the costs of staff turnover.",
+"Higher wages may make workers more productive, offsetting their cost to employers.",
+"Costs may be passed on in small price increases spread among many customers."
+], a: 2, why: "A, B and D appear in the third paragraph. C sounds like B (both involve benefits of higher pay), but productivity is not mentioned; the passage mentions only turnover costs."}
+]);
+lnatRevise("D", 5, [
+{o: [
+"Conscientious objection should be protected only where enough other practitioners are available to provide every lawful service.",
+"Doctors’ right to object should be treated in the same way as the accommodations long made for lawyers and pharmacists.",
+"The right of conscientious objection should be kept because medicine depends on doctors who refuse to do what they believe is wrong.",
+"Conscientious objection should be protected where it does not deny patients care, on conditions such as openness and prompt referral."
+], a: 3, why: "The final paragraph sets out a course ‘between abolition and unlimited licence’, with conditions. D. A gets the system-wide point the wrong way round: ensuring enough willing practitioners is a duty of the system, not a precondition of protection. C is a supporting reason from the third paragraph. B turns an analogy into a policy."},
+{o: [
+"its reasoning would condemn accepted accommodations of professionals’ convictions in other fields.",
+"it would leave patients without care in areas where many doctors object to a lawful service.",
+"its proponents accept the accommodations of conscience that already exist in other professions.",
+"it would produce doctors who no longer exercised moral judgement in any part of their work."
+], a: 0, why: "The lawyer and the pharmacist show that the reasoning would also condemn accepted accommodations. A. B reverses the point: patients losing access is where the author says the argument ‘has force’. C misstates the structure: the point is what the reasoning implies, not what its proponents accept. D is the separate consideration in the third paragraph."},
+{o: [
+"doctors should refuse to prescribe drugs that patients demand, whatever the patient’s condition.",
+"doctors made to ignore their consciences in some matters may become less willing to act on them in others.",
+"doctors who object to procedures are more conscientious in their work than those who do not.",
+"a doctor’s conscience is the only real safeguard against unsafe practice by colleagues."
+], a: 1, why: "‘A profession that requires its members to set aside their moral judgement in some areas can hardly expect them to exercise it vigorously in others.’ B. A drops the qualification (drugs a patient ‘does not need’). C compares individual doctors, which the passage does not do. D overstates ‘depends on’ as ‘the only safeguard’."}
+]);
+</script>
+<script>
+// Paper D, passages 7–12: harder options.
+lnatRevise("D", 6, [
+{o: [
+"Digital records should be preserved selectively, since total preservation threatens the privacy of the living and encourages careless history.",
+"The case for preserving digital records is weakened by the difference between private records gathered deliberately and those that survived by accident.",
+"The question about digital records is not whether to keep them but on what terms, including protection for the living and candour about privacy.",
+"Since no one can predict what future scholars will want, digital records should be preserved, but only with the knowledge of those who create them."
+], a: 2, why: "‘The question, then, is not whether to preserve but on what terms.’ C. A turns ‘on what terms’ into a policy of selection, and the second paragraph warns that selecting by present significance discards what later matters. B is the third paragraph’s point. D adds a requirement of knowledge or consent that the author does not lay down."},
+{o: [
+"concede a point in favour of keeping records widely, before objecting to total preservation.",
+"show that archivists cannot be trusted to judge what will later prove historically significant.",
+"establish that private records, such as household accounts and letters, are the most valuable historical sources.",
+"argue that nothing should be discarded, since what will later seem significant cannot be predicted now."
+], a: 0, why: "‘In one respect it is right’, and the next paragraph begins ‘But’. A. B overstates ‘notoriously unreliable’ judgement as untrustworthy archivists. C generalises from ‘some of the richest sources’. D is the conclusion the paragraph’s point seems to support but which the author goes on to resist."},
+{o: [
+"gives a distorted picture of the person, since it was not composed by them.",
+"is a more complete record of a person’s life than any earlier archive could ever provide.",
+"reveals more about a person than they would choose to show in a portrait.",
+"amounts to a detailed picture of a person put together without their taking part."
+], a: 3, why: "To sit for a portrait is to take part in it; this one was made without them. D. A shifts from consent to accuracy. C is close, but it concerns how much is revealed, whereas the image stresses non-participation. B may be true but misses the point of ‘never sat for’."},
+{o: [
+"Historians working with large digital archives have been found to rely mostly on automated searches to find their material.",
+"Earlier historians often misjudged the significance of the few records they had.",
+"Tools for analysing large archives have been shown to make historians read the most relevant documents more closely.",
+"Much of the material preserved in digital archives is never consulted by any researcher at all."
+], a: 2, why: "The paragraph worries that abundance encourages patterns ‘extracted from data that no one has actually read’. If the methods lead historians to read relevant documents more closely, the worry fails. C. A, if anything, supports the author. B concerns scarcity, not whether abundance breeds less reflective habits. D is consistent with the author’s concern."}
+]);
+lnatRevise("D", 7, [
+{o: [
+"A convention requiring parliamentary approval for military action is justified, provided it is defined so as to deal with its costs.",
+"Parliamentary approval is valuable because it confers legitimacy, although it does not make decisions to go to war wiser.",
+"A convention requiring parliamentary approval should be kept, but with an exception for emergencies and for operations needing secrecy.",
+"The costs of requiring a parliamentary vote are real, but they are outweighed by the value of shared responsibility."
+], a: 0, why: "The costs ‘argue for a carefully defined convention rather than for none’. A. B is the second paragraph’s sub-conclusion. C misstates the remedy for secrecy: the author suggests explaining reasons afterwards, not exempting such operations from the convention. D frames it as a balance of costs and benefits, whereas the author answers the costs by careful definition."},
+{o: [
+"governments may mislead Parliament deliberately in seeking its approval.",
+"a parliamentary vote does not ensure that the decision is a good one.",
+"Parliament should not rely on information from the government.",
+"Parliament is less well informed than the government about military matters."
+], a: 1, why: "It supports the claim that a vote does not ‘guarantee that the decision is wise’. B. A overstates ‘mistaken, or that presents its case selectively’. C draws a recommendation the author does not make. D is true but is a step in the argument, not the point it is used to show."},
+{o: [
+"its value lies mainly in openness and accountability, not in improving decisions.",
+"its value lies in giving Parliament the chance to stop unwise wars.",
+"its value depends on Parliament receiving full and accurate information from the government that seeks approval.",
+"its value is greatest when the decision to go to war turns out, in the end, to be wrong."
+], a: 0, why: "A vote confers legitimacy and makes responsibility ‘shared and known’, but does not guarantee wisdom. A. B makes it a check on wisdom, which the author doubts. C makes value depend on information, whereas the author values the vote despite government-supplied information. D twists the last sentence: responsibility is shared ‘if it is wrong’, which does not make the vote most valuable then."}
+]);
+lnatRevise("D", 8, [
+{o: [
+"Concerns about appropriation are misplaced, since every cuisine has borrowed ingredients and dishes from others.",
+"A dish adapted with understanding may be more authentic than one copied without it.",
+"What matters in borrowing from a cuisine is not fidelity to an original form but the terms of the borrowing.",
+"Authenticity in cooking is an illusion, since traditional dishes are themselves the product of earlier borrowing."
+], a: 2, why: "The concern is redirected from departing from an origin to ‘the terms on which they occur’: ‘a relationship’, not ‘a recipe’. C. A is denied (‘This does not mean… that the concern about appropriation is misplaced’). B is one illustration within the third paragraph. D throws out the concept the author redefines."},
+{o: [
+"show that what is now seen as objectionable borrowing has always happened.",
+"show that borrowings between cultures are not objectionable.",
+"show that traditional dishes are usually younger than they are claimed to be.",
+"show that cuisines considered traditional are themselves the product of borrowing."
+], a: 3, why: "They support the claim that ‘Most of the cuisines now regarded as traditional are themselves the product of borrowing’. D. C is a separate point made in the next sentence about dishes. A labels the borrowing objectionable, which the author does not. B overstates: the author says some borrowings are objectionable, depending on their terms."},
+{o: [
+"departing from a traditional recipe is a way of honouring it.",
+"honouring a tradition can mean understanding its purposes rather than copying its outward form.",
+"a cook who understands a dish will always improve it by changing it.",
+"traditions are better preserved by cooks who adapt them than by those who merely copy them exactly."
+], a: 1, why: "The claim contrasts understanding ‘why it is made as it is’ with reproducing ‘outward form’. B. A is too broad: the honour comes from understanding, not from departure as such. C ignores ‘may’. D generalises a comparison that depends on understanding."},
+{o: [
+"A restaurant that adapts a regional dish to local ingredients while explaining the dish’s origins to its customers on the menu.",
+"A cook who reproduces a regional dish exactly as it is made there, without knowing why it is made as it is.",
+"A food company that sells an adapted regional dish as its own invention, without crediting or rewarding the community behind it.",
+"A national cuisine that has absorbed ingredients from other parts of the world over centuries."
+], a: 2, why: "The wrong lies in the terms of borrowing: acknowledgement, sharing in the rewards, and understanding. C fails the first two. B is tempting, but the author calls such a cook one who honours the tradition less fully, not an objectionable borrower. A acknowledges its source. D is what ‘every cuisine has done’."}
+]);
+lnatRevise("D", 9, [
+{o: [
+"The blanket exclusion of prisoners from voting should be replaced by a rule that removes the vote only for offences of electoral fraud.",
+"Restrictions on the vote are justified only by reasons that bear on a person’s fitness to take part in collective self-government.",
+"The blanket exclusion is unjustified because it is based on the form of punishment rather than the gravity of the offence.",
+"Neither the blanket exclusion nor a universal right for prisoners to vote is coherent; disenfranchisement should depend on the crime."
+], a: 3, why: "The final paragraph rejects both extremes and proposes linking disenfranchisement to ‘the nature of the crime’. D. A narrows the proposal, which also includes ‘the gravest crimes’. C is the objection to the exclusion alone. B is the standard from the third paragraph, not the conclusion reached by applying it."},
+{o: [
+"the exclusion removes the vote from people who have not committed serious crimes, such as those jailed for a few weeks.",
+"the exclusion follows the type of sentence, whereas the argument requires it to follow the seriousness of the offence.",
+"the social contract cannot be broken by a single crime.",
+"the argument would justify removing the vote for far longer than any prison sentence actually lasts."
+], a: 1, why: "‘Disenfranchisement follows imprisonment, not the seriousness of the offence.’ B. A is only half the mismatch: the objection also covers grave offenders who keep the vote. C and D are not argued."},
+{o: [
+"show that the claim that the vote should never be removed is difficult to sustain.",
+"show that the vote should be removed from all who commit crimes against democracy.",
+"illustrate the most serious kind of offence for which the vote could be removed.",
+"show that democracies already restrict the vote in many ways."
+], a: 0, why: "It is a case where ‘few people would object’, which undermines the view that the vote ‘should never be removed’. A. B anticipates the final proposal and overstates it. C is not claimed. D is a separate point made by the examples of age, residence and citizenship."},
+{o: [
+"Disenfranchisement should depend on how long a prisoner is sentenced to serve.",
+"Any prisoner whose crime was grave should lose the vote automatically.",
+"Restrictions on the vote by age and residence are undemocratic.",
+"A person imprisoned briefly for a minor offence should keep the right to vote."
+], a: 3, why: "The author criticises a rule under which a person ‘imprisoned for a few weeks for a minor offence loses it’. D. A would still tie disenfranchisement to the punishment rather than the offence. C contradicts the third paragraph. B drops the proposal that the sentencing court decide."}
+]);
+lnatRevise("D", 10, [
+{o: [
+"Speed-reading techniques gain speed at the cost of understanding, and the reliable way to read faster is to know more.",
+"Speed-reading techniques do not work, because the eye is not the main limit on how fast a person can read.",
+"Speed-reading techniques teach skimming, which is valuable only when readers know what they are looking for.",
+"Reading speed is limited by comprehension, so faster reading requires better comprehension skills."
+], a: 0, why: "The techniques ‘leave the reader with less time’ for comprehension, and the reliable way to read faster is ‘to know more’. A. B overstates: readers ‘reliably read faster’, they just understand less. C is the third paragraph’s sub-point. D replaces knowledge with comprehension skills, which the passage does not mention."},
+{o: [
+"skilled readers would gain little from more efficient eye movements.",
+"reading speed can be increased only by understanding words more quickly.",
+"techniques that train the eye make readers understand less.",
+"most readers move their eyes inefficiently across the page."
+], a: 0, why: "Skilled readers ‘already move their eyes efficiently’ and the main limit is comprehension. A follows. B overstates ‘only’ and ignores skimming. C is close, but the paragraph says this of techniques that speed up how fast words pass, not training as such. D contradicts the claim about skilled readers."},
+{o: [
+"weekend courses in speed-reading are generally dishonest about what they offer.",
+"knowledge of a subject is the only reliable way to read faster.",
+"the best way to read faster is rarely promoted because it cannot be sold as a quick fix.",
+"advertisers prefer to promote methods that they know do not work."
+], a: 2, why: "Speed that comes from knowledge ‘cannot be acquired in a weekend course, which is perhaps why it is so rarely advertised’. C. B is stated in the previous sentences, not what the last sentence adds. A and D overstate a wry remark."}
+]);
+lnatRevise("D", 11, [
+{o: [
+"Rules and standards each have virtues, so the right balance must be struck in each area of law.",
+"Since rules and standards tend to turn into one another, the more useful question concerns how laws should develop once applied, and who should change them.",
+"The movement of rules and standards into one another is not a defect, since it allows legal systems to adjust the balance between precision and flexibility.",
+"Debates presenting rules and standards as rival philosophies of law are beside the point."
+], a: 1, why: "The final paragraph calls the rival-philosophies debate ‘beside the point’ and proposes a ‘more useful question’. B. A is the view the author says ‘overlooks’ the movement. C is a sub-point. D is half the conclusion, leaving out the more useful question."},
+{o: [
+"A legislature replacing a speed limit with a requirement to drive with reasonable care.",
+"Courts settling, through a series of decisions, what reasonable care requires of drivers in fog.",
+"Courts allowing an exception to a filing deadline for those prevented by serious illness from meeting it.",
+"A legislature adding to a filing deadline a list of permitted exceptions, such as serious illness."
+], a: 2, why: "Rules turn into standards when courts ‘create exceptions’ that ‘bring back the judgement’. C. B is the reverse process. A is a deliberate replacement by the legislature, not the gradual process described. D is legislative, and a fixed list of exceptions is itself a rule, so judgement does not return."},
+{o: [
+"They are hard to evade by complying with the letter while defeating the purpose.",
+"They produce precedents that make the law predictable.",
+"They fit the circumstances of particular cases.",
+"They are cheap to apply."
+], a: 3, why: "Rules are ‘predictable, cheap to apply and hard to manipulate by those who enforce them’. D. A confuses manipulation by enforcers (a rule’s virtue) with evasion by those who comply (a standard’s virtue). C is a virtue of standards. B describes what happens to standards."}
+]);
+</script>
+<script>
 {
 const T = window.LNAT;
 const $ = s => document.querySelector(s);
@@ -2072,6 +3202,38 @@ function unlinkHere() {
   Object.keys(A).forEach(k => delete A[k]); hist.length = 0; gone = []; S = null; code = ''; sy.ready = false; sy.state = '';
   goal = {unis: ['UCL', 'LSE'], target: 30, date: ''}; view = 'home'; render();
 }
+/* ---------- copy / paste progress between copies of the tests ---------- */
+const TRP = 'LNAT-PROGRESS-1 ';
+function bindTransfer() {
+  const c = $('#trCopy');
+  if (c) c.onclick = () => {
+    const t = TRP + JSON.stringify({A, hist, goal, gone});
+    modal('<h2>Copy your progress</h2><p id="trMsg">Copying…</p><textarea id="trOut" readonly style="min-height:140px;font:12px/1.4 ui-monospace,Consolas,monospace">' + esc(t) + '</textarea>', [{label: 'Done', cls: 'pri'}]);
+    const box = $('#trOut'), msg = $('#trMsg'), manual = () => { msg.innerHTML = 'Click in the box below, press <b>Ctrl+A</b> to select it all, then <b>Ctrl+C</b> to copy.'; box.focus(); box.select(); };
+    box.focus(); box.select();
+    try { navigator.clipboard.writeText(t).then(() => { msg.innerHTML = '<b>Copied.</b> Now open your website and press <b>Paste in progress</b>.'; }, manual); } catch (e) { manual(); }
+  };
+  const p = $('#trPaste');
+  if (p) p.onclick = () => {
+    let val = '';
+    modal('<h2>Paste in progress</h2><p>Paste the progress you copied (<b>Ctrl+V</b>) into the box, then press Add this progress.' + (syncOn && code ? ' It will also be saved under your code <b>' + esc(code) + '</b>.' : syncOn ? ' To save it under a code too, enter your code at the top of the page afterwards.' : '') + '</p><textarea id="trIn" style="min-height:140px;font:12px/1.4 ui-monospace,Consolas,monospace" placeholder="LNAT-PROGRESS-1 {…}"></textarea>',
+      [{label: 'Cancel'}, {label: 'Add this progress', cls: 'pri', fn: () => importProgress(val)}]);
+    const box = $('#trIn'); box.oninput = () => { val = box.value; }; box.focus();
+  };
+}
+function importProgress(txt) {
+  let r = null;
+  try { const s = String(txt).trim(); r = JSON.parse(s.startsWith(TRP.trim()) ? s.slice(TRP.trim().length) : s); } catch (e) {}
+  if (!r || typeof r !== 'object' || (!Array.isArray(r.hist) && !r.A)) { modal('<h2>That didn’t work</h2><p>The pasted text isn’t progress copied from these tests. Go back, press Copy my progress again and paste the whole thing.</p>', [{label: 'OK', cls: 'pri'}]); return; }
+  (r.hist || []).forEach(h => { if (h && !h.uid) h.uid = 'old|' + h.id + '|' + h.date + '|' + h.score + '|' + h.mode; });
+  Object.values(r.A || {}).forEach(a => { if (a && !a.uid) a.uid = 'old|' + a.id + '|' + a.t0; if (a) a.userPaused = true; });
+  const before = hist.length, beforeA = Object.keys(A).length;
+  mergeIn(r);
+  store(AKEY, A); store(HKEY, hist); store(GKEY, goal); store(GONEKEY, gone);
+  syncLater(300); render();
+  const nh = hist.length - before, na = Object.keys(A).length - beforeA;
+  modal('<h2>Progress added</h2><p>' + nh + ' finished attempt' + (nh === 1 ? '' : 's') + ' and ' + Math.max(0, na) + ' half-done paper' + (na === 1 ? '' : 's') + ' added' + (nh + na === 0 ? ' (everything was already here)' : '') + '.' + (syncOn && code ? ' Saved under your code <b>' + esc(code) + '</b>.' : '') + '</p>', [{label: 'OK', cls: 'pri'}]);
+}
 function syncPanel() {
   if (!syncOn) {
     // the Claude version defines LNAT_SYNC with an empty url; the website version loads it from sync-config.js
@@ -2137,7 +3299,7 @@ function paperCard(id) {
   const t = T[id], n = flat(id).length, mine = hist.map((h, i) => Object.assign({i}, h)).filter(h => h.id === id);
   const best = mine.length ? Math.max(...mine.map(h => h.score)) : null;
   const live = A[id];
-  return '<article class="paper"><div class="ph"><h2>' + esc(t.title) + (t.level ? ' <em class="lvl">' + esc(t.level) + '</em>' : ' <em class="lvl std">Standard</em>') + '</h2><span>' + t.passages.length + ' passages · ' + n + ' questions</span></div>' +
+  return '<article class="paper"><div class="ph"><h2>' + esc(t.title) + (t.level ? ' <em class="lvl">' + esc(t.level) + '</em>' : '') + '</h2><span>' + t.passages.length + ' passages · ' + n + ' questions</span></div>' +
     '<ol>' + t.passages.map(p => '<li>' + esc(p.title) + ' <small>' + p.qs.length + ' Qs</small></li>').join('') + '</ol>' +
     '<p class="es">Section B choices: ' + t.essays.map(e => esc(e.short)).join(' · ') + '</p>' +
     '<div class="acts">' + (live ? '<p class="best" style="flex-basis:100%;margin:0;color:var(--ink)">' + esc(progressLine(live)) + '</p><button class="pri" data-resume="' + id + '">Resume your attempt</button><button data-discard="' + id + '">Discard attempt</button>' :
@@ -2160,8 +3322,11 @@ function home() {
       '</tbody></table></div></div></section>' : '') +
     '<section class="band notes"><div class="wrap two">' +
     '<div><h3>How it works</h3><ul><li><b>Timed test</b> runs the full 2 hours 15 minutes: 95 minutes for Section A, then 40 for Section B. When Section A’s time ends you move on automatically.</li><li><b>Untimed practice</b> lets you check each answer as you go and see why it’s right.</li><li>Move freely between Section A questions, flag ones to come back to, and use the Review screen to jump around.</li><li><b>Mark each passage</b> to see your score and the explanations after every passage. In a timed test each passage then has its own countdown, 2 min 15 s per question, and is marked automatically when time runs out. Unused time doesn’t carry over.</li><li>Press <b>Pause</b> under the clock to stop the timer. The questions are hidden until you resume.</li><li>Select passage text and press Highlight to mark it. Strike out options you’ve ruled out.</li><li><b>Save and exit</b> pauses a paper and takes you back here. Each paper keeps its own saved attempt, so you can leave one half-done and start another.</li><li>Your progress saves in this browser, so a refresh won’t lose your place. In a timed test the clock keeps running.</li></ul></div>' +
-    '<div><h3>About these papers</h3><p>Every passage and question here is original. Papers A and B are pitched at the standard level. <b>Papers C and D are harder</b>: their passages are denser and more abstract, and the wrong answers are closer to the right one. Wrong options may be true but not answer the question, overstate slightly, or be the view the author rejects. Question types include main conclusions, hidden assumptions, inferences, the role of a sentence, the author’s attitude and what would weaken an argument.</p><p>Your score is a guide to your accuracy only. It isn’t scaled against real LNAT candidates. In the real test, universities read your essay themselves, so here you get a checklist and planning notes to mark your own.</p></div>' +
-    '</div></section>';
+    '<div><h3>About these papers</h3><p>Every passage and question here is original. All four papers are pitched at the same, demanding level. <b>The options are deliberately close</b>: they share the passage’s wording and are similar in length, and usually only one word or nuance separates the right answer from the best wrong one. A wrong option may overstate slightly (‘shows’ for ‘suggests’, ‘all’ for ‘most’), shift the scope, reverse cause and effect, give a supporting point instead of the conclusion, reach the right conclusion for the wrong reason, or be true but not answer the question. Each explanation names the word that makes the difference. Question types include main conclusions, hidden assumptions, inferences, the role of a sentence, the author’s attitude and what would weaken an argument.</p><p>Your score is a guide to your accuracy only. It isn’t scaled against real LNAT candidates. In the real test, universities read your essay themselves, so here you get a checklist and planning notes to mark your own.</p></div>' +
+    '</div></section>' +
+    '<section class="band" style="padding-top:0"><div class="wrap"><div class="sync"><div><h3>Move your progress</h3><p>Copy your progress from here and paste it into another copy of these tests, such as your own website. Finished attempts, half-done papers and your goal all come across, and nothing already there is lost.</p></div>' +
+    '<div class="syrow"><button id="trCopy">Copy my progress</button><button id="trPaste">Paste in progress</button></div></div></div></section>';
+  bindTransfer();
   app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => { const c = $('#bp-' + b.dataset.start); startTest(b.dataset.start, b.dataset.mode, !!(c && c.checked)); });
   app.querySelectorAll('.bp input').forEach(c => c.onchange = () => { store(BPKEY, c.checked); app.querySelectorAll('.bp input').forEach(o => { o.checked = c.checked; }); });
   app.querySelectorAll('[data-res]').forEach(b => b.onclick = () => { resIdx = +b.dataset.res; view = 'results'; render(); });
