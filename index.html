@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LNAT Mock Tests</title>
+<meta name="claude:search" content="Four full-length LNAT-style mock tests to sit on screen: 12 argumentative passages with 42 multiple-choice questions in 95 minutes, then a 40-minute essay chosen from three questions. It behaves like a computer-based exam, with a timer, flagging, a review grid, highlighting and option strike-outs, then marks your answers and explains each one. Also known as a law admissions practice paper or critical reasoning mock exam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and exact, like sitting the real thing
+   IDEA the computer-based test-centre screen: an ink-blue bar, passage on the left, question on the right
+   PICTURE the live exam itself; on the home screen, the two papers as printed booklets
+   COLOUR white ground, ink-blue #1c2a5e bars and selection, highlighter yellow #ffe14d for marks
+   TYPE Source Serif 4 for passages and titles, Inter for the interface
+   LAYOUT laptop: passage and question side by side; phone: passage above, question below, controls in a bottom bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#14161b,#e8e9ee);--mute:light-dark(#5a5f6b,#a3a8b5);--line:light-dark(#dcdfe6,#2b2f39);--soft:light-dark(#f3f4f8,#1a1d25);--blue:light-dark(#1c2a5e,#0f1838);--sel:light-dark(#1c2a5e,#9fb0ff);--selbg:light-dark(#e8ecfb,#1d2547);--hl:#ffe14d;--ok:light-dark(#0b7a45,#55d395);--okbg:light-dark(#e3f5ec,#123324);--bad:light-dark(#b3261e,#ff8f86);--badbg:light-dark(#fbe7e5,#3a1714);--serif:"Source Serif 4",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+:root.paper{color-scheme:light;--bg:#eeebe4;--ink:#23262c;--mute:#5a5e66;--line:#cbc6ba;--soft:#e4e0d7;--blue:#2c4466;--sel:#2c4466;--selbg:#dbe1ea;--ok:#2e6a3b;--okbg:#d9e8d6;--bad:#9a2b21;--badbg:#efdad3}
+:root.dark{color-scheme:dark}
+.lvl{font:600 12px/1 var(--sans,system-ui);font-style:normal;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:4px;vertical-align:middle;margin-left:6px;background:var(--badbg);color:var(--bad)}
+.lvl.std{background:var(--soft);color:var(--mute)}
+.thm{display:flex;gap:4px;margin-left:auto;align-items:center;font-size:13px}
+.sync{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:16px 20px;margin:0 0 24px}
+.sync h3{margin:0 0 4px;font-size:18px}.sync p{margin:0;color:var(--mute)}.sync code{font-size:17px;color:var(--ink)}
+.syrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.syrow input{min-height:40px;padding:6px 10px;min-width:240px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.syst.err{color:var(--bad)}.syst.ok{color:var(--ok)}.bigcode{font:600 24px/1.3 ui-monospace,Consolas,monospace;padding:12px;background:var(--soft);border-radius:6px;text-align:center;color:var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.thm span{opacity:.75;margin-right:4px}
+header .thm button{min-height:32px;padding:4px 10px;font-size:13px;background:transparent;color:#fff;border-color:rgba(255,255,255,.35);border-radius:6px}
+header .thm button[aria-pressed=true]{background:#fff;color:#1c2a5e;border-color:#fff;font-weight:600}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 16px;min-height:44px}
+button:hover{border-color:var(--mute)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+:root[data-theme=dark] button.pri{border-color:#3a4a8c}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.015em;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.top{background:var(--blue);color:#fff;padding:14px max(5vw,16px)}
+.top .wrap{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:baseline}
+.top span{opacity:.75;font-size:14px}
+.intro h1{font-size:clamp(32px,4.4vw,48px);max-width:18ch;text-wrap:balance}
+.lede{max-width:62ch;color:var(--mute);margin:14px 0 28px;font-size:17px}
+.papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.paper{border:1px solid var(--line);border-radius:4px;background:var(--bg);box-shadow:6px 6px 0 var(--soft),6px 6px 0 1px var(--line);display:grid;grid-template-rows:auto 1fr auto}
+.paper .ph{background:var(--blue);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;gap:12px;align-items:end}
+.paper .ph h2{font-size:30px}
+.paper .ph span{font-size:14px;opacity:.8;white-space:nowrap}
+.paper ol{margin:0;padding:16px 22px 8px 48px;font-family:var(--serif);font-size:15px;columns:2 220px;column-gap:28px}
+.paper li{padding:3px 0;break-inside:avoid}
+.paper li small{color:var(--mute);font-family:Inter,sans-serif;font-size:13px}
+.paper .es{padding:6px 22px 14px;font-size:14px;color:var(--mute);border-top:1px dashed var(--line);margin:8px 22px 0;padding-inline:0}
+.paper .acts{display:flex;flex-wrap:wrap;gap:10px;padding:0 22px 22px}
+.paper .best{font-size:14px;color:var(--mute);align-self:center}
+.paper .bp{flex-basis:100%;display:flex;gap:10px;align-items:center;font-size:15px;min-height:40px;cursor:pointer}
+.paper .bp input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--sel)}
+.mk{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:var(--mute)}
+.mkd{margin-top:16px;font-weight:600;color:var(--ink)}
+.cell.mr{background:var(--okbg);border-color:var(--ok)}
+.cell.mw{background:var(--badbg);border-color:var(--bad)}
+.notes{background:var(--soft)}
+.gstrip{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;border:1px solid var(--line);border-left:6px solid var(--hl);border-radius:8px;padding:12px 18px;margin:-8px 0 28px;font-size:15px;max-width:860px}
+.gstrip b{font-size:17px}
+.gstrip .met{color:var(--ok);font-weight:600}
+.goal{border-top:1px solid var(--line)}
+.goal h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
+.gwrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px 48px;margin-top:20px}
+.gset{display:grid;gap:16px;align-content:start}
+.gset fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+.gset legend,.gset .lab{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
+.uni{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.uni input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--sel)}
+.uni b{display:block}
+.uni small{display:block;color:var(--mute);font-size:13px;line-height:1.45;margin-top:2px}
+.uni a{color:var(--sel)}
+.gin{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gin input{font:16px Inter,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.gin input[type=number]{width:84px}
+.gnote{font-size:13px;color:var(--mute);margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.tile span{display:block;font-size:13px;color:var(--mute)}
+.tile b{font-family:var(--serif);font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tile.hi{background:var(--hl);border-color:var(--hl);color:#14161b}
+.tile.hi span{color:#3d3a1c}
+.fig{position:relative}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#gchart{min-height:300px;border:1px solid var(--line);border-radius:8px}
+.gempty{display:grid;place-items:center;height:100%;color:var(--mute);padding:20px;text-align:center}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,200px) 92px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tmeter{position:relative;height:10px;background:var(--soft);border-radius:5px}
+.tmeter i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--sel)}
+.tmeter i.lo{background:var(--bad)}
+.tmeter u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.trow .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gl{margin-top:10px !important;font-weight:600;opacity:1 !important}
+@media(max-width:760px){.gwrap{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 48px}
+.notes h3{font-size:22px;margin-bottom:8px}
+.notes p,.notes li{color:var(--mute);max-width:62ch}
+.notes ul{padding-left:20px;margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.link{border:0;background:none;padding:0;min-height:0;text-decoration:underline;color:var(--sel)}
+/* exam screen */
+.exam{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.bar{background:var(--blue);color:#fff;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:10px max(2vw,16px)}
+.bar .bl{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.bar .bl span{opacity:.75;font-size:14px}
+.bar .bc{font-weight:600;white-space:nowrap}
+.bar .br{text-align:right}
+.clock{font-variant-numeric:tabular-nums;font-weight:600;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:6px;white-space:nowrap}
+.clock.low{background:#ffe14d;color:#14161b}
+.clock.hid{color:transparent;text-shadow:0 0 0 rgba(255,255,255,.25)}
+.bar .tog{background:none;border:0;color:#fff;opacity:.8;font-size:13px;min-height:0;padding:4px 6px;text-decoration:underline}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:0}
+.pass{overflow-y:auto;padding:22px clamp(16px,3vw,40px) 40px;border-right:1px solid var(--line)}
+.ptools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;font-size:14px;color:var(--mute)}
+.ptools .sp{flex:1}
+.ptools button{min-height:36px;padding:6px 12px;font-size:14px}
+.pass h2{font-size:clamp(24px,2.4vw,30px);margin-bottom:14px}
+.ptext{font-family:var(--serif);font-size:clamp(17px,calc(10px + .6vw),21px);line-height:1.65}
+.ptext p{margin:0 0 1em}
+mark{background:var(--hl);color:#14161b;border-radius:2px}
+.qpane{overflow-y:auto;padding:22px clamp(16px,3vw,40px) 40px;background:var(--soft)}
+.qn{font-size:14px;color:var(--mute);margin:0 0 6px;display:flex;gap:10px;flex-wrap:wrap}
+.qn .fl{color:var(--bad);font-weight:600}
+.qtext{font-family:var(--serif);font-size:20px;line-height:1.45;margin:0 0 18px;font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.opt .pick{border:0;border-radius:0;text-align:left;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;padding:14px 14px;background:none}
+.opt .pick b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--mute);font-size:14px}
+.opt .pick span{padding-top:3px}
+.opt .x{border:0;border-left:1px solid var(--line);border-radius:0;font-size:13px;color:var(--mute);padding:6px 12px;background:none}
+.opt.sel{border-color:var(--sel);background:var(--selbg);box-shadow:inset 0 0 0 1px var(--sel)}
+.opt.sel .pick b{background:var(--sel);border-color:var(--sel);color:var(--bg)}
+.opt.st .pick span{text-decoration:line-through;color:var(--mute)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt .tag{grid-column:1/-1;font-size:13px;font-weight:600;padding:0 14px 10px 58px}
+.opt.right .tag{color:var(--ok)}
+.opt.wrong .tag{color:var(--bad)}
+.why{margin-top:16px;padding:14px 16px;border-left:3px solid var(--sel);background:var(--bg);border-radius:0 8px 8px 0;font-size:15px}
+.why b{display:block;margin-bottom:4px}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(2vw,16px);border-top:1px solid var(--line);background:var(--bg)}
+.foot .sp{flex:1}
+.foot button.on{border-color:var(--bad);color:var(--bad);font-weight:600}
+/* review sheet + modal */
+.ov{position:fixed;inset:0;background:rgba(10,12,20,.55);display:grid;place-items:center;padding:16px;z-index:10}
+.ov.pz{background:var(--blue)}
+.sheet{background:var(--bg);border-radius:12px;max-width:860px;width:100%;max-height:calc(100% - 16px);overflow-y:auto;padding:clamp(18px,3vw,30px)}
+.sheet h2{font-size:28px;margin-bottom:8px}
+.sheet p{color:var(--mute);margin:0 0 14px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.filters button{min-height:36px;padding:6px 12px;font-size:14px}
+.filters button.on{background:var(--selbg);border-color:var(--sel);font-weight:600}
+.prow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.prow>span{font-size:14px;color:var(--mute)}
+.cells{display:flex;flex-wrap:wrap;gap:6px}
+.cell{width:64px;min-height:44px;padding:4px;display:grid;justify-items:center;line-height:1.15;font-size:13px;position:relative}
+.cell b{font-size:15px}
+.cell.ans{background:var(--selbg);border-color:var(--sel)}
+.cell.fl::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--bad)}
+.cell.cur{outline:2px solid var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin:-4px 0 10px}
+/* section B */
+.bpane{overflow-y:auto;padding:24px max(5vw,16px) 40px}
+.bpane .in{max-width:900px;margin:0 auto}
+.prompts{display:grid;gap:12px;margin-top:16px}
+.prompt{text-align:left;padding:18px 20px;font-family:var(--serif);font-size:19px;line-height:1.4;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px}
+.prompt b{font-family:Inter,sans-serif;font-size:15px;color:var(--mute);padding-top:3px}
+.chosen{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.4;padding:16px 20px;background:var(--soft);border-radius:10px;margin:0 0 14px}
+textarea{width:100%;min-height:min(60vh,560px);font:17px/1.65 var(--serif);padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.wc{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--mute);margin-top:8px}
+.wc .over{color:var(--bad);font-weight:600}
+/* results */
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 40px;align-items:end;background:var(--blue);color:#fff}
+.score .big{font-family:var(--serif);font-size:clamp(64px,10vw,112px);line-height:.9;font-weight:700;white-space:nowrap}
+.score .big small{font-size:.4em;opacity:.7}
+.score p{margin:0;opacity:.85;max-width:56ch}
+.score h1{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
+.breaks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px 56px}
+.breaks h3{font-size:22px;margin-bottom:10px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.meter{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--sel)}
+.brow .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rv{border-top:1px solid var(--line);padding-top:24px;margin-top:24px}
+.rv>h3{font-size:26px;margin-bottom:6px}
+.rv details{margin:8px 0 14px}
+.rv summary{cursor:pointer;color:var(--sel);font-size:15px;min-height:32px}
+.rv .ptext{font-size:17px;padding:12px 0 0}
+.rq{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:18px 0 26px;max-width:860px}
+.rq .qtext{margin:0;font-size:18px}
+.rq .opt .pick{cursor:default}
+.essay{white-space:pre-wrap;font:17px/1.65 var(--serif);background:var(--soft);border-radius:10px;padding:16px 20px;max-width:860px}
+.guide{max-width:860px}
+.guide li{margin-bottom:6px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.check input{width:20px;height:20px;margin-top:2px;flex:none}
+@media(max-width:860px){
+ .split{grid-template-columns:minmax(0,1fr);overflow-y:auto;display:block}
+ .pass{border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+ .qpane{overflow:visible}
+ .ptext{font-size:17px}
+ .bar{grid-template-columns:minmax(0,1fr) auto}
+ .bar .bc{display:none}
+}
+@media(max-width:600px){
+ .foot button{padding:8px 10px;font-size:14px}
+ .foot .sp{display:none}
+ .score{grid-template-columns:minmax(0,1fr)}
+ .prow{grid-template-columns:minmax(0,1fr)}
+ .brow{grid-template-columns:minmax(0,1fr) 70px 40px}
+ .paper ol{columns:1}
+ table{font-size:13px}
+ th,td{padding:8px 6px}
+}
+@media(prefers-reduced-motion:no-preference){.opt{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<div id="app" class="exam-root"><p style="padding:24px">Loading the mock tests…</p></div>
+<div id="ov"></div>
+<script>window.LNAT_SYNC={url:'',key:''};</script>
+<script>window.LNAT={};window.lnatAdd=function(id,meta,part){var t=window.LNAT[id]||(window.LNAT[id]={id:id,passages:[],essays:[]});Object.assign(t,meta);t.passages=t.passages.concat(part.passages||[]);t.essays=t.essays.concat(part.essays||[]);};</script>
+<script src="tests/mock-a1.js"></script>
+<script src="tests/mock-a2.js"></script>
+<script src="tests/mock-b1.js"></script>
+<script src="tests/mock-b2.js"></script>
+<script src="tests/mock-c1.js"></script>
+<script src="tests/mock-c2.js"></script>
+<script src="tests/mock-d1.js"></script>
+<script src="tests/mock-d2.js"></script>
+<script>
+{
+const T = window.LNAT;
+const $ = s => document.querySelector(s);
+const app = $('#app'), ov = $('#ov');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'lnat-mock-attempt-v1', HKEY = 'lnat-mock-history-v1', BPKEY = 'lnat-mock-bypassage-v1', GKEY = 'lnat-mock-goal-v1';
+const UNIS = {
+  UCL: {name: 'UCL', target: 30, line: 'Offer holders averaged 30 in the last admissions cycle (27 for contextual offers). There’s no minimum score, and your essay is read alongside it.', src: [['https://www.ucl.ac.uk/laws/study/bachelor-laws-llb/llb-frequently-asked-questions', 'UCL Laws LLB FAQ']]},
+  LSE: {name: 'LSE', target: 28, line: 'LSE publishes no official average or minimum. Only the multiple-choice score counts for most applicants. Tutoring sites report offer-holder averages of about 26, and LSE’s student blog calls 28–30 in practice tests good.', src: [['https://www.lse.ac.uk/study-at-lse/Undergraduate/degree-programmes-2023/LLB-Bachelor-of-Laws', 'LSE LLB page'], ['https://blogs.lse.ac.uk/studentsatlse/2024/12/09/how-to-prepare-for-the-lnat/', 'Students@LSE blog']]}
+};
+const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const A_MIN = 95, B_MIN = 40, L = 'ABCD';
+const TYPES = {main:'Main conclusion', assume:'Assumptions', infer:'Inference', agree:"Author's view", fn:'Role of a sentence or paragraph', word:'Meaning in context', weak:'Weaken or strengthen', flaw:'Flaws in reasoning', tone:'Tone and attitude', detail:'Close reading of detail', parallel:'Parallel reasoning'};
+/* one unfinished attempt per paper, keyed by paper id; S is the one currently open */
+const AKEY = 'lnat-mock-attempts-v2';
+let A = load(AKEY, null);
+if (!A || typeof A !== 'object') { A = {}; const old = load(KEY, null); if (old && old.id) A[old.id] = old; }
+Object.keys(A).forEach(id => { if (!T[id]) delete A[id]; });
+let S = Object.values(A).find(a => !a.userPaused) || null;
+let hist = load(HKEY, []);
+const THKEY = 'lnat-mock-theme-v1';
+let theme = load(THKEY, 'auto');
+const effTheme = () => theme !== 'auto' ? theme : (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+function applyTheme() {
+  const r = document.documentElement;
+  r.classList.toggle('paper', effTheme() === 'light');
+  r.classList.toggle('dark', theme === 'dark');
+  document.querySelectorAll('[data-th]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.th === theme)));
+  document.querySelectorAll('[data-thtoggle]').forEach(b => { b.textContent = effTheme() === 'dark' ? 'Light mode' : 'Dark mode'; });
+}
+const thControl = () => '<div class="thm" role="group" aria-label="Appearance"><span>Appearance</span>' + [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Match device']].map(o => '<button data-th="' + o[0] + '" aria-pressed="' + (theme === o[0]) + '">' + o[1] + '</button>').join('') + '</div>';
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-th],[data-thtoggle]'); if (!b) return;
+  theme = b.dataset.th || (effTheme() === 'dark' ? 'light' : 'dark');
+  store(THKEY, theme); applyTheme(); if (typeof drawGoalChart === 'function') drawGoalChart();
+});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+new MutationObserver(applyTheme).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+let goal = Object.assign({unis: ['UCL', 'LSE'], target: 30, date: ''}, load(GKEY, {}));
+let view = S ? 'test' : 'home';
+let resIdx = null, onlyWrong = false, reviewFilter = 'all', tick = null, saveT = null;
+const persist = () => { if (S) { S.upd = Date.now(); A[S.id] = S; } store(AKEY, A); try { localStorage.removeItem(KEY); } catch (e) {} syncLater(); };
+
+/* ---------- sync across computers with a personal code (website version only) ---------- */
+const SY = window.LNAT_SYNC || {}, syncOn = /^https:\/\//.test(SY.url || '') && !!SY.key && !/PASTE/.test(SY.key);
+const CKEY = 'lnat-sync-code-v1', GONEKEY = 'lnat-mock-gone-v1';
+let gone = load(GONEKEY, []);
+const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+hist.forEach(h => { if (!h.uid) h.uid = 'old|' + h.id + '|' + h.date + '|' + h.score + '|' + h.mode; });
+Object.values(A).forEach(a => { if (!a.uid) a.uid = 'old|' + a.id + '|' + a.t0; });
+let code = syncOn ? load(CKEY, '') : '';
+const sy = {state: '', at: null, ready: false, timer: null, busy: false, again: false, retry: null, err: ''};
+function sha256(s) {
+  const ror = (x, n) => (x >>> n) | (x << (32 - n)), frac = x => ((x - Math.floor(x)) * 4294967296) | 0, H = [], K = [];
+  for (let n = 2, c = 0; c < 64; n++) { let p = true; for (let i = 2; i * i <= n; i++) if (n % i === 0) { p = false; break; } if (p) { if (c < 8) H[c] = frac(Math.pow(n, 1 / 2)); K[c++] = frac(Math.pow(n, 1 / 3)); } }
+  const b = Array.from(new TextEncoder().encode(s)), l = b.length * 8, w = new Array(64);
+  b.push(0x80); while (b.length % 64 !== 56) b.push(0);
+  for (let i = 7; i >= 0; i--) b.push(i > 3 ? 0 : (l >>> (i * 8)) & 255);
+  for (let j = 0; j < b.length; j += 64) {
+    for (let i = 0; i < 16; i++) w[i] = (b[j + 4 * i] << 24) | (b[j + 4 * i + 1] << 16) | (b[j + 4 * i + 2] << 8) | b[j + 4 * i + 3];
+    for (let i = 16; i < 64; i++) { const x = w[i - 15], y = w[i - 2]; w[i] = (w[i - 16] + (ror(x, 7) ^ ror(x, 18) ^ (x >>> 3)) + w[i - 7] + (ror(y, 17) ^ ror(y, 19) ^ (y >>> 10))) | 0; }
+    let [a, bb, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (ror(e, 6) ^ ror(e, 11) ^ ror(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0, t2 = ((ror(a, 2) ^ ror(a, 13) ^ ror(a, 22)) + ((a & bb) ^ (a & c) ^ (bb & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0;
+    }
+    [a, bb, c, d, e, f, g, h].forEach((v, i) => { H[i] = (H[i] + v) | 0; });
+  }
+  return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+}
+const keyOf = c => sha256('lnat-mock|' + c);
+const normCode = s => String(s || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const WORDS = 'amber apple arch aspen badge baker basil beach bell birch bison blaze bloom bolt brave breeze brick brook cabin cactus camel candle canoe cedar chalk cherry cliff clover cobalt comet copper coral crane crest daisy delta dune eagle echo ember falcon fern fig flint forest fox frost garnet gecko ginger glade granite grape gull harbor hazel heron hollow honey husky iris ivory jade jasper juniper kayak kestrel kite koala lagoon lantern lark lemon lily linen lotus lynx maple marble meadow mint moss nectar newt oak ocean olive onyx opal orchid otter owl panda pearl pebble pepper pine planet plum pony poppy prism quartz quill rain raven reef ripple river robin rose ruby saffron sage salmon sand scarlet shell silver slate spruce star stone storm swan thistle thunder tiger topaz tulip velvet violet walnut willow wren yew zebra'.split(' ');
+const newCode = () => { const r = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }; return [0, 1, 2].map(() => WORDS[r(WORDS.length)]).join('-') + '-' + String(1000 + r(9000)); };
+const rpc = (fn, body, keep) => fetch(SY.url.replace(/\/+$/, '') + '/rest/v1/rpc/' + fn, {method: 'POST', keepalive: !!keep, headers: Object.assign({'Content-Type': 'application/json', apikey: SY.key}, /^eyJ/.test(SY.key) ? {Authorization: 'Bearer ' + SY.key} : {}), body: JSON.stringify(body)})
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(t => t ? JSON.parse(t) : null);
+const bundle = () => ({v: 1, A, hist, goal, gone, at: Date.now()});
+function mergeIn(r) {
+  if (!r || typeof r !== 'object') return false;
+  let changed = false;
+  const g = new Set(gone.concat(Array.isArray(r.gone) ? r.gone : []));
+  if (g.size !== gone.length) { gone = [...g]; changed = true; }
+  const have = new Set(hist.map(h => h.uid));
+  let added = false;
+  (Array.isArray(r.hist) ? r.hist : []).forEach(h => { if (h && h.uid && !have.has(h.uid) && T[h.id]) { hist.push(h); have.add(h.uid); added = true; } });
+  if (added) { hist.sort((x, y) => (x.ts || 0) - (y.ts || 0)); changed = true; }
+  const dead = a => !a || g.has(a.uid) || have.has(a.uid), rA = r.A && typeof r.A === 'object' ? r.A : {};
+  new Set(Object.keys(A).concat(Object.keys(rA))).forEach(id => {
+    if (!T[id] || (S && S.id === id && view === 'test')) return;
+    const l = A[id], m = rA[id];
+    let pick = dead(l) ? null : l;
+    if (!dead(m) && (!pick || (m.upd || 0) > (pick.upd || 0))) pick = m;
+    if (pick !== l) { changed = true; if (pick) A[id] = pick; else delete A[id]; if (S && S.id === id) S = pick || null; }
+  });
+  if (r.goal && typeof r.goal === 'object' && (r.goal.upd || 0) > (goal.upd || 0)) { goal = Object.assign({unis: ['UCL', 'LSE'], target: 30, date: ''}, r.goal); changed = true; }
+  if (changed) { store(AKEY, A); store(HKEY, hist); store(GKEY, goal); store(GONEKEY, gone); }
+  return changed;
+}
+const syncText = () => ({loading: 'Loading your progress…', saving: 'Saving…', ok: 'All your progress is saved to this code' + (sy.at ? ' (last saved ' + new Date(sy.at).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}) + ')' : '') + '.', err: 'Can’t reach the sync server right now. Your progress is kept on this computer and will upload when the connection is back.'}[sy.state] || '');
+function setSync(st) { sy.state = st; const el = $('#syncStat'); if (el) { el.textContent = syncText(); el.className = 'syst ' + st; } }
+function syncLater(ms) {
+  if (!syncOn || !code || !sy.ready) return;
+  ms = ms == null ? 8000 : ms;
+  if (sy.timer && ms >= 8000) return;
+  clearTimeout(sy.timer); sy.timer = setTimeout(() => { sy.timer = null; pushNow(); }, ms);
+}
+async function pushNow(keep) {
+  if (!syncOn || !code || !sy.ready) return true;
+  clearTimeout(sy.timer); sy.timer = null;
+  if (sy.busy) { sy.again = true; return false; }
+  sy.busy = true; if (!keep) setSync('saving');
+  let ok = true;
+  try {
+    const k = keyOf(code);
+    // merge in anything another computer saved since we last looked, so newer work there is never overwritten
+    if (!keep) { const r = await rpc('lnat_get', {p_k: k}); if (mergeIn(r) && view === 'home') render(); }
+    const data = bundle();
+    await rpc('lnat_save', {p_k: k, p_data: data}, keep && JSON.stringify(data).length < 60000);
+    sy.at = Date.now(); setSync('ok');
+  }
+  catch (e) { ok = false; setSync('err'); clearTimeout(sy.retry); sy.retry = setTimeout(() => pushNow(), 30000); }
+  sy.busy = false;
+  if (sy.again) { sy.again = false; syncLater(300); }
+  return ok;
+}
+async function pull(expectExisting) {
+  clearTimeout(sy.retry); setSync('loading');
+  let r;
+  try { r = await rpc('lnat_get', {p_k: keyOf(code)}); }
+  catch (e) { setSync('err'); if (!expectExisting) sy.retry = setTimeout(() => pull(), 30000); return 'err'; }
+  if (expectExisting && r == null) return 'none';
+  sy.ready = true;
+  const ch = mergeIn(r);
+  setSync('ok'); sy.at = sy.at || Date.now();
+  if (ch && view === 'home') render();
+  pushNow();
+  return 'ok';
+}
+async function linkCode(c, isNew) {
+  const prev = code;
+  code = c; sy.ready = false;
+  const res = await pull(!isNew);
+  if (res !== 'ok') {
+    code = prev; if (prev) { sy.ready = true; setSync('ok'); }
+    modal(res === 'none' ? '<h2>No progress found</h2><p>Nothing is saved under <b>' + esc(c) + '</b>. Check the code for typing mistakes and try again. If you’re new, choose Create a code instead.</p>' : '<h2>Couldn’t reach the sync server</h2><p>Check this computer is online and try again. If it keeps happening, the college network may be blocking the sync server.</p>', [{label: 'OK', cls: 'pri'}]);
+    return;
+  }
+  store(CKEY, c); render();
+}
+function unlinkHere() {
+  [AKEY, HKEY, GKEY, GONEKEY, CKEY, KEY].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  Object.keys(A).forEach(k => delete A[k]); hist.length = 0; gone = []; S = null; code = ''; sy.ready = false; sy.state = '';
+  goal = {unis: ['UCL', 'LSE'], target: 30, date: ''}; view = 'home'; render();
+}
+function syncPanel() {
+  if (!syncOn) return '';
+  if (!code) return '<div class="sync"><div><h3>Your progress code</h3><p>Enter your code to load your progress on this computer. Everything you do is then saved to it automatically, so you can carry on from any computer.</p></div>' +
+    '<form id="syForm" class="syrow"><label for="syIn" class="vh">Progress code</label><input id="syIn" placeholder="e.g. amber-fox-river-7319" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="pri" type="submit">Load my progress</button><button type="button" id="syNew">Create a code</button></form></div>';
+  return '<div class="sync"><div><h3>Progress code: <code>' + esc(code) + '</code></h3><p id="syncStat" class="syst ' + sy.state + '">' + esc(syncText()) + '</p></div>' +
+    '<div class="syrow"><button id="syLink">Show my link</button><button id="syOut">Log out on this computer</button></div></div>';
+}
+function bindSync() {
+  if (!syncOn) return;
+  const f = $('#syForm');
+  if (f) f.onsubmit = e => { e.preventDefault(); const c = normCode($('#syIn').value); if (c.length < 6) { $('#syIn').focus(); return; } linkCode(c, false); };
+  const n = $('#syNew');
+  if (n) n.onclick = () => { const c = newCode(); modal('<h2>Your new progress code</h2><p class="bigcode">' + esc(c) + '</p><p>Write it down or save it somewhere you can get to at college. It’s the only way to get your progress back, and there’s no way to recover it if you lose it.</p><p>Treat it like a password: anyone with the code can see and change your progress.</p>', [{label: 'Cancel'}, {label: 'I’ve saved it, use this code', cls: 'pri', fn: () => linkCode(c, true)}]); };
+  const l = $('#syLink');
+  if (l) l.onclick = () => { const u = location.origin + location.pathname + '#code=' + code; modal('<h2>Your personal link</h2><p>Opening this link loads your progress straight away. Bookmark it or email it to yourself. Keep it private, as it contains your code.</p><p><input id="syUrl" readonly value="' + esc(u) + '" style="width:100%"></p>', [{label: 'Close', cls: 'pri'}]); const i = $('#syUrl'); if (i) { i.focus(); i.select(); } };
+  const o = $('#syOut');
+  if (o) o.onclick = async () => {
+    const ok = await pushNow();
+    modal('<h2>Log out on this computer?</h2><p>This removes your code and your progress from this computer only. Everything stays saved under your code, ready for next time.</p>' + (ok ? '' : '<p><b>Warning:</b> your latest progress hasn’t uploaded yet because the sync server can’t be reached. If you log out now, recent answers since the last save will be lost.</p>'), [{label: 'Stay logged in'}, {label: 'Log out', cls: 'pri', fn: unlinkHere}]);
+  };
+}
+if (syncOn) {
+  const m = location.hash.match(/code=([^&]+)/);
+  if (m) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} const c = normCode(decodeURIComponent(m[1])); if (c && c !== code) setTimeout(() => linkCode(c, false), 0); }
+  if (code) setTimeout(() => pull(), 0);
+  addEventListener('pagehide', () => { if (sy.timer || sy.state === 'err') pushNow(true); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && (sy.timer || sy.state === 'err')) pushNow(true); });
+}
+const flat = id => { const out = []; T[id].passages.forEach((p, pi) => p.qs.forEach((q, k) => out.push(Object.assign({}, q, {pi, k, n: out.length})))); return out; };
+const para = p => p.text.map(x => '<p>' + esc(x) + '</p>').join('');
+const fmt = ms => { const s = Math.max(0, Math.round(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+const words = s => (s.trim().match(/\S+/g) || []).length;
+const today = () => { const d = new Date(); return d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}) + ', ' + d.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}); };
+
+function modal(html, btns) {
+  ov.innerHTML = '<div class="ov" role="dialog" aria-modal="true"><div class="sheet">' + html + '<div class="row">' + btns.map((b, i) => '<button data-mb="' + i + '" class="' + (b.cls || '') + '">' + esc(b.label) + '</button>').join('') + '</div></div></div>';
+  ov.querySelectorAll('[data-mb]').forEach(el => el.onclick = () => { ov.innerHTML = ''; const f = btns[+el.dataset.mb].fn; if (f) f(); });
+  const f = ov.querySelector('.pri') || ov.querySelector('button'); if (f) f.focus();
+}
+const closeOv = () => { ov.innerHTML = ''; };
+
+function render() {
+  closeOv();
+  if (view === 'home') home();
+  else if (view === 'results') results(hist[resIdx]);
+  else if (S && S.phase === 'A') testA();
+  else if (S && S.phase === 'B') testB();
+  else { view = 'home'; home(); }
+  applyTheme();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- home ---------- */
+function paperCard(id) {
+  const t = T[id], n = flat(id).length, mine = hist.map((h, i) => Object.assign({i}, h)).filter(h => h.id === id);
+  const best = mine.length ? Math.max(...mine.map(h => h.score)) : null;
+  const live = A[id];
+  return '<article class="paper"><div class="ph"><h2>' + esc(t.title) + (t.level ? ' <em class="lvl">' + esc(t.level) + '</em>' : ' <em class="lvl std">Standard</em>') + '</h2><span>' + t.passages.length + ' passages · ' + n + ' questions</span></div>' +
+    '<ol>' + t.passages.map(p => '<li>' + esc(p.title) + ' <small>' + p.qs.length + ' Qs</small></li>').join('') + '</ol>' +
+    '<p class="es">Section B choices: ' + t.essays.map(e => esc(e.short)).join(' · ') + '</p>' +
+    '<div class="acts">' + (live ? '<p class="best" style="flex-basis:100%;margin:0;color:var(--ink)">' + esc(progressLine(live)) + '</p><button class="pri" data-resume="' + id + '">Resume your attempt</button><button data-discard="' + id + '">Discard attempt</button>' :
+      '<label class="bp" for="bp-' + id + '"><input type="checkbox" id="bp-' + id + '"' + (load(BPKEY, false) ? ' checked' : '') + '><span>Mark each passage as soon as I finish it<br><small style="color:var(--mute)">Timed test: each passage gets its own clock, 2 min 15 s per question</small></span></label>' +
+      '<button class="pri" data-start="' + id + '" data-mode="timed">Start timed test (2h 15m)</button><button data-start="' + id + '" data-mode="practice">Untimed practice</button>') +
+    (best != null ? '<span class="best">Best so far: ' + best + ' / ' + n + '</span>' : '') + '</div></article>';
+}
+function home() {
+  stopTick();
+  const ids = Object.keys(T);
+  app.className = '';
+  app.innerHTML = '<header class="top"><div class="wrap"><strong>LNAT mock tests</strong><span>Four full-length papers in the current format</span>' + thControl() + '</div></header>' +
+    '<section class="band"><div class="wrap intro"><h1>Sit a full LNAT under exam conditions</h1>' +
+    '<p class="lede">Each paper has 12 argumentative passages with 42 multiple-choice questions to answer in 95 minutes. After that you write one essay, choosing from three questions, in 40 minutes. As in the real test, once you begin Section B you can’t go back to Section A.</p>' +
+    syncPanel() + goalStrip() +
+    '<div class="papers">' + ids.map(paperCard).join('') + '</div></div></section>' +
+    goalSection() +
+    (hist.length ? '<section class="band" style="padding-top:0"><div class="wrap"><h2 style="font-size:28px;margin-bottom:12px">Your attempts</h2><div class="scroll"><table><thead><tr><th>Paper</th><th>Mode</th><th>Finished</th><th class="n">Section A</th><th class="n">Time used</th><th></th></tr></thead><tbody>' +
+      hist.map((h, i) => '<tr><td>' + esc(T[h.id] ? T[h.id].title : h.id) + '</td><td>' + (h.mode === 'timed' ? 'Timed' : 'Practice') + (h.byP ? ', marked by passage' : '') + '</td><td>' + esc(h.date) + '</td><td class="n">' + h.score + ' / ' + h.total + '</td><td class="n">' + fmt(h.timeA || 0) + '</td><td><button class="link" data-res="' + i + '">Review</button></td></tr>').reverse().join('') +
+      '</tbody></table></div></div></section>' : '') +
+    '<section class="band notes"><div class="wrap two">' +
+    '<div><h3>How it works</h3><ul><li><b>Timed test</b> runs the full 2 hours 15 minutes: 95 minutes for Section A, then 40 for Section B. When Section A’s time ends you move on automatically.</li><li><b>Untimed practice</b> lets you check each answer as you go and see why it’s right.</li><li>Move freely between Section A questions, flag ones to come back to, and use the Review screen to jump around.</li><li><b>Mark each passage</b> to see your score and the explanations after every passage. In a timed test each passage then has its own countdown, 2 min 15 s per question, and is marked automatically when time runs out. Unused time doesn’t carry over.</li><li>Press <b>Pause</b> under the clock to stop the timer. The questions are hidden until you resume.</li><li>Select passage text and press Highlight to mark it. Strike out options you’ve ruled out.</li><li><b>Save and exit</b> pauses a paper and takes you back here. Each paper keeps its own saved attempt, so you can leave one half-done and start another.</li><li>Your progress saves in this browser, so a refresh won’t lose your place. In a timed test the clock keeps running.</li></ul></div>' +
+    '<div><h3>About these papers</h3><p>Every passage and question here is original. Papers A and B are pitched at the standard level. <b>Papers C and D are harder</b>: their passages are denser and more abstract, and the wrong answers are closer to the right one. Wrong options may be true but not answer the question, overstate slightly, or be the view the author rejects. Question types include main conclusions, hidden assumptions, inferences, the role of a sentence, the author’s attitude and what would weaken an argument.</p><p>Your score is a guide to your accuracy only. It isn’t scaled against real LNAT candidates. In the real test, universities read your essay themselves, so here you get a checklist and planning notes to mark your own.</p></div>' +
+    '</div></section>';
+  app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => { const c = $('#bp-' + b.dataset.start); startTest(b.dataset.start, b.dataset.mode, !!(c && c.checked)); });
+  app.querySelectorAll('.bp input').forEach(c => c.onchange = () => { store(BPKEY, c.checked); app.querySelectorAll('.bp input').forEach(o => { o.checked = c.checked; }); });
+  app.querySelectorAll('[data-res]').forEach(b => b.onclick = () => { resIdx = +b.dataset.res; view = 'results'; render(); });
+  app.querySelectorAll('[data-resume]').forEach(r => r.onclick = () => { S = A[r.dataset.resume]; if (!S) return; view = 'test'; render(); });
+  app.querySelectorAll('[data-discard]').forEach(dc => dc.onclick = () => { const id = dc.dataset.discard, a = A[id]; if (!a) return; modal('<h2>Discard this attempt?</h2><p>Your answers' + (a.phase === 'B' ? ' and essay' : '') + ' for ' + esc(T[id].title) + ' will be deleted and won’t appear in your attempts. Your saved attempts at other papers are not affected. This can’t be undone.</p>', [{label: 'Keep it'}, {label: 'Discard attempt', cls: 'pri', fn: () => { if (a.uid) { gone.push(a.uid); store(GONEKEY, gone); } delete A[id]; if (S && S.id === id) S = null; persist(); syncLater(300); render(); }}]); });
+  bindGoal(); bindSync();
+}
+
+/* ---------- goal ---------- */
+function suggested(unis) { return unis.length ? Math.max(...unis.map(u => UNIS[u].target)) : 28; }
+function saveGoal() { goal.upd = Date.now(); store(GKEY, goal); syncLater(1500); }
+const uniNames = () => goal.unis.length ? goal.unis.map(u => UNIS[u].name).join(' and ') : 'your chosen universities';
+function daysTo() {
+  if (!goal.date) return null;
+  const p = goal.date.split('-').map(Number), d = new Date(p[0], p[1] - 1, p[2]), n = new Date(); n.setHours(0, 0, 0, 0);
+  return Math.round((d - n) / 86400000);
+}
+function stats() {
+  const ok = hist.filter(h => T[h.id]), sc = ok.map(h => h.score);
+  const last3 = sc.slice(-3), avg3 = last3.length ? last3.reduce((a, b) => a + b, 0) / last3.length : null;
+  return {ok, sc, best: sc.length ? Math.max(...sc) : null, latest: sc.length ? sc[sc.length - 1] : null, avg3};
+}
+function goalStrip() {
+  const s = stats(), d = daysTo();
+  const status = s.best == null ? '<span>No mocks sat yet</span>' : s.best >= goal.target ? '<span class="met">Goal reached: best ' + s.best + '</span>' : '<span>Best so far: ' + s.best + ' · ' + (goal.target - s.best) + ' to go</span>';
+  return '<div class="gstrip"><span><b>Your goal: ' + goal.target + ' / 42</b> for ' + esc(uniNames()) + '</span>' + status +
+    (d != null && d >= 0 ? '<span>' + (d === 0 ? 'LNAT is today' : 'LNAT in ' + d + ' day' + (d === 1 ? '' : 's')) + '</span>' : '') +
+    '<button class="link" id="toGoal">Edit goal and see progress</button></div>';
+}
+function goalSection() {
+  const s = stats(), d = daysTo(), sug = suggested(goal.unis);
+  const tile = (label, val, hi) => '<div class="tile' + (hi ? ' hi' : '') + '"><span>' + label + '</span><b>' + val + '</b></div>';
+  const types = {};
+  s.ok.forEach(h => flat(h.id).forEach(q => { const k = q.t || 'detail'; (types[k] = types[k] || [0, 0])[1]++; if (h.ans[q.n] === q.a) types[k][0]++; }));
+  const need = goal.target / 42;
+  const trows = Object.keys(types).sort((a, b) => types[a][0] / types[a][1] - types[b][0] / types[b][1]).map(k => {
+    const p = types[k][0] / types[k][1];
+    return '<div class="trow"><span>' + esc(TYPES[k] || k) + '</span><div class="tmeter" title="Line marks your goal pace"><i class="' + (p < need ? 'lo' : '') + '" style="width:' + Math.round(p * 100) + '%"></i><u style="left:calc(' + (need * 100).toFixed(1) + '% - 1px)"></u></div><span class="n">' + Math.round(p * 100) + '% (' + types[k][0] + '/' + types[k][1] + ')</span></div>';
+  }).join('');
+  return '<section class="band goal" id="goal"><div class="wrap"><h2>Your goal</h2><p style="color:var(--mute);max-width:66ch;margin:0">Set the Section A score you’re aiming for. Each mock you finish is plotted against it, and the breakdown shows which question types are below your goal pace.</p>' +
+    '<div class="gwrap"><div class="gset"><fieldset><legend>Universities you’re applying to</legend>' +
+    Object.keys(UNIS).map(u => { const x = UNIS[u]; return '<label class="uni" for="u-' + u + '"><input type="checkbox" id="u-' + u + '" data-uni="' + u + '"' + (goal.unis.includes(u) ? ' checked' : '') + '><span><b>' + esc(x.name) + ' · suggested goal ' + x.target + '</b><small>' + esc(x.line) + ' Source: ' + x.src.map(l => '<a href="' + l[0] + '" target="_blank" rel="noopener">' + esc(l[1]) + '</a>').join(', ') + '.</small></span></label>'; }).join('') +
+    '</fieldset><div><label class="lab" for="gt">Target Section A score</label><div class="gin"><input type="number" id="gt" min="10" max="42" step="1" value="' + goal.target + '"><span>/ 42</span>' + (goal.target !== sug ? '<button id="greset">Use suggested (' + sug + ')</button>' : '') + '</div></div>' +
+    '<div><label class="lab" for="gd">Date of your LNAT</label><div class="gin"><input type="date" id="gd" value="' + esc(goal.date || '') + '">' + (d != null && d >= 0 ? '<span>' + (d === 0 ? 'Today' : d + ' day' + (d === 1 ? '' : 's') + ' to go') + '</span>' : '') + '</div></div>' +
+    '<p class="gnote">Neither university sets a minimum score, and the LNAT is weighed with your grades, personal statement and reference. These mocks aren’t calibrated against real LNAT papers, so treat the goal as a guide, not a prediction.</p></div>' +
+    '<div><div class="tiles">' + tile('Goal', goal.target, true) + tile('Latest', s.latest == null ? '–' : s.latest) + tile('Best', s.best == null ? '–' : s.best) + tile('Average of last 3', s.avg3 == null ? '–' : (Math.round(s.avg3 * 10) / 10)) + '</div>' +
+    '<div class="fig" id="gchart">' + (s.sc.length ? '<svg role="img" aria-label="Section A scores for each attempt against your goal"></svg>' : '<div class="gempty">Finish a mock to see your scores plotted against your goal of ' + goal.target + '.</div>') + '</div>' +
+    (s.sc.length ? '<p class="gnote" style="margin-top:8px">' + (s.avg3 >= goal.target ? 'Your recent average is at or above your goal. Keep practising under timed conditions to make it consistent.' : 'Your recent average is ' + (Math.round((goal.target - s.avg3) * 10) / 10) + ' below your goal. That’s about ' + Math.ceil(goal.target - s.avg3) + ' more correct answer' + (Math.ceil(goal.target - s.avg3) === 1 ? '' : 's') + ' per paper.') + '</p>' : '') +
+    '</div></div>' +
+    (trows ? '<h3 style="font-size:22px;margin:28px 0 4px">Question types against your goal pace</h3><p class="gnote" style="margin-bottom:8px">Your goal of ' + goal.target + ' means getting about ' + Math.round(need * 100) + '% right. The black line marks that pace; red bars are below it, so start your revision there.</p>' + trows : '') +
+    '</div></section>';
+}
+function drawGoalChart() {
+  const s = $('#gchart svg'); if (!s) return;
+  const sc = stats().ok;
+  const W = s.clientWidth, H = s.clientHeight, ml = 34, mr = 74, mt = 22, mb = 30;
+  const lo = Math.max(0, Math.min(goal.target, ...sc.map(h => h.score)) - 6), hi = 42;
+  const x = i => sc.length === 1 ? ml + (W - ml - mr) / 2 : ml + i * (W - ml - mr) / (sc.length - 1);
+  const y = v => mt + (hi - v) * (H - mt - mb) / (hi - lo);
+  let g = '';
+  for (let v = Math.ceil(lo / 6) * 6; v <= hi; v += 6) g += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--line)"/><text x="' + (ml - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="12" fill="var(--mute)">' + v + '</text>';
+  g += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(goal.target) + '" y2="' + y(goal.target) + '" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/><text x="' + (W - mr + 8) + '" y="' + (y(goal.target) + 5) + '" font-size="14" font-weight="600" fill="var(--ink)">Goal ' + goal.target + '</text>';
+  if (sc.length > 1) g += '<polyline fill="none" stroke="var(--sel)" stroke-width="2.5" points="' + sc.map((h, i) => x(i) + ',' + y(h.score)).join(' ') + '"/>';
+  const every = Math.max(1, Math.ceil(sc.length / Math.max(1, Math.floor((W - ml - mr) / 44))));
+  sc.forEach((h, i) => {
+    const met = h.score >= goal.target;
+    g += '<circle cx="' + x(i) + '" cy="' + y(h.score) + '" r="6" fill="' + (met ? 'var(--ok)' : 'var(--sel)') + '" stroke="var(--bg)" stroke-width="2"><title>' + esc((T[h.id] ? T[h.id].title : h.id) + ', ' + h.date + ': ' + h.score + '/42') + '</title></circle>';
+    if (i % every === 0 || i === sc.length - 1) {
+      g += '<text x="' + x(i) + '" y="' + (y(h.score) - 11) + '" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">' + h.score + '</text>';
+      g += '<text x="' + x(i) + '" y="' + (H - 9) + '" text-anchor="middle" font-size="12" fill="var(--mute)">' + esc(h.id) + (sc.filter((o, j) => j <= i && o.id === h.id).length) + '</text>';
+    }
+  });
+  s.innerHTML = g;
+}
+let goalRO = null;
+function bindGoal() {
+  const tg = $('#toGoal'); if (tg) tg.onclick = () => $('#goal').scrollIntoView({behavior: 'smooth'});
+  const rer = () => { const y = window.scrollY; home(); window.scrollTo(0, y); };
+  app.querySelectorAll('[data-uni]').forEach(c => c.onchange = () => {
+    const was = suggested(goal.unis);
+    goal.unis = Object.keys(UNIS).filter(u => $('#u-' + u).checked);
+    if (goal.target === was) goal.target = suggested(goal.unis);
+    saveGoal(); rer();
+  });
+  const gt = $('#gt'); if (gt) gt.onchange = () => { const v = Math.round(+gt.value); if (v >= 1 && v <= 42) { goal.target = v; saveGoal(); } rer(); };
+  const gr = $('#greset'); if (gr) gr.onclick = () => { goal.target = suggested(goal.unis); saveGoal(); rer(); };
+  const gd = $('#gd'); if (gd) gd.onchange = () => { goal.date = gd.value; saveGoal(); rer(); };
+  if (goalRO) goalRO.disconnect();
+  const s = $('#gchart svg'); if (s) { goalRO = new ResizeObserver(drawGoalChart); goalRO.observe(s); }
+}
+function startTest(id, mode, byP) {
+  // any other open attempt stays saved; make sure its clock is stopped first
+  if (S && S.id !== id && !S.userPaused) { S.userPaused = true; pause(); }
+  if (A[id]) { S = A[id]; view = 'test'; render(); return; }
+  const now = Date.now();
+  S = {uid: rid(), id, mode, byP: !!byP, phase: 'A', cur: 0, ans: {}, flag: {}, strike: {}, checked: {}, marked: {}, hl: {}, t0: now, endA: mode === 'timed' ? now + A_MIN * 60000 : null, tB: null, endB: null, pausedAt: null, essayQ: null, essay: '', hideClock: false};
+  persist(); view = 'test'; render();
+}
+const locked = n => { const q = flat(S.id)[n]; return !!((S.mode === 'practice' && S.checked[n]) || (S.byP && S.marked && S.marked[q.pi])); };
+const PER_Q = 135000;
+const perPassage = () => !!(S && S.byP && S.mode === 'timed' && S.phase === 'A');
+const budget = pi => T[S.id].passages[pi].qs.length * PER_Q;
+function pause() { if (S && !S.pausedAt) { S.pausedAt = Date.now(); persist(); } }
+function resume() {
+  if (!S || !S.pausedAt) return;
+  const d = Date.now() - S.pausedAt;
+  if (S.mode === 'timed') { if (S.phase === 'B') S.endB += d; else if (!S.byP) S.endA += d; }
+  else if (S.phase === 'B') S.tB += d; else S.t0 += d;
+  S.pausedAt = null; S.lastTick = Date.now(); persist();
+}
+function saveExit() {
+  if (!S) return;
+  if (S.phase === 'B') { const ta = $('#essay'); if (ta) S.essay = ta.value; }
+  S.userPaused = true; pause(); persist(); syncLater(300);
+  view = 'home'; render();
+}
+function progressLine(a) {
+  const qs = flat(a.id), n = Object.keys(a.ans).length;
+  let left = null;
+  if (a.mode === 'timed') {
+    const at = a.pausedAt || Date.now();
+    if (a.phase === 'B') left = a.endB - at;
+    else if (!a.byP) left = a.endA - at;
+  }
+  return 'Saved and paused: ' + (a.mode === 'timed' ? 'timed' : 'practice') + (a.byP ? ', marked by passage' : '') + '. ' + (a.phase === 'A' ? 'Section A, question ' + (a.cur + 1) + ', ' + n + ' of ' + qs.length + ' answered' : 'Section B, essay ' + (a.essayQ == null ? 'not started' : words(a.essay) + ' words')) + (left != null ? ', ' + fmt(left) + ' left' : '') + '.';
+}
+function userPause() { if (!S) return; S.userPaused = true; pause(); showPause(); updClock(); }
+function showPause() {
+  ov.innerHTML = '<div class="ov pz" role="dialog" aria-modal="true"><div class="sheet" style="max-width:480px"><h2>Test paused</h2><p>The clock has stopped and the questions are hidden until you resume. In the real LNAT you can only pause if you’ve been given rest breaks.</p><div class="row" style="justify-content:flex-start"><button id="resumeBtn" class="pri">Resume test</button></div></div></div>';
+  const b = $('#resumeBtn'); b.focus();
+  b.onclick = () => { S.userPaused = false; resume(); closeOv(); updClock(); };
+}
+
+/* ---------- clock ---------- */
+function stopTick() { if (tick) clearInterval(tick); tick = null; }
+function startTick() { stopTick(); tick = setInterval(updClock, 1000); updClock(); }
+function updClock() {
+  const el = $('#clock'); if (!S) return;
+  const now = Date.now(), dt = Math.max(0, now - (S.lastTick || now)); S.lastTick = now;
+  if (S.pausedAt) { if (el) { el.textContent = 'Paused'; el.classList.remove('low', 'hid'); } return; }
+  if (perPassage()) {
+    const pi = flat(S.id)[S.cur].pi;
+    S.pleft = S.pleft || {}; S.marked = S.marked || {};
+    if (S.pleft[pi] == null) S.pleft[pi] = budget(pi);
+    if (S.marked[pi]) { if (el) { el.textContent = 'Passage ' + (pi + 1) + ' marked'; el.classList.remove('low', 'hid'); } return; }
+    S.pleft[pi] -= dt; persist();
+    const left = S.pleft[pi];
+    if (el) { el.textContent = 'Passage ' + (pi + 1) + ': ' + fmt(left) + ' left'; el.classList.toggle('low', left < 60000); el.classList.toggle('hid', !!S.hideClock && left >= 60000); }
+    if (left <= 0) { S.pleft[pi] = 0; S.marked[pi] = true; closeOv(); persist(); keepScroll(testA); pause(); showMarked(pi, true, true); }
+    return;
+  }
+  if (S.mode === 'timed') {
+    const end = S.phase === 'A' ? S.endA : S.endB, left = end - Date.now();
+    if (el) { el.textContent = fmt(left) + ' left'; el.classList.toggle('low', left < 5 * 60000); el.classList.toggle('hid', !!S.hideClock && left >= 5 * 60000); }
+    if (left <= 0) { if (S.phase === 'A') goB(true); else finish(true); }
+  } else if (el) {
+    el.textContent = fmt(Date.now() - (S.phase === 'A' ? S.t0 : S.tB)) + ' elapsed';
+    el.classList.toggle('hid', !!S.hideClock);
+  }
+}
+const clockHTML = () => '<span id="clock" class="clock"></span><br><button class="tog" id="pauseBtn">Pause</button><button class="tog" data-thtoggle>' + (effTheme() === 'dark' ? 'Light mode' : 'Dark mode') + '</button><button class="tog" id="hideClock">' + (S.hideClock ? 'Show time' : 'Hide time') + '</button>';
+
+/* ---------- section A ---------- */
+function testA() {
+  const t = T[S.id], qs = flat(S.id), q = qs[S.cur], p = t.passages[q.pi];
+  if (S.pausedAt && !S.userPaused && !ov.innerHTML) resume();
+  const hk = 'p' + q.pi, done = Object.keys(S.ans).length, pm = !!(S.byP && S.marked && S.marked[q.pi]), chk = locked(S.cur);
+  const pqs = qs.filter(x => x.pi === q.pi), pAns = pqs.filter(x => S.ans[x.n] != null).length, pGot = pqs.filter(x => S.ans[x.n] === x.a).length;
+  const strikes = S.strike[S.cur] || [];
+  const opt = (o, i) => {
+    let cls = 'opt', tag = '';
+    if (S.ans[S.cur] === i) cls += ' sel';
+    if (strikes.includes(i)) cls += ' st';
+    if (chk) { if (i === q.a) { cls += ' right'; tag = 'Correct answer'; } else if (S.ans[S.cur] === i) { cls += ' wrong'; tag = 'Your answer'; } }
+    return '<div class="' + cls + '"><button class="pick" data-i="' + i + '" role="radio" aria-checked="' + (S.ans[S.cur] === i) + '"' + (chk ? ' disabled' : '') + '><b>' + L[i] + '</b><span>' + esc(o) + '</span></button>' +
+      '<button class="x" data-x="' + i + '" aria-label="Strike out option ' + L[i] + '"' + (chk ? ' disabled' : '') + '>' + (strikes.includes(i) ? 'Restore' : 'Strike') + '</button>' + (tag ? '<span class="tag">' + tag + '</span>' : '') + '</div>';
+  };
+  app.className = 'exam';
+  app.innerHTML = '<header class="bar"><div class="bl"><strong>' + esc(t.title) + '</strong><span>Section A' + (S.mode === 'practice' ? ' · practice' : '') + (S.byP ? ' · marked by passage' : '') + '</span><button class="tog" id="exitBtn">Save and exit</button></div><div class="bc">Question ' + (S.cur + 1) + ' of ' + qs.length + '</div><div class="br">' + clockHTML() + '</div></header>' +
+    '<main class="split"><article class="pass" aria-label="Passage"><div class="ptools"><span>Passage ' + (q.pi + 1) + ' of ' + t.passages.length + ' · questions ' + (S.cur - q.k + 1) + '–' + (S.cur - q.k + p.qs.length) + '</span><span class="sp"></span><button id="hl">Highlight selection</button><button id="hlc">Clear</button></div>' +
+    '<h2>' + esc(p.title) + '</h2><div class="ptext" id="ptext">' + (S.hl[hk] || para(p)) + '</div></article>' +
+    '<section class="qpane" aria-label="Question"><p class="qn"><span>Question ' + (S.cur + 1) + '</span>' + (S.flag[S.cur] ? '<span class="fl">Flagged for review</span>' : '') + '</p>' +
+    '<p class="qtext">' + esc(q.q) + '</p><div class="opts" role="radiogroup">' + q.o.map(opt).join('') + '</div>' +
+    (chk ? '<div class="why"><b>' + (S.ans[S.cur] === q.a ? 'Correct.' : 'The answer is ' + L[q.a] + '.') + '</b>' + esc(q.why) + '</div>' : S.mode === 'practice' ? '<p style="margin-top:16px"><button id="check"' + (S.ans[S.cur] == null ? ' disabled' : '') + '>Check answer</button></p>' : '') +
+    (S.byP ? (pm ? '<p class="mkd">Passage ' + (q.pi + 1) + ' marked: ' + pGot + ' / ' + pqs.length + ' correct</p>' : '<p class="mk"><button id="mark">Mark passage ' + (q.pi + 1) + '</button><span>' + pAns + ' of ' + pqs.length + ' answered</span></p>') : '') +
+    '</section></main>' +
+    '<footer class="foot"><button id="flag" class="' + (S.flag[S.cur] ? 'on' : '') + '">' + (S.flag[S.cur] ? 'Unflag' : 'Flag for review') + '</button><button id="rev">Review · ' + done + '/' + qs.length + ' answered</button><span class="sp"></span>' +
+    '<button id="prev"' + (S.cur ? '' : ' disabled') + '>Previous</button><button id="next" class="pri">' + (S.cur === qs.length - 1 ? 'Review and finish' : 'Next') + '</button></footer>';
+  app.querySelectorAll('.pick').forEach(b => b.onclick = () => { S.ans[S.cur] = +b.dataset.i; persist(); keepScroll(testA); });
+  app.querySelectorAll('.x').forEach(b => b.onclick = () => { const i = +b.dataset.x, a = S.strike[S.cur] || []; S.strike[S.cur] = a.includes(i) ? a.filter(x => x !== i) : a.concat(i); persist(); keepScroll(testA); });
+  $('#flag').onclick = () => { S.flag[S.cur] = !S.flag[S.cur]; if (!S.flag[S.cur]) delete S.flag[S.cur]; persist(); keepScroll(testA); };
+  $('#prev').onclick = () => go(S.cur - 1);
+  $('#next').onclick = () => {
+    const endOfP = S.cur === qs.length - 1 || qs[S.cur + 1].pi !== q.pi;
+    if (S.byP && endOfP && !pm && pAns === pqs.length) return markPassage(q.pi, true);
+    S.cur === qs.length - 1 ? review() : go(S.cur + 1);
+  };
+  const mkb = $('#mark'); if (mkb) mkb.onclick = () => markPassage(q.pi, false);
+  $('#rev').onclick = review;
+  $('#hideClock').onclick = () => { S.hideClock = !S.hideClock; persist(); $('#hideClock').textContent = S.hideClock ? 'Show time' : 'Hide time'; updClock(); };
+  const hl = $('#hl'); hl.onmousedown = e => e.preventDefault(); hl.onclick = () => highlight(hk);
+  $('#hlc').onclick = () => { delete S.hl[hk]; persist(); $('#ptext').innerHTML = para(p); };
+  const c = $('#check'); if (c) c.onclick = () => { S.checked[S.cur] = true; persist(); keepScroll(testA); };
+  $('#pauseBtn').onclick = userPause;
+  $('#exitBtn').onclick = saveExit;
+  startTick();
+  if (S.userPaused) showPause();
+}
+function markPassage(pi, advance) {
+  const g = flat(S.id).filter(x => x.pi === pi), un = g.filter(x => S.ans[x.n] == null).length;
+  const doIt = () => { S.marked = S.marked || {}; S.marked[pi] = true; pause(); persist(); showMarked(pi, advance); };
+  const after = () => { if (advance) { S.cur === flat(S.id).length - 1 ? review() : go(S.cur + 1); } };
+  modal('<h2>Mark passage ' + (pi + 1) + ' now?</h2><p>' + (un ? un + ' question' + (un > 1 ? 's are' : ' is') + ' still unanswered and will count as wrong. ' : 'You’ve answered all ' + g.length + ' questions on this passage. ') + 'Once it’s marked you can’t change your answers to it.' + (S.mode === 'timed' ? ' The clock pauses while you read the marking.' : '') + '</p>',
+    [{label: advance ? 'Move on without marking' : 'Not yet', fn: after}, {label: 'Mark passage ' + (pi + 1), cls: 'pri', fn: doIt}]);
+}
+function showMarked(pi, advance, timeUp) {
+  const t = T[S.id], qs = flat(S.id), g = qs.filter(x => x.pi === pi), got = g.filter(x => S.ans[x.n] === x.a).length;
+  const mk = Object.keys(S.marked).map(Number), mq = qs.filter(x => mk.includes(x.pi)), mGot = mq.filter(x => S.ans[x.n] === x.a).length;
+  const nextP = pi + 1 < t.passages.length;
+  ov.innerHTML = '<div class="ov" role="dialog" aria-modal="true"><div class="sheet"><h2>Passage ' + (pi + 1) + ': ' + got + ' / ' + g.length + '</h2>' +
+    '<p>' + (timeUp ? '<b style="color:var(--bad)">Time’s up for this passage.</b> ' : '') + esc(t.passages[pi].title) + '. Running total: ' + mGot + ' / ' + mq.length + ' across ' + mk.length + ' marked passage' + (mk.length > 1 ? 's' : '') + '.' + (S.mode === 'timed' ? ' The clock is paused.' : '') + '</p>' +
+    '<p><b style="color:var(--ink)">' + (mGot / mq.length >= goal.target / 42 ? 'On pace for your goal of ' + goal.target + '.' : 'Behind your goal pace.') + '</b> Your goal needs about ' + Math.round(goal.target / 42 * 100) + '% correct; you’re on ' + Math.round(mGot / mq.length * 100) + '% so far.</p>' +
+    g.map(x => rqHTML(x, S.ans[x.n])).join('') +
+    '<div class="row"><button id="mclose" class="pri">' + (advance ? (nextP ? 'Continue to passage ' + (pi + 2) : 'Go to the review screen') : 'Back to the test') + '</button></div></div></div>';
+  const b = $('#mclose'); b.focus({preventScroll: true}); ov.querySelector('.sheet').scrollTop = 0;
+  const nf = qs.find(x => x.pi === pi + 1);
+  b.onclick = () => { resume(); closeOv(); if (advance) { if (nf) go(nf.n); else { keepScroll(testA); review(); } } else keepScroll(testA); };
+}
+function rqHTML(q, mine) {
+  return '<div class="rq"><p class="qn"><span>Question ' + (q.n + 1) + ' · ' + esc(TYPES[q.t] || '') + '</span><span class="' + (mine === q.a ? '' : 'fl') + '" style="' + (mine === q.a ? 'color:var(--ok);font-weight:600' : '') + '">' + (mine === q.a ? 'Correct' : mine == null ? 'Not answered' : 'Incorrect') + '</span></p><p class="qtext">' + esc(q.q) + '</p><div class="opts">' +
+    q.o.map((o, i) => { let c = 'opt', tag = ''; if (i === q.a) { c += ' right'; tag = mine === i ? 'Your answer · correct' : 'Correct answer'; } else if (mine === i) { c += ' wrong'; tag = 'Your answer'; } return '<div class="' + c + '"><div class="pick"><b>' + L[i] + '</b><span>' + esc(o) + '</span></div><span></span>' + (tag ? '<span class="tag">' + tag + '</span>' : '') + '</div>'; }).join('') +
+    '</div><div class="why"><b>Why ' + L[q.a] + '</b>' + esc(q.why) + '</div></div>';
+}
+function keepScroll(fn) {
+  const a = document.querySelector('.pass'), b = document.querySelector('.qpane'), sa = a ? a.scrollTop : 0, sb = b ? b.scrollTop : 0, w = window.scrollY;
+  fn();
+  const a2 = document.querySelector('.pass'), b2 = document.querySelector('.qpane');
+  if (a2) a2.scrollTop = sa; if (b2) b2.scrollTop = sb; window.scrollTo(0, w);
+}
+function go(n) {
+  const qs = flat(S.id); if (n < 0 || n >= qs.length) return;
+  const samePassage = qs[n].pi === qs[S.cur].pi;
+  S.cur = n; persist();
+  if (samePassage) { const b = document.querySelector('.qpane'); keepScroll(testA); if (b) { const b2 = document.querySelector('.qpane'); if (b2) b2.scrollTop = 0; } }
+  else render();
+}
+function highlight(hk) {
+  const sel = getSelection(), root = $('#ptext');
+  if (!sel.rangeCount || sel.isCollapsed) return;
+  const r = sel.getRangeAt(0); if (!root.contains(r.commonAncestorContainer)) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+  while (w.nextNode()) { if (r.intersectsNode(w.currentNode)) nodes.push(w.currentNode); }
+  nodes.forEach(n => {
+    let s = 0, e = n.length;
+    if (n === r.startContainer) s = r.startOffset;
+    if (n === r.endContainer) e = r.endOffset;
+    if (e <= s || !n.data.slice(s, e).trim()) return;
+    let t = n; if (s > 0) t = t.splitText(s); if (e - s < t.length) t.splitText(e - s);
+    const m = document.createElement('mark'); t.parentNode.insertBefore(m, t); m.appendChild(t);
+  });
+  sel.removeAllRanges(); S.hl[hk] = root.innerHTML; persist();
+}
+function review() {
+  const t = T[S.id], qs = flat(S.id), unans = qs.filter(q => S.ans[q.n] == null).length, fl = Object.keys(S.flag).length;
+  const show = q => reviewFilter === 'all' || (reviewFilter === 'inc' && S.ans[q.n] == null) || (reviewFilter === 'flag' && S.flag[q.n]);
+  const rows = t.passages.map((p, pi) => { const cells = qs.filter(q => q.pi === pi && show(q)); const mkd = S.byP && S.marked && S.marked[pi], all = qs.filter(q => q.pi === pi); return cells.length ? '<div class="prow"><span>Passage ' + (pi + 1) + (mkd ? ' · ' + all.filter(q => S.ans[q.n] === q.a).length + '/' + all.length : '') + '</span><div class="cells">' + cells.map(q => '<button class="cell' + (mkd ? (S.ans[q.n] === q.a ? ' mr' : ' mw') : S.ans[q.n] != null ? ' ans' : '') + (S.flag[q.n] ? ' fl' : '') + (q.n === S.cur ? ' cur' : '') + '" data-go="' + q.n + '" aria-label="Question ' + (q.n + 1) + '"><b>' + (q.n + 1) + '</b><span>' + (S.ans[q.n] != null ? L[S.ans[q.n]] : '–') + '</span></button>').join('') + '</div></div>' : ''; }).join('');
+  ov.innerHTML = '<div class="ov" role="dialog" aria-modal="true"><div class="sheet"><h2>Review Section A</h2><p>' + (qs.length - unans) + ' answered · ' + unans + ' unanswered · ' + fl + ' flagged. Pick a question to go to it.</p>' +
+    '<div class="filters">' + [['all', 'All questions'], ['inc', 'Unanswered (' + unans + ')'], ['flag', 'Flagged (' + fl + ')']].map(f => '<button data-f="' + f[0] + '" class="' + (reviewFilter === f[0] ? 'on' : '') + '">' + f[1] + '</button>').join('') + '</div>' +
+    '<div class="legend"><span>Blue: answered</span>' + (S.byP ? '<span>Green / red: marked right / wrong</span>' : '') + '<span>Red dot: flagged</span><span>Outline: current question</span></div>' +
+    (rows || '<p>Nothing to show here.</p>') +
+    '<div class="row"><button id="rclose">Return to question ' + (S.cur + 1) + '</button><button id="endA" class="pri">End Section A</button></div></div></div>';
+  ov.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { closeOv(); go(+b.dataset.go); });
+  ov.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { reviewFilter = b.dataset.f; review(); });
+  $('#rclose').onclick = closeOv;
+  $('#endA').onclick = () => modal('<h2>Start Section B?</h2><p>' + (unans ? 'You have <b>' + unans + ' unanswered question' + (unans > 1 ? 's' : '') + '</b>. There’s no penalty for guessing, so answer everything. ' : 'All 42 questions are answered. ') + 'Once you start Section B you can’t return to Section A.</p>',
+    [{label: 'Back to review', fn: review}, {label: 'Start Section B', cls: 'pri', fn: () => goB(false)}]);
+}
+function goB(auto) {
+  if (!S || S.phase !== 'A') return;
+  const now = Date.now();
+  resume();
+  S.timeA = perPassage() ? T[S.id].passages.reduce((s, p, pi) => s + (S.pleft && S.pleft[pi] != null ? budget(pi) - Math.max(0, S.pleft[pi]) : 0), 0) : S.mode === 'timed' ? Math.max(0, Math.min(A_MIN * 60000, A_MIN * 60000 - (S.endA - now))) : now - S.t0;
+  S.phase = 'B'; S.tB = now; S.endB = S.mode === 'timed' ? (auto && S.endA ? Math.max(S.endA, now - B_MIN * 60000) : now) + B_MIN * 60000 : null;
+  persist(); render();
+  if (auto) modal('<h2>Section A time is up</h2><p>Your answers have been saved. You now have 40 minutes for Section B.</p>', [{label: 'Start Section B', cls: 'pri'}]);
+}
+
+/* ---------- section B ---------- */
+function testB() {
+  const t = T[S.id];
+  app.className = 'exam';
+  let body;
+  if (S.essayQ == null) {
+    body = '<h2 style="font-size:clamp(26px,3vw,34px)">Section B: choose one question</h2><p style="color:var(--mute);max-width:62ch">Write one essay in 40 minutes. Argue economically, deal with the strongest objection and reach a clear conclusion. Planning first usually pays off.</p>' +
+      '<div class="prompts">' + t.essays.map((e, i) => '<button class="prompt" data-q="' + i + '"><b>' + (i + 1) + '</b><span>' + esc(e.q) + '</span></button>').join('') + '</div>';
+  } else {
+    const e = t.essays[S.essayQ], wc = words(S.essay);
+    body = '<p class="chosen">' + esc(e.q) + '</p><label for="essay" style="font-size:14px;color:var(--mute)">Your essay</label><textarea id="essay" spellcheck="false" placeholder="Plan briefly, then write your essay here.">' + esc(S.essay) + '</textarea>' +
+      '<div class="wc"><span id="wc" class="' + (wc > 750 ? 'over' : '') + '">' + wc + ' words</span><span>Strong essays usually run to about 500–600 words. Spellcheck is off, as in the test.</span></div>' +
+      (S.essay.trim() ? '' : '<p><button class="link" id="chg">Choose a different question</button></p>');
+  }
+  app.innerHTML = '<header class="bar"><div class="bl"><strong>' + esc(t.title) + '</strong><span>Section B · essay</span><button class="tog" id="exitBtn">Save and exit</button></div><div class="bc">' + (S.essayQ == null ? 'Choose a question' : 'Question ' + (S.essayQ + 1) + ' of 3') + '</div><div class="br">' + clockHTML() + '</div></header>' +
+    '<main class="bpane"><div class="in">' + body + '</div></main>' +
+    '<footer class="foot"><span style="font-size:14px;color:var(--mute)">You can’t return to Section A.</span><span class="sp"></span><button id="fin" class="pri">Finish test</button></footer>';
+  app.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { S.essayQ = +b.dataset.q; persist(); render(); const ta = $('#essay'); if (ta) ta.focus(); });
+  const ta = $('#essay');
+  if (ta) ta.oninput = () => { S.essay = ta.value; const n = words(S.essay), w = $('#wc'); w.textContent = n + ' words'; w.className = n > 750 ? 'over' : ''; clearTimeout(saveT); saveT = setTimeout(persist, 400); const c = $('#chg'); if (c && S.essay.trim()) c.parentNode.remove(); };
+  const chg = $('#chg'); if (chg) chg.onclick = () => { S.essayQ = null; persist(); render(); };
+  $('#hideClock').onclick = () => { S.hideClock = !S.hideClock; persist(); $('#hideClock').textContent = S.hideClock ? 'Show time' : 'Hide time'; updClock(); };
+  $('#fin').onclick = () => modal('<h2>Finish the test?</h2><p>' + (S.essayQ == null || !S.essay.trim() ? 'You haven’t written an essay yet. ' : 'Your essay is ' + words(S.essay) + ' words. ') + 'You’ll see your Section A results and notes on your essay question.</p>', [{label: 'Keep writing'}, {label: 'Finish test', cls: 'pri', fn: () => finish(false)}]);
+  $('#pauseBtn').onclick = userPause;
+  $('#exitBtn').onclick = saveExit;
+  if (S.pausedAt && !S.userPaused) resume();
+  startTick();
+  if (S.userPaused) showPause();
+}
+function finish(auto) {
+  if (!S) return;
+  stopTick();
+  const qs = flat(S.id), score = qs.filter(q => S.ans[q.n] === q.a).length;
+  hist.push({uid: S.uid || rid(), ts: Date.now(), id: S.id, mode: S.mode, byP: !!S.byP, ans: S.ans, essayQ: S.essayQ, essay: S.essay, score, total: qs.length, timeA: S.timeA || 0, timeB: Date.now() - (S.tB || Date.now()), date: today(), auto});
+  store(HKEY, hist); delete A[S.id]; S = null; persist(); syncLater(300);
+  resIdx = hist.length - 1; view = 'results'; render();
+  if (auto) modal('<h2>Time is up</h2><p>Section B has ended and your essay has been saved.</p>', [{label: 'See results', cls: 'pri'}]);
+}
+
+/* ---------- results ---------- */
+function results(h) {
+  if (!h || !T[h.id]) { view = 'home'; return home(); }
+  stopTick();
+  const t = T[h.id], qs = flat(h.id), right = q => h.ans[q.n] === q.a;
+  const bar = (label, got, of) => '<div class="brow"><span>' + label + '</span><div class="meter"><i style="width:' + (of ? Math.round(got / of * 100) : 0) + '%"></i></div><span class="n">' + got + '/' + of + '</span></div>';
+  const byP = t.passages.map((p, pi) => { const g = qs.filter(q => q.pi === pi); return bar(esc((pi + 1) + '. ' + p.title), g.filter(right).length, g.length); }).join('');
+  const types = {}; qs.forEach(q => { const k = q.t || 'detail'; (types[k] = types[k] || [0, 0])[1]++; if (right(q)) types[k][0]++; });
+  const byT = Object.keys(types).sort((a, b) => types[a][0] / types[a][1] - types[b][0] / types[b][1]).map(k => bar(esc(TYPES[k] || k), types[k][0], types[k][1])).join('');
+  const unans = qs.filter(q => h.ans[q.n] == null).length;
+  const rq = q => rqHTML(q, h.ans[q.n]);
+  const rev = t.passages.map((p, pi) => { const g = qs.filter(q => q.pi === pi && (!onlyWrong || !right(q))); if (!g.length) return ''; return '<div class="rv"><h3>' + (pi + 1) + '. ' + esc(p.title) + '</h3><details><summary>Show the passage</summary><div class="ptext">' + para(p) + '</div></details>' + g.map(rq).join('') + '</div>'; }).join('');
+  const e = h.essayQ != null ? t.essays[h.essayQ] : null;
+  app.className = '';
+  app.innerHTML = '<header class="top"><div class="wrap"><strong>LNAT mock tests</strong><span>' + esc(t.title) + ' · results</span>' + thControl() + '</div></header>' +
+    '<section class="band score"><div class="big">' + h.score + '<small> / ' + h.total + '</small></div><div><h1>' + esc(t.title) + ', Section A</h1><p>' + (h.mode === 'timed' ? 'Timed attempt' : 'Untimed practice') + ', finished ' + esc(h.date) + '. Section A took ' + fmt(h.timeA) + (unans ? ', with ' + unans + ' left unanswered' : '') + '. This is raw accuracy, not a scaled LNAT score.</p><p class="gl">' + (h.score >= goal.target ? 'Goal reached: ' + h.score + ' against your target of ' + goal.target + ' for ' + esc(uniNames()) + '.' : (goal.target - h.score) + ' short of your goal of ' + goal.target + ' for ' + esc(uniNames()) + '.') + '</p></div></section>' +
+    '<section class="band"><div class="wrap"><div class="breaks"><div><h3>By passage</h3>' + byP + '</div><div><h3>By question type, weakest first</h3>' + byT + '</div></div>' +
+    '<div class="row" style="justify-content:flex-start;margin-top:28px"><button id="home">All papers</button><button id="again" class="pri">Retake ' + esc(t.title) + '</button><button id="ow">' + (onlyWrong ? 'Show all questions' : 'Show only questions I missed') + '</button></div>' +
+    '<div class="rv"><h3>Section B: your essay</h3>' + (e ? '<p class="chosen" style="margin-top:12px">' + esc(e.q) + '</p>' + (h.essay.trim() ? '<div class="essay">' + esc(h.essay) + '</div><p class="wc"><span>' + words(h.essay) + ' words</span><button id="copy">Copy essay</button></p>' : '<p>You chose this question but didn’t write anything.</p>') +
+      '<div class="guide"><h3 style="font-size:20px;margin:18px 0 8px">Ways into this question</h3><ul>' + e.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>' +
+      '<h3 style="font-size:20px;margin:18px 0 8px">Mark your own essay</h3><div class="check">' + ['It takes a clear position in the first paragraph and keeps to it.', 'Each paragraph makes one point and moves the argument on.', 'It deals properly with the strongest objection, not a weak one.', 'Key terms in the question are defined or pinned down where it matters.', 'Examples are brief and used as evidence, not decoration.', 'The conclusion follows from what came before and answers the question asked.', 'It is concise: about 500–600 words, with nothing padded.', 'Spelling, grammar and punctuation are clean throughout.'].map((c, i) => '<label><input type="checkbox" id="chk' + i + '"><span>' + c + '</span></label>').join('') + '</div></div>'
+      : '<p>No essay question was chosen.</p>') + '</div>' +
+    rev + '</div></section>';
+  $('#home').onclick = () => { view = 'home'; render(); };
+  $('#again').onclick = () => startTest(h.id, h.mode, h.byP);
+  $('#ow').onclick = () => { onlyWrong = !onlyWrong; const y = window.scrollY; results(h); window.scrollTo(0, y); };
+  const cp = $('#copy'); if (cp) cp.onclick = () => { navigator.clipboard.writeText(h.essay).then(() => { cp.textContent = 'Copied'; }, () => { cp.textContent = 'Copy blocked: select the text instead'; }); };
+}
+
+/* ---------- keys ---------- */
+document.addEventListener('keydown', e => {
+  if (view !== 'test' || !S || S.phase !== 'A' || ov.innerHTML || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName)) return;
+  const k = e.key.toLowerCase(), i = 'abcd'.indexOf(k);
+  if (i >= 0 && !locked(S.cur)) { S.ans[S.cur] = i; persist(); keepScroll(testA); }
+  else if (e.key === 'ArrowRight') go(S.cur + 1);
+  else if (e.key === 'ArrowLeft') go(S.cur - 1);
+});
+
+const boot = d => { if (d && d.S !== undefined) { if (d.A) A = d.A; S = d.S && A[d.S.id] ? A[d.S.id] : d.S; view = d.view || view; resIdx = d.resIdx != null ? d.resIdx : resIdx; } render(); };
+if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({S, A, view, resIdx}));
+if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot); else boot((window.claude && window.claude.hot && window.claude.hot.data) || {});
+}
+</script>
+</body>
+</html>
