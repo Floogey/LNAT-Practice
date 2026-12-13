@@ -136,6 +136,11 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:860px),(hover:none){.kh{display:none}}
 .insight{margin-top:10px;padding:10px 14px;border-left:4px solid var(--hl);background:var(--soft);border-radius:4px;max-width:70ch;font-size:15px}
 .ptext p{margin:0 0 1em}
+.ptext .pdfnote{font-family:inherit;font-size:15px;color:var(--mute);margin:0 0 10px}
+.pass.pdf{display:flex;flex-direction:column}
+.pl{display:block;font-size:14px;font-weight:600;margin:14px 0 4px}
+.paste{width:100%;box-sizing:border-box;min-height:90px;resize:vertical;padding:10px;font:15px/1.5 var(--serif);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.pdfview{flex:1;width:100%;min-height:60vh;border:1px solid var(--line);border-radius:6px;background:#fff}
 mark{background:var(--hl);color:#14161b;border-radius:2px}
 .qpane{overflow-y:auto;padding:22px clamp(16px,3vw,40px) 40px;background:var(--soft)}
 .qn{font-size:14px;color:var(--mute);margin:0 0 6px;display:flex;gap:10px;flex-wrap:wrap}
@@ -1897,6 +1902,150 @@ essays: [
 ]});
 </script>
 <script>
+// Paper E: new questions on five passages from the official LNAT Sample Test 2 (2010).
+// The passages are not copied here; the page shows them from LNAT's own PDF. `pdf` gives the page numbers.
+lnatAdd("E", {title: "Mock paper E", mini: true, minsA: 38, note: 'Five passages from LNAT’s official Sample Test 2 with new questions. You have met these passages before, so expect a higher score than on fresh ones.'}, {passages: [
+{title: "On memory", pdf: [6, 6], text: [], qs: [
+{t: "fn", q: "Why does the writer bring in Plato’s view of memory?", o: [
+"To show that the ancient philosophers ranked memory above every other faculty",
+"To concede that what he lacks is of real worth, so his complaint is no trifle",
+"To suggest that his countrymen have misunderstood what the philosophers said",
+"To claim authority for the view that memory and intellect are the same thing"], a: 1,
+why: "He cites Plato while describing the inconvenience he suffers, to grant that memory matters. He goes on to deny that it is the same as intellect, so D reverses his view. A goes further than the text: calling memory great does not rank it first."},
+{t: "main", q: "What is the writer’s central complaint against those who say he has forgotten a request or a promise?", o: [
+"They treat a failure of capacity as though it were a failure of goodwill",
+"They greatly exaggerate how often he forgets what his friends have asked",
+"They do not see that a forgotten promise usually does no serious harm",
+"They assume that a man with a poor memory must also have poor judgement"], a: 0,
+why: "They blame his affections instead of his memory. D is a real complaint in the passage, but it concerns those who confuse memory with intellect, not the remarks about requests and promises."},
+{t: "assume", q: "The claim that a weak memory has strengthened the writer’s judgement depends most on which assumption?", o: [
+"The opinions that other people hold are more often mistaken than not",
+"Every natural defect is made up for elsewhere in exactly the same proportion",
+"A faculty tends to go unexercised when something else does its work",
+"People with good memories are unable to form judgements of their own"], a: 2,
+why: "He says that, had other people’s opinions always been available to him, he might have followed them without using his own powers. That needs the idea that a ready supply leaves a faculty idle. D is far stronger than required, and ‘exactly’ spoils B."}
+]},
+{title: "Aquinas’s proofs", pdf: [15, 16], text: [], qs: [
+{t: "weak", q: "Which of the following, if shown, would most weaken the author’s objection to the first three proofs?", o: [
+"Whatever could end such a regress would have to be all-knowing and good",
+"Many people who pray are convinced that their prayers have been heard",
+"The first three proofs are in fact quite distinct from one another",
+"Some physical regresses, such as the one involving gold, come to an end"], a: 0,
+why: "The objection is that nothing entitles us to give the terminator divine qualities. A supplies exactly that link. D is something the author already accepts."},
+{t: "fn", q: "The comparison involving smelliness is intended mainly to show that", o: [
+"goodness, unlike smell, is not something that can be compared by degrees",
+"reasoning of this form would license conclusions that are plainly absurd",
+"God, if there is one, must have bad qualities in addition to good ones",
+"those who believe that people differ in moral worth are themselves ridiculous"], a: 1,
+why: "The same pattern of argument is run on a different quality to produce a ridiculous result, which counts against the pattern. The author does not deny that goodness comes in degrees."},
+{t: "infer", q: "In allowing ‘the dubious luxury’ of a terminator to the regress, the author is", o: [
+"accepting that a first cause exists while doubting that it is a good one",
+"admitting that his own complaint about the regress is open to question",
+"granting a step he thinks unjustified to show the case still falls short",
+"agreeing that whatever ends a regress needs to be given the name of God"], a: 2,
+why: "‘Even if we allow’ marks a concession made for the sake of argument. He does not accept the step (‘dubious’, ‘arbitrarily’), so A is too strong."},
+{t: "infer", q: "Which of the following can most reasonably be inferred from the author’s argument?", o: [
+"His objections, even if sound, would not show that there is no God",
+"Aquinas did not realise that his proofs involved any kind of regress",
+"No regress of any kind can ever be brought to a satisfactory end",
+"He would be persuaded by any proof that avoided regress and degree"], a: 0,
+why: "He attacks arguments for a conclusion. Showing that an argument fails does not show that its conclusion is false. C is contradicted by the atom example."}
+]},
+{title: "Evolutionary borderlines", pdf: [18, 18], text: [], qs: [
+{t: "infer", q: "The imagined survival of an intermediate species is used chiefly to suggest that", o: [
+"such creatures would be able to suffer in just the way that we do",
+"consequentialists and absolutists would treat them in the same way",
+"courts would be unable to decide which species a being belonged to",
+"our clear line between humans and others rests partly on who died out"], a: 3,
+why: "The author says the appearance of a borderline is produced by the intermediates being extinct. C is tempting, but he imagines courts having to decide, not failing to."},
+{t: "weak", q: "Which of the following, if true, would most weaken the argument against absolutist discrimination?", o: [
+"The property that gives moral status arose abruptly, with no half-way stages",
+"Many opponents of abortion fully accept that human beings are a product of evolution",
+"Human beings are capable of greater suffering than any other species",
+"No living member of an intermediate species will ever be discovered"], a: 0,
+why: "The argument rests on continuity: there is always some borderline case. A removes it for the property that matters. C is allowed for by the author, and D leaves the past intermediates in place."},
+{t: "detail", q: "Which of the following does the author concede?", o: [
+"There is some point at which the human species can clearly be said to begin",
+"The creationists’ fear of where evolution leads morally is well founded",
+"Humans might be given special status on account of capacities they have",
+"The cells of an embryo give it a moral status that is real but limited"], a: 2,
+why: "He grants that humans might legitimately be given special status by virtue of, for example, a greater capacity to suffer. He calls the creationists wrong to fear the consequences."}
+]},
+{title: "Classic books", pdf: [23, 23], text: [], qs: [
+{t: "agree", q: "With which of the following would writers B and D be most likely to agree?", o: [
+"A book is a classic only if those in the book professions admire it",
+"The word ‘classic’ meets trouble partly from forces outside the books",
+"The passage of time is the one reliable test of a book’s true merit",
+"The idea of the classic is snobbish and ought now to be abandoned"], a: 1,
+why: "B blames its use in marketing and D the climate of political correctness. Both are pressures from outside the works. B calls the test of time arbitrary, and the charge of snobbery is C’s."},
+{t: "flaw", q: "Which is the most serious weakness in writer C’s use of the story about the girl of eleven?", o: [
+"It assumes that children judge books better than their parents do",
+"It confuses a dislike of reading itself with a dislike of classic novels",
+"It relies on a teacher who had no personal interest in the matter",
+"It treats one child’s indifference as plainly the product of one rule"], a: 3,
+why: "‘The result, of course’ takes the causal link for granted from a single case, without considering other explanations. C does not need children to be better judges than parents."},
+{t: "fn", q: "Writer A’s remark about Emma Bovary and space stations is meant to suggest that", o: [
+"a classic’s relevance does not depend on its world resembling ours",
+"Flaubert’s novel will one day be read mainly by a specialist audience",
+"romantic difficulties are the proper subject of all classic fiction",
+"the settings of classic novels make them very hard to approach today"], a: 0,
+why: "The contrast between nineteenth-century rural France and future space stations stresses that the book can speak across any distance of circumstance. D picks up A’s first point and misses the turn that follows it."}
+]},
+{title: "Traditional and progressive education", pdf: [25, 26], text: [], qs: [
+{t: "fn", q: "Having said that his summary is not offered in order to criticise the underlying philosophy, the author goes on to", o: [
+"withdraw the account of traditional education that he has just given",
+"announce that he himself regards the traditional philosophy as largely sound",
+"set out objections implied by progressive schools, here as their case",
+"argue that progressive schools have misunderstood what they reject"], a: 2,
+why: "He says that the rise of progressive schools is itself a criticism, and then states that criticism explicitly. Declining to criticise here is not the same as endorsing the traditional view."},
+{t: "assume", q: "The argument that traditional subject matter and methods ‘must be imposed’ relies on the assumption that", o: [
+"teachers are unwilling to explain the reasons for what they teach",
+"what lies beyond learners’ experience is not taken up without pressure",
+"adult standards are in every case inferior to those of the young",
+"pupils will actively reject any subject that was worked out in the past"], a: 1,
+why: "The step from ‘beyond the reach of their experience’ to ‘must be imposed’ needs the idea that pupils will not take it up unforced. C and D are much stronger than the argument requires."},
+{t: "detail", q: "On the traditional scheme as described, teachers are chiefly", o: [
+"the originators of the knowledge that pupils are expected to acquire",
+"guides who help their pupils to question what the textbooks have told them",
+"less important than textbooks in the enforcing of rules of conduct",
+"a link between pupils and a body of material that already exists"], a: 3,
+why: "They are the ‘organs’ through which pupils are connected with the material and through which it is communicated. They also enforce conduct, so C is wrong."},
+{t: "weak", q: "Which of the following would most weaken the objection made in the final paragraph to teaching a static body of material?", o: [
+"Some pupils greatly enjoy being taught from well-written textbooks",
+"Mastering established knowledge best equips people to meet change",
+"Society has changed far more slowly in some periods than in others",
+"Progressive schools also teach material that was worked out long ago"], a: 1,
+why: "The objection is that a finished product suits a society expecting no change. If that very material is what best prepares people for change, the objection fails. C does not touch a society where change is now the rule."}
+]}
+]});
+</script>
+<script>
+lnatAdd("E", {}, {
+essays: [
+{short: "Compulsory voting", q: "Voting in national elections should be compulsory. Do you agree?", notes: [
+"Decide first what is being made compulsory: attending a polling station, or choosing a candidate. A right to spoil the ballot changes the argument.",
+"For: low turnout skews policy towards those who vote; a legal duty spreads influence more evenly. Some democracies, such as Australia, already require attendance.",
+"Against: a right to vote arguably includes a right not to; forced votes may be careless ones; fines fall hardest on those least able to pay.",
+"Ask whether compulsion treats the cause of low turnout or only hides it.",
+"A strong answer weighs equal representation against individual liberty and says which should give way here, and why."
+]},
+{short: "Judges and public opinion", q: "Should judges take public opinion into account when passing sentence?", notes: [
+"Separate public opinion about a particular case from settled public values about how serious a kind of offence is.",
+"For: the law draws its authority partly from public confidence; sentences far out of line with it may weaken respect for the courts.",
+"Against: opinion is often formed on partial facts; like cases should be treated alike; unpopular defendants need protection most.",
+"Consider where democratic input properly belongs: in the legislature that sets the limits, or in the courtroom that applies them.",
+"A defensible line might allow general values to shape sentencing guidelines while excluding campaigns about individual cases."
+]},
+{short: "Zoos", q: "Zoos can no longer be justified. Discuss.", notes: [
+"State the standard of justification: the welfare of the animals held, the survival of species, or the benefit to people.",
+"For abolition: captivity restricts natural behaviour; entertainment is a weak reason to confine a sentient creature; film and reserves can educate.",
+"Against: breeding programmes have helped some species survive; research and public concern for conservation may depend on contact.",
+"Avoid treating all zoos alike. The case for a well-run conservation centre differs from that for a roadside menagerie.",
+"A good conclusion says which zoos, if any, pass your test and what would have to be true for them to pass it."
+]}
+]});
+</script>
+<script>
 {
 const T = window.LNAT;
 const $ = s => document.querySelector(s);
@@ -2145,7 +2294,41 @@ if (syncOn) {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && (sy.timer || sy.state === 'err')) pushNow(true); });
 }
 const flat = id => { const out = []; T[id].passages.forEach((p, pi) => p.qs.forEach((q, k) => out.push(Object.assign({}, q, {pi, k, n: out.length})))); return out; };
-const para = p => p.text.map(x => '<p>' + esc(x) + '</p>').join('');
+const PDF_URL = 'https://lnat.ac.uk/wp-content/uploads/2014/05/Practice-Test-2010-paper-2.pdf';
+// the Claude artifact isn't allowed to frame other sites, so it gets a link instead
+const canFrame = location.protocol === 'file:' || /github\.io$|^localhost$|^127\./.test(location.hostname);
+const pdfHref = p => PDF_URL + '#page=' + p.pdf[0] + '&view=FitH';
+const pdfPages = p => p.pdf[0] === p.pdf[1] ? 'page ' + p.pdf[0] : 'pages ' + p.pdf[0] + '–' + p.pdf[1];
+const pdfNote = p => '<p class="pdfnote">This passage is on <b>' + pdfPages(p) + '</b> of the official LNAT PDF. Read the passage only, not the official questions after it. To have it as text you can highlight, use <b>Add passage text</b> on the home page. <a href="' + pdfHref(p) + '" target="_blank" rel="noopener">Open in a new tab</a></p>';
+// text you paste in yourself: kept in this browser only, never synced, copied or uploaded
+const PKEY = 'lnat-mock-pasted-v1';
+let PASTED = load(PKEY, {});
+const para = p => p.pdf && !PASTED[p.title] ? pdfNote(p) : (p.pdf ? PASTED[p.title].paras : p.text).map(x => '<p>' + esc(x) + '</p>').join('');
+// text copied from a PDF has a break at the end of every line: join them back into paragraphs
+function tidy(raw) {
+  const lines = raw.replace(/\r/g, '').split('\n').map(l => l.trim());
+  const lens = lines.filter(Boolean).map(l => l.length).sort((a, b) => a - b), typical = lens[Math.floor(lens.length * .75)] || 0;
+  const out = []; let cur = '';
+  const end = () => { if (cur) out.push(cur); cur = ''; };
+  lines.forEach(l => { if (!l) return end(); cur += (cur ? ' ' : '') + l; if (typical > 200 || (/[.!?:”’"')]$/.test(l) && l.length < typical * .85)) end(); });
+  end(); return out;
+}
+function pasteSheet(id) {
+  const ps = T[id].passages.filter(p => p.pdf), shown = p => PASTED[p.title] ? PASTED[p.title].paras.join('\n\n') : '';
+  ov.innerHTML = '<div class="ov" role="dialog" aria-modal="true"><div class="sheet"><h2>Add passage text</h2><p>Open the PDF, copy each passage (not the questions after it) and paste it into its box. The text is saved only in this browser: it isn’t uploaded or synced. <a href="' + PDF_URL + '" target="_blank" rel="noopener">Open the PDF</a></p>' +
+    ps.map((p, i) => '<label class="pl" for="pb' + i + '">' + esc(p.title) + ' · ' + pdfPages(p) + '</label><textarea class="paste" id="pb' + i + '" spellcheck="false">' + esc(shown(p)) + '</textarea>').join('') +
+    '<p id="pmsg" role="alert" style="color:var(--bad)"></p><div class="row"><button id="pcancel">Cancel</button><button id="psave" class="pri">Save</button></div></div></div>';
+  $('#pcancel').onclick = closeOv;
+  $('#psave').onclick = () => {
+    const vals = ps.map((p, i) => $('#pb' + i).value.trim());
+    const short = ps.filter((p, i) => vals[i] && vals[i] !== shown(p) && words(vals[i]) < 100)[0];
+    if (short) { $('#pmsg').textContent = '“' + short.title + '” looks too short to be the whole passage.'; return; }
+    ps.forEach((p, i) => { if (!vals[i]) delete PASTED[p.title]; else if (vals[i] !== shown(p)) PASTED[p.title] = {paras: tidy(vals[i])}; });
+    store(PKEY, PASTED); closeOv(); render();
+  };
+}
+const aMin = id => (T[id] && T[id].minsA) || A_MIN;
+const dur = m => (m >= 60 ? Math.floor(m / 60) + 'h ' : '') + (m % 60) + 'm';
 const fmt = ms => { const s = Math.max(0, Math.round(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
 const words = s => (s.trim().match(/\S+/g) || []).length;
 const today = () => { const d = new Date(); return d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}) + ', ' + d.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}); };
@@ -2175,19 +2358,20 @@ function paperCard(id) {
   const live = A[id];
   return '<article class="paper"><div class="ph"><h2>' + esc(t.title) + (t.level ? ' <em class="lvl">' + esc(t.level) + '</em>' : '') + '</h2><span>' + t.passages.length + ' passages · ' + n + ' questions</span></div>' +
     '<ol>' + t.passages.map(p => '<li>' + esc(p.title) + ' <small>' + p.qs.length + ' Qs</small></li>').join('') + '</ol>' +
-    '<p class="es">Section B choices: ' + t.essays.map(e => esc(e.short)).join(' · ') + '</p>' +
+    (t.note ? '<p class="es">' + esc(t.note) + '</p>' : '') + '<p class="es">Section B choices: ' + t.essays.map(e => esc(e.short)).join(' · ') + '</p>' +
     '<div class="acts">' + (live ? '<p class="best" style="flex-basis:100%;margin:0;color:var(--ink)">' + esc(progressLine(live)) + '</p><button class="pri" data-resume="' + id + '">Resume your attempt</button><button data-discard="' + id + '">Discard attempt</button>' :
       '<label class="bp" for="bp-' + id + '"><input type="checkbox" id="bp-' + id + '"' + (load(BPKEY, false) ? ' checked' : '') + '><span>Mark each passage as soon as I finish it<br><small style="color:var(--mute)">Timed test: each passage gets its own clock, 2 min 15 s per question</small></span></label>' +
-      '<button class="pri" data-start="' + id + '" data-mode="timed">Start timed test (2h 15m)</button><button data-start="' + id + '" data-mode="practice">Untimed practice</button>') +
+      '<button class="pri" data-start="' + id + '" data-mode="timed">Start timed test (' + dur(aMin(id) + B_MIN) + ')</button><button data-start="' + id + '" data-mode="practice">Untimed practice</button>') +
+    (t.passages.some(p => p.pdf) ? '<button data-paste="' + id + '">Add passage text (' + t.passages.filter(p => PASTED[p.title]).length + ' of ' + t.passages.length + ' added)</button>' : '') +
     (best != null ? '<span class="best">Best so far: ' + best + ' / ' + n + '</span>' : '') + '</div></article>';
 }
 function home() {
   stopTick();
   const ids = Object.keys(T);
   app.className = '';
-  app.innerHTML = '<header class="top"><div class="wrap"><strong>LNAT mock tests</strong><span>Four full-length papers in the current format</span>' + thControl() + '</div></header>' +
+  app.innerHTML = '<header class="top"><div class="wrap"><strong>LNAT mock tests</strong><span>Four full-length papers, plus a short one on official passages</span>' + thControl() + '</div></header>' +
     '<section class="band"><div class="wrap intro"><h1>Sit a full LNAT under exam conditions</h1>' +
-    '<p class="lede">Each paper has 12 argumentative passages with 42 multiple-choice questions to answer in 95 minutes. After that you write one essay, choosing from three questions, in 40 minutes. As in the real test, once you begin Section B you can’t go back to Section A.</p>' +
+    '<p class="lede">Papers A to D each have 12 argumentative passages with 42 multiple-choice questions to answer in 95 minutes. After that you write one essay, choosing from three questions, in 40 minutes. As in the real test, once you begin Section B you can’t go back to Section A.</p>' +
     syncPanel() + goalStrip() +
     '<div class="papers">' + ids.map(paperCard).join('') + '</div></div></section>' +
     goalSection() +
@@ -2196,11 +2380,12 @@ function home() {
       '</tbody></table></div></div></section>' : '') +
     '<section class="band notes"><div class="wrap two">' +
     '<div><h3>How it works</h3><ul><li><b>Timed test</b> runs the full 2 hours 15 minutes: 95 minutes for Section A, then 40 for Section B. When Section A’s time ends you move on automatically.</li><li><b>Untimed practice</b> lets you check each answer as you go and see why it’s right.</li><li>Move freely between Section A questions, flag ones to come back to, and use the Review screen to jump around.</li><li><b>Mark each passage</b> to see your score and the explanations after every passage. In a timed test each passage then has its own countdown, 2 min 15 s per question, and is marked automatically when time runs out. Unused time doesn’t carry over.</li><li>Press <b>Pause</b> under the clock to stop the timer. The questions are hidden until you resume.</li><li>Select passage text and press Highlight to mark it. Strike out options you’ve ruled out.</li><li><b>Save and exit</b> pauses a paper and takes you back here. Each paper keeps its own saved attempt, so you can leave one half-done and start another.</li><li>Your progress saves in this browser, so a refresh won’t lose your place. In a timed test the clock keeps running.</li></ul></div>' +
-    '<div><h3>About these papers</h3><p>Every passage and question here is original. All four papers are pitched at the same, demanding level. <b>The passages are about as long as the real thing</b> (roughly 450 to 650 words), written in a dense, abstract, academic style with long sentences, and they often leave the conclusion for you to find. The questions lean on assumptions, inferences, weakening evidence and close reading rather than simple summary. <b>The options are short and plausible</b>, as in the official test: the difficulty comes from reading the passage carefully, not from spotting the longest answer, and usually only one word or nuance separates the right answer from the best wrong one. A wrong option may overstate slightly (‘shows’ for ‘suggests’, ‘all’ for ‘most’), shift the scope, reverse cause and effect, give a supporting point instead of the conclusion, reach the right conclusion for the wrong reason, or be true but not answer the question. Each explanation names the word that makes the difference. Question types include main conclusions, hidden assumptions, inferences, the role of a sentence, the author’s attitude and what would weaken an argument.</p><p>Your score is a guide to your accuracy only. It isn’t scaled against real LNAT candidates. In the real test, universities read your essay themselves, so here you get a checklist and planning notes to mark your own.</p></div>' +
+    '<div><h3>About these papers</h3><p>Papers A to D are entirely original. Paper E puts new questions on five passages from LNAT’s official Sample Test 2, shown from LNAT’s own PDF, or as text you paste in yourself. Papers A to D are pitched at the same, demanding level. <b>The passages are about as long as the real thing</b> (roughly 450 to 650 words), written in a dense, abstract, academic style with long sentences, and they often leave the conclusion for you to find. The questions lean on assumptions, inferences, weakening evidence and close reading rather than simple summary. <b>The options are short and plausible</b>, as in the official test: the difficulty comes from reading the passage carefully, not from spotting the longest answer, and usually only one word or nuance separates the right answer from the best wrong one. A wrong option may overstate slightly (‘shows’ for ‘suggests’, ‘all’ for ‘most’), shift the scope, reverse cause and effect, give a supporting point instead of the conclusion, reach the right conclusion for the wrong reason, or be true but not answer the question. Each explanation names the word that makes the difference. Question types include main conclusions, hidden assumptions, inferences, the role of a sentence, the author’s attitude and what would weaken an argument.</p><p>Your score is a guide to your accuracy only. It isn’t scaled against real LNAT candidates. In the real test, universities read your essay themselves, so here you get a checklist and planning notes to mark your own.</p></div>' +
     '</div></section>' +
     '<section class="band" style="padding-top:0"><div class="wrap"><div class="sync"><div><h3>Move your progress</h3><p>Copy your progress from here and paste it into another copy of these tests, such as your own website. Finished attempts, half-done papers and your goal all come across, and nothing already there is lost.</p></div>' +
     '<div class="syrow"><button id="trCopy">Copy my progress</button><button id="trPaste">Paste in progress</button><button id="trReset">Reset my results</button></div></div></div></section>';
   bindTransfer();
+  app.querySelectorAll('[data-paste]').forEach(b => b.onclick = () => pasteSheet(b.dataset.paste));
   app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => { const c = $('#bp-' + b.dataset.start); startTest(b.dataset.start, b.dataset.mode, !!(c && c.checked)); });
   app.querySelectorAll('.bp input').forEach(c => c.onchange = () => { store(BPKEY, c.checked); app.querySelectorAll('.bp input').forEach(o => { o.checked = c.checked; }); });
   app.querySelectorAll('[data-res]').forEach(b => b.onclick = () => { resIdx = +b.dataset.res; view = 'results'; render(); });
@@ -2219,7 +2404,7 @@ function daysTo() {
   return Math.round((d - n) / 86400000);
 }
 function stats() {
-  const ok = hist.filter(h => T[h.id]), sc = ok.map(h => h.score);
+  const ok = hist.filter(h => T[h.id] && !T[h.id].mini), sc = ok.map(h => h.score);
   const last3 = sc.slice(-3), avg3 = last3.length ? last3.reduce((a, b) => a + b, 0) / last3.length : null;
   return {ok, sc, best: sc.length ? Math.max(...sc) : null, latest: sc.length ? sc[sc.length - 1] : null, avg3};
 }
@@ -2296,7 +2481,7 @@ function startTest(id, mode, byP) {
   if (S && S.id !== id && !S.userPaused) { S.userPaused = true; pause(); }
   if (A[id]) { S = A[id]; view = 'test'; render(); return; }
   const now = Date.now();
-  S = {uid: rid(), id, mode, byP: !!byP, phase: 'A', cur: 0, ans: {}, flag: {}, strike: {}, checked: {}, marked: {}, hl: {}, t0: now, endA: mode === 'timed' ? now + A_MIN * 60000 : null, tB: null, endB: null, pausedAt: null, essayQ: null, essay: '', hideClock: false};
+  S = {uid: rid(), id, mode, byP: !!byP, phase: 'A', cur: 0, ans: {}, flag: {}, strike: {}, checked: {}, marked: {}, hl: {}, t0: now, endA: mode === 'timed' ? now + aMin(id) * 60000 : null, tB: null, endB: null, pausedAt: null, essayQ: null, essay: '', hideClock: false};
   persist(); view = 'test'; render();
 }
 const locked = n => { const q = flat(S.id)[n]; return !!((S.mode === 'practice' && S.checked[n]) || (S.byP && S.marked && S.marked[q.pi])); };
@@ -2379,9 +2564,12 @@ function testA() {
       '<button class="x" data-x="' + i + '" aria-label="Strike out option ' + L[i] + '"' + (chk ? ' disabled' : '') + '>' + (strikes.includes(i) ? 'Restore' : 'Strike') + '</button>' + (tag ? '<span class="tag">' + tag + '</span>' : '') + '</div>';
   };
   app.className = 'exam';
-  app.innerHTML = '<header class="bar"><div class="bl"><strong>' + esc(t.title) + '</strong><span>Section A' + (S.mode === 'practice' ? ' · practice' : '') + (S.byP ? ' · marked by passage' : '') + '</span><button class="tog" id="exitBtn">Save and exit</button></div><div class="bc">Question ' + (S.cur + 1) + ' of ' + qs.length + '</div><div class="br">' + clockHTML() + '</div></header>' +
-    '<main class="split"><article class="pass" aria-label="Passage"><div class="ptools"><span>Passage ' + (q.pi + 1) + ' of ' + t.passages.length + ' · questions ' + (S.cur - q.k + 1) + '–' + (S.cur - q.k + p.qs.length) + '</span><span class="sp"></span><button id="tsm" aria-label="Smaller passage text" title="Smaller text"' + (TS === 0 ? ' disabled' : '') + '>A−</button><button id="tsp" aria-label="Larger passage text" title="Larger text"' + (TS === 3 ? ' disabled' : '') + '>A+</button><button id="hl">Highlight selection</button><button id="hlc">Clear</button></div>' +
-    '<h2>' + esc(p.title) + '</h2><div class="ptext" id="ptext">' + (S.hl[hk] || para(p)) + '</div></article>' +
+  const got = p.pdf && PASTED[p.title], asPdf = p.pdf && !got;
+  const marks = p.pdf ? got && got.hl && got.hl.uid === S.uid && got.hl.html : S.hl[hk];
+  const fid = S.id + q.pi, keep = asPdf && app.querySelector('.pass[data-pdf="' + fid + '"]');
+  const html = '<header class="bar"><div class="bl"><strong>' + esc(t.title) + '</strong><span>Section A' + (S.mode === 'practice' ? ' · practice' : '') + (S.byP ? ' · marked by passage' : '') + '</span><button class="tog" id="exitBtn">Save and exit</button></div><div class="bc">Question ' + (S.cur + 1) + ' of ' + qs.length + '</div><div class="br">' + clockHTML() + '</div></header>' +
+    '<main class="split"><article class="pass' + (asPdf ? ' pdf"  data-pdf="' + fid : '') + '" aria-label="Passage"><div class="ptools"><span>Passage ' + (q.pi + 1) + ' of ' + t.passages.length + ' · questions ' + (S.cur - q.k + 1) + '–' + (S.cur - q.k + p.qs.length) + '</span><span class="sp"></span><span class="txt"' + (asPdf ? ' style="display:none"' : '') + '><button id="tsm" aria-label="Smaller passage text" title="Smaller text"' + (TS === 0 ? ' disabled' : '') + '>A−</button><button id="tsp" aria-label="Larger passage text" title="Larger text"' + (TS === 3 ? ' disabled' : '') + '>A+</button><button id="hl">Highlight selection</button><button id="hlc">Clear</button></span></div>' +
+    '<h2>' + esc(p.title) + '</h2><div class="ptext" id="ptext">' + (marks || para(p)) + '</div>' + (asPdf && canFrame ? '<iframe class="pdfview" title="Official LNAT passage, ' + pdfPages(p) + '" src="' + pdfHref(p) + '"></iframe>' : '') + '</article>' +
     '<section class="qpane" aria-label="Question"><p class="qn"><span>Question ' + (S.cur + 1) + '</span>' + (S.flag[S.cur] ? '<span class="fl">Flagged for review</span>' : '') + '</p>' +
     '<p class="qtext">' + esc(q.q) + '</p><div class="opts" role="radiogroup">' + q.o.map(opt).join('') + '</div>' +
     (chk ? '<div class="why"><b>' + (S.ans[S.cur] === q.a ? 'Correct.' : 'The answer is ' + L[q.a] + '.') + '</b>' + esc(q.why) + '</div>' : S.mode === 'practice' ? '<p style="margin-top:16px"><button id="check"' + (S.ans[S.cur] == null ? ' disabled' : '') + '>Check answer</button></p>' : '') +
@@ -2389,6 +2577,11 @@ function testA() {
     '</section></main>' +
     '<footer class="foot"><button id="flag" class="' + (S.flag[S.cur] ? 'on' : '') + '">' + (S.flag[S.cur] ? 'Unflag' : 'Flag for review') + '</button><button id="rev">Review · ' + done + '/' + qs.length + ' answered</button><span class="kh">Keys: A–D or 1–4 answer · ←/→ move · F flag · R review</span><span class="sp"></span>' +
     '<button id="prev"' + (S.cur ? '' : ' disabled') + '>Previous</button><button id="next" class="pri">' + (S.cur === qs.length - 1 ? 'Review and finish' : 'Next') + '</button></footer>';
+  if (keep) {
+    const tmp = document.createElement('div'); tmp.innerHTML = html;
+    ['header', '.qpane', 'footer'].forEach(sel => app.querySelector(sel).replaceWith(tmp.querySelector(sel)));
+    keep.querySelector('.ptools>span').textContent = tmp.querySelector('.ptools>span').textContent;
+  } else app.innerHTML = html;
   app.querySelectorAll('.pick').forEach(b => b.onclick = () => { S.ans[S.cur] = +b.dataset.i; persist(); keepScroll(testA); });
   app.querySelectorAll('.x').forEach(b => b.onclick = () => { const i = +b.dataset.x, a = S.strike[S.cur] || []; S.strike[S.cur] = a.includes(i) ? a.filter(x => x !== i) : a.concat(i); persist(); keepScroll(testA); });
   $('#flag').onclick = () => { S.flag[S.cur] = !S.flag[S.cur]; if (!S.flag[S.cur]) delete S.flag[S.cur]; persist(); keepScroll(testA); };
@@ -2403,8 +2596,8 @@ function testA() {
   $('#hideClock').onclick = () => { S.hideClock = !S.hideClock; persist(); $('#hideClock').textContent = S.hideClock ? 'Show time' : 'Hide time'; updClock(); };
   const setTS = d => { TS = Math.min(3, Math.max(0, TS + d)); store(TSKEY, TS); applyTS(); $('#tsm').disabled = TS === 0; $('#tsp').disabled = TS === 3; };
   $('#tsm').onclick = () => setTS(-1); $('#tsp').onclick = () => setTS(1);
-  const hl = $('#hl'); hl.onmousedown = e => e.preventDefault(); hl.onclick = () => highlight(hk);
-  $('#hlc').onclick = () => { delete S.hl[hk]; persist(); $('#ptext').innerHTML = para(p); };
+  const hl = $('#hl'); hl.onmousedown = e => e.preventDefault(); hl.onclick = () => highlight(hk, p);
+  $('#hlc').onclick = () => { if (got) { delete got.hl; store(PKEY, PASTED); } delete S.hl[hk]; persist(); $('#ptext').innerHTML = para(p); };
   const c = $('#check'); if (c) c.onclick = () => { S.checked[S.cur] = true; persist(); keepScroll(testA); };
   $('#pauseBtn').onclick = userPause;
   $('#exitBtn').onclick = saveExit;
@@ -2449,7 +2642,7 @@ function go(n) {
   if (samePassage) { const b = document.querySelector('.qpane'); keepScroll(testA); if (b) { const b2 = document.querySelector('.qpane'); if (b2) b2.scrollTop = 0; } }
   else render();
 }
-function highlight(hk) {
+function highlight(hk, p) {
   const sel = getSelection(), root = $('#ptext');
   if (!sel.rangeCount || sel.isCollapsed) return;
   const r = sel.getRangeAt(0); if (!root.contains(r.commonAncestorContainer)) return;
@@ -2463,7 +2656,8 @@ function highlight(hk) {
     let t = n; if (s > 0) t = t.splitText(s); if (e - s < t.length) t.splitText(e - s);
     const m = document.createElement('mark'); t.parentNode.insertBefore(m, t); m.appendChild(t);
   });
-  sel.removeAllRanges(); S.hl[hk] = root.innerHTML; persist();
+  sel.removeAllRanges();
+  if (p && p.pdf) { PASTED[p.title].hl = {uid: S.uid, html: root.innerHTML}; store(PKEY, PASTED); } else { S.hl[hk] = root.innerHTML; persist(); }
 }
 function review() {
   const t = T[S.id], qs = flat(S.id), unans = qs.filter(q => S.ans[q.n] == null).length, fl = Object.keys(S.flag).length;
@@ -2477,14 +2671,14 @@ function review() {
   ov.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { closeOv(); go(+b.dataset.go); });
   ov.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { reviewFilter = b.dataset.f; review(); });
   $('#rclose').onclick = closeOv;
-  $('#endA').onclick = () => modal('<h2>Start Section B?</h2><p>' + (unans ? 'You have <b>' + unans + ' unanswered question' + (unans > 1 ? 's' : '') + '</b>. There’s no penalty for guessing, so answer everything. ' : 'All 42 questions are answered. ') + 'Once you start Section B you can’t return to Section A.</p>',
+  $('#endA').onclick = () => modal('<h2>Start Section B?</h2><p>' + (unans ? 'You have <b>' + unans + ' unanswered question' + (unans > 1 ? 's' : '') + '</b>. There’s no penalty for guessing, so answer everything. ' : 'All ' + qs.length + ' questions are answered. ') + 'Once you start Section B you can’t return to Section A.</p>',
     [{label: 'Back to review', fn: review}, {label: 'Start Section B', cls: 'pri', fn: () => goB(false)}]);
 }
 function goB(auto) {
   if (!S || S.phase !== 'A') return;
   const now = Date.now();
   resume();
-  S.timeA = perPassage() ? T[S.id].passages.reduce((s, p, pi) => s + (S.pleft && S.pleft[pi] != null ? budget(pi) - Math.max(0, S.pleft[pi]) : 0), 0) : S.mode === 'timed' ? Math.max(0, Math.min(A_MIN * 60000, A_MIN * 60000 - (S.endA - now))) : now - S.t0;
+  S.timeA = perPassage() ? T[S.id].passages.reduce((s, p, pi) => s + (S.pleft && S.pleft[pi] != null ? budget(pi) - Math.max(0, S.pleft[pi]) : 0), 0) : S.mode === 'timed' ? Math.max(0, Math.min(aMin(S.id) * 60000, aMin(S.id) * 60000 - (S.endA - now))) : now - S.t0;
   S.phase = 'B'; S.tB = now; S.endB = S.mode === 'timed' ? (auto && S.endA ? Math.max(S.endA, now - B_MIN * 60000) : now) + B_MIN * 60000 : null;
   persist(); render();
   if (auto) modal('<h2>Section A time is up</h2><p>Your answers have been saved. You now have 40 minutes for Section B.</p>', [{label: 'Start Section B', cls: 'pri'}]);
@@ -2548,7 +2742,7 @@ function results(h) {
   const e = h.essayQ != null ? t.essays[h.essayQ] : null;
   app.className = '';
   app.innerHTML = '<header class="top"><div class="wrap"><strong>LNAT mock tests</strong><span>' + esc(t.title) + ' · results</span>' + thControl() + '</div></header>' +
-    '<section class="band score"><div class="big">' + h.score + '<small> / ' + h.total + '</small></div><div><h1>' + esc(t.title) + ', Section A</h1><p>' + (h.mode === 'timed' ? 'Timed attempt' : 'Untimed practice') + ', finished ' + esc(h.date) + '. Section A took ' + fmt(h.timeA) + (unans ? ', with ' + unans + ' left unanswered' : '') + '. This is raw accuracy, not a scaled LNAT score.</p><p class="gl">' + (h.score >= goal.target ? 'Goal reached: ' + h.score + ' against your target of ' + goal.target + ' for ' + esc(uniNames()) + '.' : (goal.target - h.score) + ' short of your goal of ' + goal.target + ' for ' + esc(uniNames()) + '.') + '</p>' + (h.score < h.total ? tip : '') + '</div></section>' +
+    '<section class="band score"><div class="big">' + h.score + '<small> / ' + h.total + '</small></div><div><h1>' + esc(t.title) + ', Section A</h1><p>' + (h.mode === 'timed' ? 'Timed attempt' : 'Untimed practice') + ', finished ' + esc(h.date) + '. Section A took ' + fmt(h.timeA) + (unans ? ', with ' + unans + ' left unanswered' : '') + '. This is raw accuracy, not a scaled LNAT score.</p><p class="gl">' + (t.mini ? Math.round(h.score / h.total * 100) + '% correct. Your goal of ' + goal.target + ' / 42 is about ' + Math.round(goal.target / 42 * 100) + '%. This short paper isn’t counted in your goal figures.' : h.score >= goal.target ? 'Goal reached: ' + h.score + ' against your target of ' + goal.target + ' for ' + esc(uniNames()) + '.' : (goal.target - h.score) + ' short of your goal of ' + goal.target + ' for ' + esc(uniNames()) + '.') + '</p>' + (h.score < h.total ? tip : '') + '</div></section>' +
     '<section class="band"><div class="wrap"><div class="breaks"><div><h3>By passage</h3>' + byP + '</div><div><h3>By question type, weakest first</h3>' + byT + '</div></div>' +
     '<div class="row" style="justify-content:flex-start;margin-top:28px"><button id="home">All papers</button><button id="again" class="pri">Retake ' + esc(t.title) + '</button><button id="ow">' + (onlyWrong ? 'Show all questions' : 'Show only questions I missed') + '</button></div>' +
     '<div class="rv"><h3>Section B: your essay</h3>' + (e ? '<p class="chosen" style="margin-top:12px">' + esc(e.q) + '</p>' + (h.essay.trim() ? '<div class="essay">' + esc(h.essay) + '</div><p class="wc"><span>' + words(h.essay) + ' words</span><button id="copy">Copy essay</button></p>' : '<p>You chose this question but didn’t write anything.</p>') +
