@@ -215,6 +215,10 @@ textarea{width:100%;min-height:min(60vh,560px);font:17px/1.65 var(--serif);paddi
 .rq .qtext{margin:0;font-size:18px}
 .rq .opt .pick{cursor:default}
 .essay{white-space:pre-wrap;font:17px/1.65 var(--serif);background:var(--soft);border-radius:10px;padding:16px 20px;max-width:860px}
+.summary{max-width:860px;margin-bottom:32px;padding:18px 22px;border-left:4px solid var(--hl);background:var(--soft);border-radius:6px}
+.summary h3{font-size:24px;margin-bottom:6px}
+.summary li{margin-bottom:8px}
+.summary ul{margin:10px 0;padding-left:20px}
 .guide{max-width:860px}
 .guide li{margin-bottom:6px}
 .check label{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
@@ -2717,13 +2721,58 @@ function finish(auto) {
   if (!S) return;
   stopTick();
   const qs = flat(S.id), score = qs.filter(q => S.ans[q.n] === q.a).length;
-  hist.push({uid: S.uid || rid(), ts: Date.now(), id: S.id, mode: S.mode, byP: !!S.byP, ans: S.ans, essayQ: S.essayQ, essay: S.essay, score, total: qs.length, timeA: S.timeA || 0, timeB: Date.now() - (S.tB || Date.now()), date: today(), auto});
+  hist.push({uid: S.uid || rid(), ts: Date.now(), id: S.id, mode: S.mode, byP: !!S.byP, ans: S.ans, flag: S.flag, essayQ: S.essayQ, essay: S.essay, score, total: qs.length, timeA: S.timeA || 0, timeB: Date.now() - (S.tB || Date.now()), date: today(), auto});
   store(HKEY, hist); delete A[S.id]; S = null; persist(); syncLater(300);
   resIdx = hist.length - 1; view = 'results'; render();
   if (auto) modal('<h2>Time is up</h2><p>Section B has ended and your essay has been saved.</p>', [{label: 'See results', cls: 'pri'}]);
 }
 
 /* ---------- results ---------- */
+const ADVICE = {
+  main: 'Before reading the options, say in one sentence what the author most wants you to accept.',
+  assume: 'Negate the option: if the argument then collapses, that is the assumption.',
+  infer: 'Pick only what must follow from the text. Be wary of ‘all’, ‘never’ and ‘only’.',
+  agree: 'Check whose view it is: authors often set out a position in order to reject it.',
+  fn: 'Ask what the argument would lose without that sentence.',
+  word: 'Reread the whole sentence and try each option in its place.',
+  weak: 'Find the step from evidence to conclusion, then ask which option attacks that step.',
+  flaw: 'Name what the argument takes for granted before you look at the options.',
+  tone: 'Judge from the writer’s choice of words, not your own view of the subject.',
+  detail: 'Go back to the line. The wrong options often change one word of it.',
+  parallel: 'Strip the argument to its shape, then match the shape and ignore the topic.'
+};
+function summary(h, t, qs) {
+  const right = q => h.ans[q.n] === q.a, pct = (a, b) => Math.round(a / b * 100), name = k => TYPES[k] || k;
+  const tally = (list, ans, into) => { list.forEach(q => { const k = q.t || 'detail', x = into[k] = into[k] || [0, 0]; x[1]++; if (ans[q.n] === q.a) x[0]++; }); return into; };
+  const now = tally(qs, h.ans, {}), keys = Object.keys(now), acc = k => now[k][0] / now[k][1];
+  const earlier = hist.slice(0, Math.max(0, hist.indexOf(h))).filter(x => T[x.id]), past = {};
+  earlier.forEach(x => tally(flat(x.id), x.ans, past));
+  const li = [];
+  const strong = keys.filter(k => now[k][1] >= 2 && acc(k) >= .75).sort((a, b) => acc(b) - acc(a) || now[b][1] - now[a][1]).slice(0, 2);
+  if (strong.length) li.push('<b>Went well:</b> ' + strong.map(k => esc(name(k)) + ' (' + now[k][0] + ' of ' + now[k][1] + ')').join(' and ') + '.');
+  keys.filter(k => now[k][0] < now[k][1]).sort((a, b) => (now[b][1] - now[b][0]) - (now[a][1] - now[a][0]) || acc(a) - acc(b)).slice(0, 2).forEach(k => {
+    const before = now[k][1] >= 3 && past[k] && past[k][1] >= 4 ? pct(past[k][0], past[k][1]) : null, here = pct(now[k][0], now[k][1]);
+    li.push('<b>Work on ' + esc(name(k).toLowerCase()) + ':</b> ' + now[k][0] + ' of ' + now[k][1] + ' right' + (before == null ? '' : ' (' + here + '% now, ' + before + '% across your earlier attempts)') + '. ' + esc(ADVICE[k] || ''));
+  });
+  const ps = t.passages.map((p, pi) => { const g = qs.filter(q => q.pi === pi); return {pi, p, miss: g.length - g.filter(right).length, of: g.length}; });
+  const clean = ps.filter(x => !x.miss).length, worst = ps.slice().sort((a, b) => b.miss - a.miss || a.of - b.of)[0];
+  li.push('<b>Passages:</b> full marks on ' + clean + ' of ' + ps.length + '.' + (worst.miss >= 2 ? ' The hardest for you was “' + esc(worst.p.title) + '” (' + worst.miss + ' of ' + worst.of + ' wrong), so reread it before looking at the explanations.' : ''));
+  const unans = qs.filter(q => h.ans[q.n] == null).length;
+  if (unans) li.push('<b>Unanswered:</b> ' + unans + '. There’s no penalty for a wrong answer, so never leave one blank.');
+  if (h.mode === 'timed' && h.timeA > 0 && unans <= 3) {
+    const perQ = Math.round(h.timeA / qs.length / 1000);
+    li.push('<b>Pace:</b> about ' + perQ + ' seconds a question, against 135 allowed.' + (perQ < 100 && h.score / h.total < .85 ? ' You had time to spare: use it to reread the lines behind your doubtful answers.' : perQ > 135 ? ' That is too slow for the real test: flag the hard ones and move on.' : ''));
+  }
+  const fl = qs.filter(q => h.flag && h.flag[q.n]);
+  if (fl.length) li.push('<b>Flagged:</b> you got ' + fl.filter(right).length + ' of ' + fl.length + ' flagged questions right.');
+  const same = earlier.filter(x => !!T[x.id].mini === !!t.mini), prev = same[same.length - 1];
+  const change = prev ? pct(h.score, h.total) - pct(prev.score, prev.total) : null;
+  const lead = h.score + ' of ' + h.total + ' (' + pct(h.score, h.total) + '%)' + (change == null ? '.' : ', ' + (change === 0 ? 'the same as' : Math.abs(change) + ' points ' + (change > 0 ? 'up on' : 'down on')) + ' your last ' + (t.mini ? 'short paper' : 'full paper') + '.') +
+    (earlier.some(x => x.id === h.id) ? ' You had sat this paper before, so the score may flatter you.' : '');
+  return '<div class="summary"><h3>Your summary</h3><p>' + lead + '</p>' + (h.score === h.total ? '<p>Every question right. Sit a different paper next, under time.</p>' : '<ul>' + li.map(x => '<li>' + x + '</li>').join('') + '</ul>') +
+    (h.mode === 'practice' ? '<p class="gnote">This was untimed practice, so expect a lower score against the clock.</p>' : '') +
+    (t.mini ? '' : '<p class="gnote">These practice papers have run easier than the official test, so don’t read this as your likely LNAT score.</p>') + '</div>';
+}
 function results(h) {
   if (!h || !T[h.id]) { view = 'home'; return home(); }
   stopTick();
@@ -2733,17 +2782,13 @@ function results(h) {
   const types = {}; qs.forEach(q => { const k = q.t || 'detail'; (types[k] = types[k] || [0, 0])[1]++; if (right(q)) types[k][0]++; });
   const byT = Object.keys(types).sort((a, b) => types[a][0] / types[a][1] - types[b][0] / types[b][1]).map(k => bar(esc(TYPES[k] || k), types[k][0], types[k][1])).join('');
   const unans = qs.filter(q => h.ans[q.n] == null).length;
-  const tk = Object.keys(types).filter(k => types[k][1] >= 3 && types[k][0] < types[k][1]).sort((a, b) => types[a][0] / types[a][1] - types[b][0] / types[b][1])[0];
-  const wp = t.passages.map((p, pi) => { const g = qs.filter(q => q.pi === pi); return {pi, miss: g.length - g.filter(right).length, p}; }).sort((a, b) => b.miss - a.miss)[0];
-  const perQ = h.timeA > 0 && unans <= 3 ?Math.round(h.timeA / qs.length / 1000) : 0;
-  const tip = '<p class="insight"><b>Where to look first.</b> ' + (tk ? 'Your weakest question type was ' + esc(TYPES[tk] || tk) + ' (' + types[tk][0] + ' of ' + types[tk][1] + '). ' : '') + (wp && wp.miss >= 2 ? 'Most misses were in passage ' + (wp.pi + 1) + ', “' + esc(wp.p.title) + '” (' + wp.miss + ' wrong). ' : '') + (perQ ? 'You averaged ' + perQ + ' s per question; the real test allows about 135 s. ' : '') + 'Use “Show only questions I missed” below to go through them.</p>';
   const rq = q => rqHTML(q, h.ans[q.n]);
   const rev = t.passages.map((p, pi) => { const g = qs.filter(q => q.pi === pi && (!onlyWrong || !right(q))); if (!g.length) return ''; return '<div class="rv"><h3>' + (pi + 1) + '. ' + esc(p.title) + '</h3><details><summary>Show the passage</summary><div class="ptext">' + para(p) + '</div></details>' + g.map(rq).join('') + '</div>'; }).join('');
   const e = h.essayQ != null ? t.essays[h.essayQ] : null;
   app.className = '';
   app.innerHTML = '<header class="top"><div class="wrap"><strong>LNAT mock tests</strong><span>' + esc(t.title) + ' · results</span>' + thControl() + '</div></header>' +
-    '<section class="band score"><div class="big">' + h.score + '<small> / ' + h.total + '</small></div><div><h1>' + esc(t.title) + ', Section A</h1><p>' + (h.mode === 'timed' ? 'Timed attempt' : 'Untimed practice') + ', finished ' + esc(h.date) + '. Section A took ' + fmt(h.timeA) + (unans ? ', with ' + unans + ' left unanswered' : '') + '. This is raw accuracy, not a scaled LNAT score.</p><p class="gl">' + (t.mini ? Math.round(h.score / h.total * 100) + '% correct. Your goal of ' + goal.target + ' / 42 is about ' + Math.round(goal.target / 42 * 100) + '%. This short paper isn’t counted in your goal figures.' : h.score >= goal.target ? 'Goal reached: ' + h.score + ' against your target of ' + goal.target + ' for ' + esc(uniNames()) + '.' : (goal.target - h.score) + ' short of your goal of ' + goal.target + ' for ' + esc(uniNames()) + '.') + '</p>' + (h.score < h.total ? tip : '') + '</div></section>' +
-    '<section class="band"><div class="wrap"><div class="breaks"><div><h3>By passage</h3>' + byP + '</div><div><h3>By question type, weakest first</h3>' + byT + '</div></div>' +
+    '<section class="band score"><div class="big">' + h.score + '<small> / ' + h.total + '</small></div><div><h1>' + esc(t.title) + ', Section A</h1><p>' + (h.mode === 'timed' ? 'Timed attempt' : 'Untimed practice') + ', finished ' + esc(h.date) + '. Section A took ' + fmt(h.timeA) + (unans ? ', with ' + unans + ' left unanswered' : '') + '. This is raw accuracy, not a scaled LNAT score.</p><p class="gl">' + (t.mini ? Math.round(h.score / h.total * 100) + '% correct. Your goal of ' + goal.target + ' / 42 is about ' + Math.round(goal.target / 42 * 100) + '%. This short paper isn’t counted in your goal figures.' : h.score >= goal.target ? 'Goal reached: ' + h.score + ' against your target of ' + goal.target + ' for ' + esc(uniNames()) + '.' : (goal.target - h.score) + ' short of your goal of ' + goal.target + ' for ' + esc(uniNames()) + '.') + '</p></div></section>' +
+    '<section class="band"><div class="wrap">' + summary(h, t, qs) + '<div class="breaks"><div><h3>By passage</h3>' + byP + '</div><div><h3>By question type, weakest first</h3>' + byT + '</div></div>' +
     '<div class="row" style="justify-content:flex-start;margin-top:28px"><button id="home">All papers</button><button id="again" class="pri">Retake ' + esc(t.title) + '</button><button id="ow">' + (onlyWrong ? 'Show all questions' : 'Show only questions I missed') + '</button></div>' +
     '<div class="rv"><h3>Section B: your essay</h3>' + (e ? '<p class="chosen" style="margin-top:12px">' + esc(e.q) + '</p>' + (h.essay.trim() ? '<div class="essay">' + esc(h.essay) + '</div><p class="wc"><span>' + words(h.essay) + ' words</span><button id="copy">Copy essay</button></p>' : '<p>You chose this question but didn’t write anything.</p>') +
       '<div class="guide"><h3 style="font-size:20px;margin:18px 0 8px">Ways into this question</h3><ul>' + e.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>' +
